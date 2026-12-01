@@ -35,8 +35,9 @@ function Body({ product, onClose }) {
           <div className="flex flex-wrap gap-2">
             {product.variants.map((v) => (
               <button key={v.id} type="button" aria-pressed={variantId === v.id} onClick={() => setVariantId(v.id)}
-                className={`min-h-[44px] rounded-md border px-4 font-medium ${variantId === v.id ? 'border-blood-bright bg-blood/20' : 'border-coal-line hover:border-paper/40'}`}>
-                {v.name}{v.priceDelta ? <span className="text-paper/60"> (+{formatEGP(v.priceDelta)})</span> : null}
+                className={`min-h-[56px] min-w-[120px] rounded-md border px-5 py-1.5 font-medium ${variantId === v.id ? 'border-blood-bright bg-blood/20' : 'border-coal-line hover:border-paper/40'}`}>
+                <span className="block">{v.name}</span>
+                <span className="block text-sm text-paper/70">{formatEGP(product.basePrice + (v.priceDelta || 0))}</span>
               </button>
             ))}
           </div>

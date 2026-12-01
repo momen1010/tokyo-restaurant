@@ -65,10 +65,17 @@ export default function ProductCard({ product, onOpen }) {
         <div className="space-y-2 p-4">
           <h3 className="text-xl font-bold">{name}</h3>
           <p className="line-clamp-2 min-h-[3rem] text-paper/70">{description}</p>
-          <p className="font-bold text-blood-bright">
-            {variants.length ? 'من ' : ''}
-            {formatEGP(basePrice)}
-          </p>
+          {variants.length ? (
+            <ul className="flex flex-wrap gap-2 font-bold text-blood-bright">
+              {variants.map((v) => (
+                <li key={v.id} className="rounded-md border border-coal-line bg-coal-soft px-2.5 py-1 text-sm">
+                  <span className="text-paper/80">{v.name}</span> {formatEGP(basePrice + (v.priceDelta || 0))}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="font-bold text-blood-bright">{formatEGP(basePrice)}</p>
+          )}
         </div>
       </button>
 
