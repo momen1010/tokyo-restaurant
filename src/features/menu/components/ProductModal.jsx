@@ -62,9 +62,9 @@ function Body({ product, onClose }) {
           <span className="w-8 text-center font-bold" aria-live="polite">{qty}</span>
           <button type="button" aria-label="زيادة" className="h-12 w-12 disabled:opacity-40" disabled={qty >= LIMITS.MAX_QTY} onClick={() => setQty((q) => Math.min(LIMITS.MAX_QTY, q + 1))}>+</button>
         </div>
-        <Button className="flex-1" disabled={!!preview.issue} onClick={add}>
-          إضافة للسلة
-          {!preview.issue && <span className="whitespace-nowrap"> · {formatEGP(preview.lineTotal)}</span>}
+        <Button className="flex-1 flex-wrap px-4" disabled={!!preview.issue} onClick={add}>
+          <span className="whitespace-nowrap">إضافة للسلة</span>
+          {!preview.issue && <span className="whitespace-nowrap text-[0.95em]">{formatEGP(preview.lineTotal)}</span>}
         </Button>
       </div>
       {err && <p role="alert" className="text-sm text-blood-bright">{ERR_AR[err]}</p>}
