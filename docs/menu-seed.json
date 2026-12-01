@@ -25,18 +25,34 @@
    "isActive": true
   },
   {
+   "id": "fatayer-sweet",
+   "name": "فطاير حلو",
+   "tagline": "حلوى سخنة من الفرن",
+   "sortOrder": 4,
+   "imageUrl": "/images/menu/fatira-sweet-nutella.webp",
+   "isActive": true
+  },
+  {
    "id": "sandwiches",
    "name": "ساندوتشات",
    "tagline": "لقمة ورا لقمة",
-   "sortOrder": 4,
+   "sortOrder": 5,
    "imageUrl": "/images/menu/sandwich-zinger.webp",
+   "isActive": true
+  },
+  {
+   "id": "meals",
+   "name": "وجبات",
+   "tagline": "وجبة كاملة تشبعك",
+   "sortOrder": 6,
+   "imageUrl": "/images/menu/meal-arabi-single.webp",
    "isActive": true
   },
   {
    "id": "pasta",
    "name": "مكرونة",
    "tagline": "صوص على قد المزاج",
-   "sortOrder": 5,
+   "sortOrder": 7,
    "imageUrl": "/images/menu/pasta-shawarma.webp",
    "isActive": true
   }
@@ -45,13 +61,54 @@
   {
    "id": "crepe-kenda",
    "categoryId": "crepe",
-   "name": "كريب كندة",
-   "description": "خليط جبنة سايحة في كريب مقرمش.",
+   "name": "كريب كبدة",
+   "description": "كبدة جريل مع خضار في كريب مقرمش.",
    "basePrice": 8500,
    "isAvailable": true,
    "variants": [],
-   "addOns": [],
-   "imageUrl": "/images/menu/crepe-kenda.webp",
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
+   "imageUrl": "/images/menu/crepe-kebda.webp",
    "sortOrder": 1,
    "isActive": true
   },
@@ -63,7 +120,48 @@
    "basePrice": 9000,
    "isAvailable": true,
    "variants": [],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/crepe-burger-lahma.webp",
    "sortOrder": 2,
    "isActive": true
@@ -76,7 +174,48 @@
    "basePrice": 10000,
    "isAvailable": true,
    "variants": [],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/crepe-lahma-mafruma.webp",
    "sortOrder": 3,
    "isActive": true
@@ -89,7 +228,48 @@
    "basePrice": 9500,
    "isAvailable": true,
    "variants": [],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/crepe-kofta.webp",
    "sortOrder": 4,
    "isActive": true
@@ -102,7 +282,48 @@
    "basePrice": 9500,
    "isAvailable": true,
    "variants": [],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/crepe-sogok.webp",
    "sortOrder": 5,
    "isActive": true
@@ -115,7 +336,48 @@
    "basePrice": 8500,
    "isAvailable": true,
    "variants": [],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/crepe-sosis.webp",
    "sortOrder": 6,
    "isActive": true
@@ -123,12 +385,53 @@
   {
    "id": "crepe-shawarma",
    "categoryId": "crepe",
-   "name": "كريب شاورما فراج",
+   "name": "كريب شاورما فراخ",
    "description": "شاورما فراخ بصوص الثوم.",
    "basePrice": 10000,
    "isAvailable": true,
    "variants": [],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/crepe-shawarma.webp",
    "sortOrder": 7,
    "isActive": true
@@ -141,7 +444,48 @@
    "basePrice": 9000,
    "isAvailable": true,
    "variants": [],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/crepe-panee.webp",
    "sortOrder": 8,
    "isActive": true
@@ -149,12 +493,53 @@
   {
    "id": "crepe-strips",
    "categoryId": "crepe",
-   "name": "كريب ستريس",
+   "name": "كريب ستربس",
    "description": "ستربس فراخ مقرمش مع جبنة.",
    "basePrice": 10000,
    "isAvailable": true,
    "variants": [],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/crepe-strips.webp",
    "sortOrder": 9,
    "isActive": true
@@ -167,7 +552,48 @@
    "basePrice": 10500,
    "isAvailable": true,
    "variants": [],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/crepe-tawook.webp",
    "sortOrder": 10,
    "isActive": true
@@ -180,7 +606,48 @@
    "basePrice": 10500,
    "isAvailable": true,
    "variants": [],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/crepe-fajita.webp",
    "sortOrder": 11,
    "isActive": true
@@ -193,7 +660,48 @@
    "basePrice": 6500,
    "isAvailable": true,
    "variants": [],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/crepe-potato.webp",
    "sortOrder": 12,
    "isActive": true
@@ -206,7 +714,48 @@
    "basePrice": 10000,
    "isAvailable": true,
    "variants": [],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/crepe-tuna.webp",
    "sortOrder": 13,
    "isActive": true
@@ -219,7 +768,48 @@
    "basePrice": 18000,
    "isAvailable": true,
    "variants": [],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/crepe-shrimp.webp",
    "sortOrder": 14,
    "isActive": true
@@ -232,7 +822,48 @@
    "basePrice": 9500,
    "isAvailable": true,
    "variants": [],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/crepe-mix-cheese.webp",
    "sortOrder": 15,
    "isActive": true
@@ -245,7 +876,48 @@
    "basePrice": 12000,
    "isAvailable": true,
    "variants": [],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/crepe-mix-meat.webp",
    "sortOrder": 16,
    "isActive": true
@@ -258,7 +930,48 @@
    "basePrice": 12000,
    "isAvailable": true,
    "variants": [],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/crepe-mix-chicken.webp",
    "sortOrder": 17,
    "isActive": true
@@ -271,7 +984,48 @@
    "basePrice": 7000,
    "isAvailable": true,
    "variants": [],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/crepe-mushroom.webp",
    "sortOrder": 18,
    "isActive": true
@@ -284,7 +1038,48 @@
    "basePrice": 13000,
    "isAvailable": true,
    "variants": [],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/crepe-ranch.webp",
    "sortOrder": 19,
    "isActive": true
@@ -297,7 +1092,48 @@
    "basePrice": 13000,
    "isAvailable": true,
    "variants": [],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/crepe-bbq.webp",
    "sortOrder": 20,
    "isActive": true
@@ -310,7 +1146,48 @@
    "basePrice": 15000,
    "isAvailable": true,
    "variants": [],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/crepe-fighter.webp",
    "sortOrder": 21,
    "isActive": true
@@ -351,6 +1228,50 @@
     {
      "id": "mozzarella",
      "name": "اضافه موتزريلا",
+     "price": 2000,
+     "priceByVariant": {
+      "m": 2000,
+      "l": 2500
+     }
+    },
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
      "price": 2000
     }
    ],
@@ -381,6 +1302,50 @@
     {
      "id": "mozzarella",
      "name": "اضافه موتزريلا",
+     "price": 2000,
+     "priceByVariant": {
+      "m": 2000,
+      "l": 2500
+     }
+    },
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
      "price": 2000
     }
    ],
@@ -411,6 +1376,50 @@
     {
      "id": "mozzarella",
      "name": "اضافه موتزريلا",
+     "price": 2000,
+     "priceByVariant": {
+      "m": 2000,
+      "l": 2500
+     }
+    },
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
      "price": 2000
     }
    ],
@@ -442,6 +1451,50 @@
     {
      "id": "mozzarella",
      "name": "اضافه موتزريلا",
+     "price": 2000,
+     "priceByVariant": {
+      "m": 2000,
+      "l": 2500
+     }
+    },
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
      "price": 2000
     }
    ],
@@ -472,6 +1525,50 @@
     {
      "id": "mozzarella",
      "name": "اضافه موتزريلا",
+     "price": 2000,
+     "priceByVariant": {
+      "m": 2000,
+      "l": 2500
+     }
+    },
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
      "price": 2000
     }
    ],
@@ -502,6 +1599,50 @@
     {
      "id": "mozzarella",
      "name": "اضافه موتزريلا",
+     "price": 2000,
+     "priceByVariant": {
+      "m": 2000,
+      "l": 2500
+     }
+    },
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
      "price": 2000
     }
    ],
@@ -533,6 +1674,50 @@
     {
      "id": "mozzarella",
      "name": "اضافه موتزريلا",
+     "price": 2000,
+     "priceByVariant": {
+      "m": 2000,
+      "l": 2500
+     }
+    },
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
      "price": 2000
     }
    ],
@@ -563,6 +1748,50 @@
     {
      "id": "mozzarella",
      "name": "اضافه موتزريلا",
+     "price": 2000,
+     "priceByVariant": {
+      "m": 2000,
+      "l": 2500
+     }
+    },
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
      "price": 2000
     }
    ],
@@ -593,6 +1822,50 @@
     {
      "id": "mozzarella",
      "name": "اضافه موتزريلا",
+     "price": 2000,
+     "priceByVariant": {
+      "m": 2000,
+      "l": 2500
+     }
+    },
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
      "price": 2000
     }
    ],
@@ -623,6 +1896,50 @@
     {
      "id": "mozzarella",
      "name": "اضافه موتزريلا",
+     "price": 2000,
+     "priceByVariant": {
+      "m": 2000,
+      "l": 2500
+     }
+    },
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
      "price": 2000
     }
    ],
@@ -653,6 +1970,50 @@
     {
      "id": "mozzarella",
      "name": "اضافه موتزريلا",
+     "price": 2000,
+     "priceByVariant": {
+      "m": 2000,
+      "l": 2500
+     }
+    },
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
      "price": 2000
     }
    ],
@@ -683,6 +2044,50 @@
     {
      "id": "mozzarella",
      "name": "اضافه موتزريلا",
+     "price": 2000,
+     "priceByVariant": {
+      "m": 2000,
+      "l": 2500
+     }
+    },
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
      "price": 2000
     }
    ],
@@ -713,6 +2118,50 @@
     {
      "id": "mozzarella",
      "name": "اضافه موتزريلا",
+     "price": 2000,
+     "priceByVariant": {
+      "m": 2000,
+      "l": 2500
+     }
+    },
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
      "price": 2000
     }
    ],
@@ -744,6 +2193,50 @@
     {
      "id": "mozzarella",
      "name": "اضافه موتزريلا",
+     "price": 2000,
+     "priceByVariant": {
+      "m": 2000,
+      "l": 2500
+     }
+    },
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
      "price": 2000
     }
    ],
@@ -774,6 +2267,50 @@
     {
      "id": "mozzarella",
      "name": "اضافه موتزريلا",
+     "price": 2000,
+     "priceByVariant": {
+      "m": 2000,
+      "l": 2500
+     }
+    },
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
      "price": 2000
     }
    ],
@@ -804,6 +2341,50 @@
     {
      "id": "mozzarella",
      "name": "اضافه موتزريلا",
+     "price": 2000,
+     "priceByVariant": {
+      "m": 2000,
+      "l": 2500
+     }
+    },
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
      "price": 2000
     }
    ],
@@ -835,6 +2416,50 @@
     {
      "id": "mozzarella",
      "name": "اضافه موتزريلا",
+     "price": 2000,
+     "priceByVariant": {
+      "m": 2000,
+      "l": 2500
+     }
+    },
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
      "price": 2000
     }
    ],
@@ -865,6 +2490,50 @@
     {
      "id": "mozzarella",
      "name": "اضافه موتزريلا",
+     "price": 2000,
+     "priceByVariant": {
+      "m": 2000,
+      "l": 2500
+     }
+    },
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
      "price": 2000
     }
    ],
@@ -895,6 +2564,50 @@
     {
      "id": "mozzarella",
      "name": "اضافه موتزريلا",
+     "price": 2000,
+     "priceByVariant": {
+      "m": 2000,
+      "l": 2500
+     }
+    },
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
      "price": 2000
     }
    ],
@@ -925,6 +2638,50 @@
     {
      "id": "mozzarella",
      "name": "اضافه موتزريلا",
+     "price": 2000,
+     "priceByVariant": {
+      "m": 2000,
+      "l": 2500
+     }
+    },
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
      "price": 2000
     }
    ],
@@ -955,6 +2712,50 @@
     {
      "id": "mozzarella",
      "name": "اضافه موتزريلا",
+     "price": 2000,
+     "priceByVariant": {
+      "m": 2000,
+      "l": 2500
+     }
+    },
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
      "price": 2000
     }
    ],
@@ -981,7 +2782,48 @@
      "priceDelta": 5000
     }
    ],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/fatira-burger-lahma.webp",
    "sortOrder": 44,
    "isActive": true
@@ -1005,7 +2847,48 @@
      "priceDelta": 4000
     }
    ],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/fatira-lahma-mafruma.webp",
    "badge": "popular",
    "sortOrder": 45,
@@ -1030,7 +2913,48 @@
      "priceDelta": 4000
     }
    ],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/fatira-kofta.webp",
    "sortOrder": 46,
    "isActive": true
@@ -1054,7 +2978,48 @@
      "priceDelta": 5500
     }
    ],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/fatira-sogok.webp",
    "sortOrder": 47,
    "isActive": true
@@ -1078,7 +3043,48 @@
      "priceDelta": 5000
     }
    ],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/fatira-sosis.webp",
    "sortOrder": 48,
    "isActive": true
@@ -1102,7 +3108,48 @@
      "priceDelta": 3500
     }
    ],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/fatira-shawarma.webp",
    "sortOrder": 49,
    "isActive": true
@@ -1126,7 +3173,48 @@
      "priceDelta": 4000
     }
    ],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/fatira-panee.webp",
    "sortOrder": 50,
    "isActive": true
@@ -1150,7 +3238,48 @@
      "priceDelta": 3000
     }
    ],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/fatira-strips.webp",
    "sortOrder": 51,
    "isActive": true
@@ -1174,7 +3303,48 @@
      "priceDelta": 3000
     }
    ],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/fatira-tawook.webp",
    "sortOrder": 52,
    "isActive": true
@@ -1198,7 +3368,48 @@
      "priceDelta": 4500
     }
    ],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/fatira-fajita.webp",
    "sortOrder": 53,
    "isActive": true
@@ -1222,7 +3433,48 @@
      "priceDelta": 4000
     }
    ],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/fatira-basturma.webp",
    "sortOrder": 54,
    "isActive": true
@@ -1246,7 +3498,48 @@
      "priceDelta": 4500
     }
    ],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/fatira-mix-cheese.webp",
    "sortOrder": 55,
    "isActive": true
@@ -1270,7 +3563,48 @@
      "priceDelta": 5000
     }
    ],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/fatira-mix-meat.webp",
    "sortOrder": 56,
    "isActive": true
@@ -1294,7 +3628,48 @@
      "priceDelta": 5000
     }
    ],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/fatira-mix-chicken.webp",
    "badge": "popular",
    "sortOrder": 57,
@@ -1319,7 +3694,48 @@
      "priceDelta": 5000
     }
    ],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/fatira-tuna.webp",
    "sortOrder": 58,
    "isActive": true
@@ -1343,7 +3759,48 @@
      "priceDelta": 3000
     }
    ],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/fatira-ranch.webp",
    "badge": "new",
    "sortOrder": 59,
@@ -1368,7 +3825,48 @@
      "priceDelta": 3000
     }
    ],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/fatira-bbq.webp",
    "sortOrder": 60,
    "isActive": true
@@ -1392,7 +3890,48 @@
      "priceDelta": 2500
     }
    ],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/fatira-mushroom.webp",
    "sortOrder": 61,
    "isActive": true
@@ -1416,7 +3955,48 @@
      "priceDelta": 7000
     }
    ],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/fatira-shrimp.webp",
    "sortOrder": 62,
    "isActive": true
@@ -1440,7 +4020,48 @@
      "priceDelta": 5500
     }
    ],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/fatira-sogok-kiri.webp",
    "sortOrder": 63,
    "isActive": true
@@ -1453,7 +4074,48 @@
    "basePrice": 8500,
    "isAvailable": true,
    "variants": [],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/sandwich-kofta.webp",
    "sortOrder": 64,
    "isActive": true
@@ -1466,7 +4128,48 @@
    "basePrice": 5000,
    "isAvailable": true,
    "variants": [],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/sandwich-liver.webp",
    "sortOrder": 65,
    "isActive": true
@@ -1479,7 +4182,48 @@
    "basePrice": 8500,
    "isAvailable": true,
    "variants": [],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/sandwich-sogok.webp",
    "sortOrder": 66,
    "isActive": true
@@ -1492,7 +4236,48 @@
    "basePrice": 9000,
    "isAvailable": true,
    "variants": [],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/sandwich-fajita.webp",
    "sortOrder": 67,
    "isActive": true
@@ -1505,7 +4290,48 @@
    "basePrice": 11000,
    "isAvailable": true,
    "variants": [],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/sandwich-zinger.webp",
    "badge": "popular",
    "sortOrder": 68,
@@ -1519,7 +4345,48 @@
    "basePrice": 9000,
    "isAvailable": true,
    "variants": [],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/sandwich-shawarma-french.webp",
    "sortOrder": 69,
    "isActive": true
@@ -1532,7 +4399,48 @@
    "basePrice": 9000,
    "isAvailable": true,
    "variants": [],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/sandwich-shawarma-syrian.webp",
    "badge": "popular",
    "sortOrder": 70,
@@ -1546,7 +4454,48 @@
    "basePrice": 4500,
    "isAvailable": true,
    "variants": [],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/sandwich-potato.webp",
    "sortOrder": 71,
    "isActive": true
@@ -1559,7 +4508,48 @@
    "basePrice": 13000,
    "isAvailable": true,
    "variants": [],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/sandwich-burger-beef.webp",
    "sortOrder": 72,
    "isActive": true
@@ -1572,7 +4562,48 @@
    "basePrice": 13500,
    "isAvailable": true,
    "variants": [],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/sandwich-burger-chicken.webp",
    "sortOrder": 73,
    "isActive": true
@@ -1585,7 +4616,48 @@
    "basePrice": 11000,
    "isAvailable": true,
    "variants": [],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/sandwich-twister.webp",
    "sortOrder": 74,
    "isActive": true
@@ -1609,7 +4681,48 @@
      "priceDelta": 3500
     }
    ],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/pasta-shawarma.webp",
    "badge": "popular",
    "sortOrder": 75,
@@ -1634,9 +4747,488 @@
      "priceDelta": 3500
     }
    ],
-   "addOns": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
    "imageUrl": "/images/menu/pasta-beef.webp",
    "sortOrder": 76,
+   "isActive": true
+  },
+  {
+   "id": "fatira-sweet-qishta",
+   "categoryId": "fatayer-sweet",
+   "name": "فطيرة قشطة وعسل",
+   "description": "قشطة طازجة وعسل نحل على فطيرة مقرمشة.",
+   "basePrice": 11000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 3000
+    }
+   ],
+   "addOns": [],
+   "imageUrl": "/images/menu/fatira-sweet-qishta.webp",
+   "sortOrder": 77,
+   "isActive": true
+  },
+  {
+   "id": "fatira-sweet-nuts",
+   "categoryId": "fatayer-sweet",
+   "name": "فطيرة مكسرات",
+   "description": "مكسرات مشكلة بعسل على فطيرة هشة.",
+   "basePrice": 15000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 3000
+    }
+   ],
+   "addOns": [],
+   "imageUrl": "/images/menu/fatira-sweet-nuts.webp",
+   "sortOrder": 78,
+   "isActive": true
+  },
+  {
+   "id": "fatira-sweet-custard",
+   "categoryId": "fatayer-sweet",
+   "name": "فطيرة كاستر",
+   "description": "كاسترد كريمي ناعم جوه فطيرة سخنة.",
+   "basePrice": 10000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 3000
+    }
+   ],
+   "addOns": [],
+   "imageUrl": "/images/menu/fatira-sweet-custard.webp",
+   "sortOrder": 79,
+   "isActive": true
+  },
+  {
+   "id": "fatira-sweet-nutella",
+   "categoryId": "fatayer-sweet",
+   "name": "فطيرة نوتيلا",
+   "description": "نوتيلا سايحة مع قطع بندق.",
+   "basePrice": 12000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 3000
+    }
+   ],
+   "addOns": [],
+   "imageUrl": "/images/menu/fatira-sweet-nutella.webp",
+   "sortOrder": 80,
+   "isActive": true
+  },
+  {
+   "id": "fatira-sweet-basbousa",
+   "categoryId": "fatayer-sweet",
+   "name": "فطيرة بسبوسة وكنافة",
+   "description": "بسبوسة وكنافة بالقطر في فطيرة واحدة.",
+   "basePrice": 11000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 3000
+    }
+   ],
+   "addOns": [],
+   "imageUrl": "/images/menu/fatira-sweet-basbousa.webp",
+   "sortOrder": 81,
+   "isActive": true
+  },
+  {
+   "id": "fatira-sweet-baghasha",
+   "categoryId": "fatayer-sweet",
+   "name": "فطيرة بغاشة",
+   "description": "فطيرة هشة بسكر بودرة، على الطريقة القديمة.",
+   "basePrice": 7000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 3000
+    }
+   ],
+   "addOns": [],
+   "imageUrl": "/images/menu/fatira-sweet-baghasha.webp",
+   "sortOrder": 82,
+   "isActive": true
+  },
+  {
+   "id": "fatira-sweet-lotus",
+   "categoryId": "fatayer-sweet",
+   "name": "فطيرة لوتس",
+   "description": "كريمة لوتس وفتات بسكويت مقرمش.",
+   "basePrice": 12000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 3000
+    }
+   ],
+   "addOns": [],
+   "imageUrl": "/images/menu/fatira-sweet-lotus.webp",
+   "sortOrder": 83,
+   "isActive": true
+  },
+  {
+   "id": "meal-arabi-single",
+   "categoryId": "meals",
+   "name": "وجبة عربي سنجل",
+   "description": "شاورما على عيش عربي مع بطاطس وتومية وطحينة.",
+   "basePrice": 12000,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
+   "imageUrl": "/images/menu/meal-arabi-single.webp",
+   "sortOrder": 84,
+   "isActive": true
+  },
+  {
+   "id": "meal-arabi-double",
+   "categoryId": "meals",
+   "name": "وجبة عربي دوبل",
+   "description": "حجم دوبل من وجبة العربي مع بطاطس وتومية وطحينة.",
+   "basePrice": 17000,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
+   "imageUrl": "/images/menu/meal-arabi-double.webp",
+   "sortOrder": 85,
+   "isActive": true
+  },
+  {
+   "id": "meal-strips",
+   "categoryId": "meals",
+   "name": "وجبة ستربس - 3 قطع",
+   "description": "ثلاث قطع ستربس فراخ مقرمشة مع بطاطس وصوص.",
+   "basePrice": 13000,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
+   "imageUrl": "/images/menu/meal-strips.webp",
+   "sortOrder": 86,
+   "isActive": true
+  },
+  {
+   "id": "meal-liver-eighth",
+   "categoryId": "meals",
+   "name": "وجبة ثمن كبدة جريل",
+   "description": "كبدة جريل مع بصل وفلفل وعيش.",
+   "basePrice": 7500,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
+   "imageUrl": "/images/menu/meal-liver-eighth.webp",
+   "sortOrder": 87,
+   "isActive": true
+  },
+  {
+   "id": "meal-liver-quarter",
+   "categoryId": "meals",
+   "name": "وجبة ربع كبدة جريل",
+   "description": "ربع كبدة جريل مع خضار وعيش وطحينة.",
+   "basePrice": 14500,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [
+    {
+     "id": "x-mozzarella",
+     "name": "جبنة موتزريلا",
+     "price": 1000
+    },
+    {
+     "id": "x-roumi",
+     "name": "جبنة رومي",
+     "price": 2000
+    },
+    {
+     "id": "x-fries",
+     "name": "بطاطس",
+     "price": 2000
+    },
+    {
+     "id": "x-mushroom",
+     "name": "مشروم",
+     "price": 1000
+    },
+    {
+     "id": "x-sauce-sweet-chili",
+     "name": "صوص سويت شيلي",
+     "price": 2000
+    },
+    {
+     "id": "x-sauce-ranch",
+     "name": "صوص رانش",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-bbq",
+     "name": "صوص باربيكيو",
+     "price": 2500
+    },
+    {
+     "id": "x-sauce-smoky-fire",
+     "name": "صوص سموكي فاير",
+     "price": 2000
+    }
+   ],
+   "imageUrl": "/images/menu/meal-liver-quarter.webp",
+   "sortOrder": 88,
    "isActive": true
   }
  ],

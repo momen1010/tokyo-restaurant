@@ -8,8 +8,10 @@ export const categories = [
   { id: 'crepe', name: 'كريب', tagline: 'حلو أو مالح، على مزاجك', sortOrder: 1, imageUrl: '/images/menu/crepe-chicken.webp' },
   { id: 'pizza', name: 'بيتزا', tagline: 'من الفرن على طول', sortOrder: 2, imageUrl: '/images/menu/pizza-margherita.webp' },
   { id: 'fatayer', name: 'فطاير', tagline: 'مقرمشة ومحشية', sortOrder: 3, imageUrl: '/images/menu/fatira-kofta.webp' },
-  { id: 'sandwiches', name: 'ساندوتشات', tagline: 'لقمة ورا لقمة', sortOrder: 4, imageUrl: '/images/menu/sandwich-zinger.webp' },
-  { id: 'pasta', name: 'مكرونة', tagline: 'صوص على قد المزاج', sortOrder: 5, imageUrl: '/images/menu/pasta-shawarma.webp' },
+  { id: 'fatayer-sweet', name: 'فطاير حلو', tagline: 'حلوى سخنة من الفرن', sortOrder: 4, imageUrl: '/images/menu/fatira-sweet-nutella.webp' },
+  { id: 'sandwiches', name: 'ساندوتشات', tagline: 'لقمة ورا لقمة', sortOrder: 5, imageUrl: '/images/menu/sandwich-zinger.webp' },
+  { id: 'meals', name: 'وجبات', tagline: 'وجبة كاملة تشبعك', sortOrder: 6, imageUrl: '/images/menu/meal-arabi-single.webp' },
+  { id: 'pasta', name: 'مكرونة', tagline: 'صوص على قد المزاج', sortOrder: 7, imageUrl: '/images/menu/pasta-shawarma.webp' },
 ]
 
 const sizes = (m, l) => [
@@ -17,17 +19,35 @@ const sizes = (m, l) => [
   { id: 'l', name: 'كبير', priceDelta: l - m },
 ]
 
-const mozzarella = [{ id: 'mozzarella', name: 'اضافه موتزريلا', price: 2000 }]
+// Extras from the restaurant's "اضافات" page (prices in piasters).
+// The pizza page also lists "اضافة موتزريلا" at 20 (وسط) / 25 (كبير): that one is priced by size.
+const extras = [
+  { id: 'x-mozzarella', name: 'جبنة موتزريلا', price: 1000 },
+  { id: 'x-roumi', name: 'جبنة رومي', price: 2000 },
+  { id: 'x-fries', name: 'بطاطس', price: 2000 },
+  { id: 'x-mushroom', name: 'مشروم', price: 1000 },
+  { id: 'x-sauce-sweet-chili', name: 'صوص سويت شيلي', price: 2000 },
+  { id: 'x-sauce-ranch', name: 'صوص رانش', price: 2500 },
+  { id: 'x-sauce-bbq', name: 'صوص باربيكيو', price: 2500 },
+  { id: 'x-sauce-smoky-fire', name: 'صوص سموكي فاير', price: 2000 },
+]
+const pizzaMozzarella = { id: 'mozzarella', name: 'اضافه موتزريلا', price: 2000, priceByVariant: { m: 2000, l: 2500 } }
+// Sweet items get no extras (cheese and sauces make no sense on them).
+const NO_EXTRAS = new Set(['fatayer-sweet', 'crepe-chocolate'])
+const withExtras = (p) => {
+  if (NO_EXTRAS.has(p.categoryId) || NO_EXTRAS.has(p.id)) return { ...p, addOns: [] }
+  return { ...p, addOns: p.categoryId === 'pizza' ? [pizzaMozzarella, ...extras] : extras }
+}
 
 const img = (slug) => `/images/menu/${slug}.webp`
 
-export const products = [
+const baseProducts = [
   // ---------- كريب ----------
   {
-    id: 'crepe-kenda', categoryId: 'crepe', name: 'كريب كندة',
-    description: 'خليط جبنة سايحة في كريب مقرمش.',
+    id: 'crepe-kenda', categoryId: 'crepe', name: 'كريب كبدة',
+    description: 'كبدة جريل مع خضار في كريب مقرمش.',
     basePrice: 8500, isAvailable: true, variants: [], addOns: [],
-    imageUrl: img('crepe-kenda'),
+    imageUrl: img('crepe-kebda'),
   },
   {
     id: 'crepe-burger-lahma', categoryId: 'crepe', name: 'كريب برجر لحمة',
@@ -60,7 +80,7 @@ export const products = [
     imageUrl: img('crepe-sosis'),
   },
   {
-    id: 'crepe-shawarma', categoryId: 'crepe', name: 'كريب شاورما فراج',
+    id: 'crepe-shawarma', categoryId: 'crepe', name: 'كريب شاورما فراخ',
     description: 'شاورما فراخ بصوص الثوم.',
     basePrice: 10000, isAvailable: true, variants: [], addOns: [],
     imageUrl: img('crepe-shawarma'),
@@ -72,7 +92,7 @@ export const products = [
     imageUrl: img('crepe-panee'),
   },
   {
-    id: 'crepe-strips', categoryId: 'crepe', name: 'كريب ستريس',
+    id: 'crepe-strips', categoryId: 'crepe', name: 'كريب ستربس',
     description: 'ستربس فراخ مقرمش مع جبنة.',
     basePrice: 10000, isAvailable: true, variants: [], addOns: [],
     imageUrl: img('crepe-strips'),
@@ -160,127 +180,127 @@ export const products = [
   {
     id: 'pizza-burger-lahma', categoryId: 'pizza', name: 'بيتزا برجر لحمة',
     description: 'قطع برجر لحمة متتبلة مع موتزريلا وصوص الطماطم.',
-    basePrice: 14500, isAvailable: true, variants: sizes(14500, 18500), addOns: mozzarella,
+    basePrice: 14500, isAvailable: true, variants: sizes(14500, 18500), addOns: [],
     imageUrl: img('pizza-burger-lahma'),
   },
   {
     id: 'pizza-lahma-mafruma', categoryId: 'pizza', name: 'بيتزا لحمة مفرومة',
     description: 'لحمة مفرومة متتبلة ومغطاة بالجبنة السايحة.',
-    basePrice: 17000, isAvailable: true, variants: sizes(17000, 21000), addOns: mozzarella,
+    basePrice: 17000, isAvailable: true, variants: sizes(17000, 21000), addOns: [],
     imageUrl: img('pizza-lahma-mafruma'),
   },
   {
     id: 'pizza-kofta', categoryId: 'pizza', name: 'بيتزا كفتة',
     description: 'كفتة مشوية على الفحم مع فلفل وموتزريلا.',
-    basePrice: 16000, isAvailable: true, variants: sizes(16000, 20000), addOns: mozzarella,
+    basePrice: 16000, isAvailable: true, variants: sizes(16000, 20000), addOns: [],
     imageUrl: img('pizza-kofta'), badge: 'popular',
   },
   {
     id: 'pizza-sogok', categoryId: 'pizza', name: 'بيتزا سجق',
     description: 'سجق بلدي حار مع جبنة موتزريلا وصوص طماطم.',
-    basePrice: 17000, isAvailable: true, variants: sizes(17000, 22000), addOns: mozzarella,
+    basePrice: 17000, isAvailable: true, variants: sizes(17000, 22000), addOns: [],
     imageUrl: img('pizza-sogok'),
   },
   {
     id: 'pizza-sosis', categoryId: 'pizza', name: 'بيتزا سوسيس لحمة',
     description: 'شرائح سوسيس لحمة مع جبنة وخضار مشوية.',
-    basePrice: 14000, isAvailable: true, variants: sizes(14000, 18000), addOns: mozzarella,
+    basePrice: 14000, isAvailable: true, variants: sizes(14000, 18000), addOns: [],
     imageUrl: img('pizza-sosis'),
   },
   {
     id: 'pizza-shawarma', categoryId: 'pizza', name: 'بيتزا شاورما فراخ',
     description: 'شاورما فراخ بصوص الثوم مع موتزريلا.',
-    basePrice: 17000, isAvailable: true, variants: sizes(17000, 21000), addOns: mozzarella,
+    basePrice: 17000, isAvailable: true, variants: sizes(17000, 21000), addOns: [],
     imageUrl: img('pizza-shawarma'), badge: 'popular',
   },
   {
     id: 'pizza-panee', categoryId: 'pizza', name: 'بيتزا بانيه',
     description: 'قطع بانيه مقرمشة مع جبنة وصوص طوكيو.',
-    basePrice: 14000, isAvailable: true, variants: sizes(14000, 18000), addOns: mozzarella,
+    basePrice: 14000, isAvailable: true, variants: sizes(14000, 18000), addOns: [],
     imageUrl: img('pizza-panee'),
   },
   {
     id: 'pizza-strips', categoryId: 'pizza', name: 'بيتزا ستربس',
     description: 'ستربس فراخ مقرمش مع جبنة سايحة.',
-    basePrice: 17000, isAvailable: true, variants: sizes(17000, 22000), addOns: mozzarella,
+    basePrice: 17000, isAvailable: true, variants: sizes(17000, 22000), addOns: [],
     imageUrl: img('pizza-strips'),
   },
   {
     id: 'pizza-tawook', categoryId: 'pizza', name: 'بيتزا شيش طاووق',
     description: 'شيش طاووق مشوي مع فلفل ألوان وجبنة.',
-    basePrice: 17500, isAvailable: true, variants: sizes(17500, 22000), addOns: mozzarella,
+    basePrice: 17500, isAvailable: true, variants: sizes(17500, 22000), addOns: [],
     imageUrl: img('pizza-tawook'),
   },
   {
     id: 'pizza-fajita', categoryId: 'pizza', name: 'بيتزا فاهيتا',
     description: 'فراخ فاهيتا مع فلفل وبصل وموتزريلا.',
-    basePrice: 18000, isAvailable: true, variants: sizes(18000, 22000), addOns: mozzarella,
+    basePrice: 18000, isAvailable: true, variants: sizes(18000, 22000), addOns: [],
     imageUrl: img('pizza-fajita'),
   },
   {
     id: 'pizza-basturma', categoryId: 'pizza', name: 'بيتزا بسطرمة',
     description: 'بسطرمة بالثوم مع جبنة موتزريلا.',
-    basePrice: 24000, isAvailable: true, variants: sizes(24000, 28000), addOns: mozzarella,
+    basePrice: 24000, isAvailable: true, variants: sizes(24000, 28000), addOns: [],
     imageUrl: img('pizza-basturma'),
   },
   {
     id: 'pizza-mix-cheese', categoryId: 'pizza', name: 'بيتزا ميكس جبن',
     description: 'خليط جبنة موتزريلا ورومي وشيدر.',
-    basePrice: 17000, isAvailable: true, variants: sizes(17000, 20000), addOns: mozzarella,
+    basePrice: 17000, isAvailable: true, variants: sizes(17000, 20000), addOns: [],
     imageUrl: img('pizza-mix-cheese'),
   },
   {
     id: 'pizza-mix-meat', categoryId: 'pizza', name: 'بيتزا ميكس لحوم',
     description: 'لحمة مفرومة وكفتة وسجق في بيتزا واحدة.',
-    basePrice: 19000, isAvailable: true, variants: sizes(19000, 24000), addOns: mozzarella,
+    basePrice: 19000, isAvailable: true, variants: sizes(19000, 24000), addOns: [],
     imageUrl: img('pizza-mix-meat'), badge: 'popular',
   },
   {
     id: 'pizza-mix-chicken', categoryId: 'pizza', name: 'بيتزا ميكس فراخ',
     description: 'شاورما وستربس وشيش طاووق مع جبنة.',
-    basePrice: 18500, isAvailable: true, variants: sizes(18500, 24000), addOns: mozzarella,
+    basePrice: 18500, isAvailable: true, variants: sizes(18500, 24000), addOns: [],
     imageUrl: img('pizza-mix-chicken'),
   },
   {
     id: 'pizza-tuna', categoryId: 'pizza', name: 'بيتزا تونة',
     description: 'تونة مع بصل وزيتون وجبنة.',
-    basePrice: 18000, isAvailable: true, variants: sizes(18000, 25000), addOns: mozzarella,
+    basePrice: 18000, isAvailable: true, variants: sizes(18000, 25000), addOns: [],
     imageUrl: img('pizza-tuna'),
   },
   {
     id: 'pizza-ranch', categoryId: 'pizza', name: 'بيتزا تشيكن رانش',
     description: 'فراخ مع صوص رانش كريمي وجبنة موتزريلا.',
-    basePrice: 19000, isAvailable: true, variants: sizes(19000, 24000), addOns: mozzarella,
+    basePrice: 19000, isAvailable: true, variants: sizes(19000, 24000), addOns: [],
     imageUrl: img('pizza-ranch'), badge: 'new',
   },
   {
     id: 'pizza-bbq', categoryId: 'pizza', name: 'بيتزا تشيكن باربيكيو',
     description: 'فراخ بصوص باربيكيو مدخن مع جبنة.',
-    basePrice: 19000, isAvailable: true, variants: sizes(19000, 24000), addOns: mozzarella,
+    basePrice: 19000, isAvailable: true, variants: sizes(19000, 24000), addOns: [],
     imageUrl: img('pizza-bbq'),
   },
   {
     id: 'pizza-mushroom', categoryId: 'pizza', name: 'بيتزا مشروم',
     description: 'مشروم طازج مع جبنة موتزريلا.',
-    basePrice: 13500, isAvailable: true, variants: sizes(13500, 17000), addOns: mozzarella,
+    basePrice: 13500, isAvailable: true, variants: sizes(13500, 17000), addOns: [],
     imageUrl: img('pizza-mushroom'),
   },
   {
     id: 'pizza-shrimp', categoryId: 'pizza', name: 'بيتزا جمبري',
     description: 'جمبري مع ثوم وصوص طماطم وجبنة.',
-    basePrice: 27000, isAvailable: true, variants: sizes(27000, 35000), addOns: mozzarella,
+    basePrice: 27000, isAvailable: true, variants: sizes(27000, 35000), addOns: [],
     imageUrl: img('pizza-shrimp'),
   },
   {
     id: 'pizza-margherita', categoryId: 'pizza', name: 'بيتزا مارجريتا',
     description: 'صوص طماطم وموتزريلا وريحان.',
-    basePrice: 13000, isAvailable: true, variants: sizes(13000, 16000), addOns: mozzarella,
+    basePrice: 13000, isAvailable: true, variants: sizes(13000, 16000), addOns: [],
     imageUrl: img('pizza-margherita'),
   },
   {
     id: 'pizza-salami', categoryId: 'pizza', name: 'بيتزا سلامي',
     description: 'شرائح سلامي مع موتزريلا وصوص طماطم.',
-    basePrice: 20000, isAvailable: true, variants: sizes(20000, 24000), addOns: mozzarella,
+    basePrice: 20000, isAvailable: true, variants: sizes(20000, 24000), addOns: [],
     imageUrl: img('pizza-salami'),
   },
 
@@ -487,7 +507,85 @@ export const products = [
     basePrice: 12500, isAvailable: true, variants: sizes(12500, 16000), addOns: [],
     imageUrl: img('pasta-beef'),
   },
+
+  // ---------- فطاير حلو ----------
+  {
+    id: 'fatira-sweet-qishta', categoryId: 'fatayer-sweet', name: 'فطيرة قشطة وعسل',
+    description: 'قشطة طازجة وعسل نحل على فطيرة مقرمشة.',
+    basePrice: 11000, isAvailable: true, variants: sizes(11000, 14000), addOns: [],
+    imageUrl: img('fatira-sweet-qishta'),
+  },
+  {
+    id: 'fatira-sweet-nuts', categoryId: 'fatayer-sweet', name: 'فطيرة مكسرات',
+    description: 'مكسرات مشكلة بعسل على فطيرة هشة.',
+    basePrice: 15000, isAvailable: true, variants: sizes(15000, 18000), addOns: [],
+    imageUrl: img('fatira-sweet-nuts'),
+  },
+  {
+    id: 'fatira-sweet-custard', categoryId: 'fatayer-sweet', name: 'فطيرة كاستر',
+    description: 'كاسترد كريمي ناعم جوه فطيرة سخنة.',
+    basePrice: 10000, isAvailable: true, variants: sizes(10000, 13000), addOns: [],
+    imageUrl: img('fatira-sweet-custard'),
+  },
+  {
+    id: 'fatira-sweet-nutella', categoryId: 'fatayer-sweet', name: 'فطيرة نوتيلا',
+    description: 'نوتيلا سايحة مع قطع بندق.',
+    basePrice: 12000, isAvailable: true, variants: sizes(12000, 15000), addOns: [],
+    imageUrl: img('fatira-sweet-nutella'),
+  },
+  {
+    id: 'fatira-sweet-basbousa', categoryId: 'fatayer-sweet', name: 'فطيرة بسبوسة وكنافة',
+    description: 'بسبوسة وكنافة بالقطر في فطيرة واحدة.',
+    basePrice: 11000, isAvailable: true, variants: sizes(11000, 14000), addOns: [],
+    imageUrl: img('fatira-sweet-basbousa'),
+  },
+  {
+    id: 'fatira-sweet-baghasha', categoryId: 'fatayer-sweet', name: 'فطيرة بغاشة',
+    description: 'فطيرة هشة بسكر بودرة، على الطريقة القديمة.',
+    basePrice: 7000, isAvailable: true, variants: sizes(7000, 10000), addOns: [],
+    imageUrl: img('fatira-sweet-baghasha'),
+  },
+  {
+    id: 'fatira-sweet-lotus', categoryId: 'fatayer-sweet', name: 'فطيرة لوتس',
+    description: 'كريمة لوتس وفتات بسكويت مقرمش.',
+    basePrice: 12000, isAvailable: true, variants: sizes(12000, 15000), addOns: [],
+    imageUrl: img('fatira-sweet-lotus'),
+  },
+
+  // ---------- وجبات ----------
+  {
+    id: 'meal-arabi-single', categoryId: 'meals', name: 'وجبة عربي سنجل',
+    description: 'شاورما على عيش عربي مع بطاطس وتومية وطحينة.',
+    basePrice: 12000, isAvailable: true, variants: [], addOns: [],
+    imageUrl: img('meal-arabi-single'),
+  },
+  {
+    id: 'meal-arabi-double', categoryId: 'meals', name: 'وجبة عربي دوبل',
+    description: 'حجم دوبل من وجبة العربي مع بطاطس وتومية وطحينة.',
+    basePrice: 17000, isAvailable: true, variants: [], addOns: [],
+    imageUrl: img('meal-arabi-double'),
+  },
+  {
+    id: 'meal-strips', categoryId: 'meals', name: 'وجبة ستربس - 3 قطع',
+    description: 'ثلاث قطع ستربس فراخ مقرمشة مع بطاطس وصوص.',
+    basePrice: 13000, isAvailable: true, variants: [], addOns: [],
+    imageUrl: img('meal-strips'),
+  },
+  {
+    id: 'meal-liver-eighth', categoryId: 'meals', name: 'وجبة ثمن كبدة جريل',
+    description: 'كبدة جريل مع بصل وفلفل وعيش.',
+    basePrice: 7500, isAvailable: true, variants: [], addOns: [],
+    imageUrl: img('meal-liver-eighth'),
+  },
+  {
+    id: 'meal-liver-quarter', categoryId: 'meals', name: 'وجبة ربع كبدة جريل',
+    description: 'ربع كبدة جريل مع خضار وعيش وطحينة.',
+    basePrice: 14500, isAvailable: true, variants: [], addOns: [],
+    imageUrl: img('meal-liver-quarter'),
+  },
 ]
+
+export const products = baseProducts.map(withExtras)
 
 export const placeholderSettings = {
   deliveryFee: 3000,
