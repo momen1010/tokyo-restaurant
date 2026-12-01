@@ -15,6 +15,7 @@ import {
     serverTimestamp,
   } from 'firebase/firestore'
   import { getDb } from '@/shared/firebase/client.js'
+  import { updateTrackingStatus } from '@/features/tracking/data/trackingRepo.js'
   
   const ORDERS = 'orders'
   
@@ -70,6 +71,8 @@ import {
       status: newStatus,
       updatedAt: serverTimestamp(),
     })
+    // Mirror to the public tracking doc (customer-facing page).
+    await updateTrackingStatus(orderId, newStatus)
   }
   
   /**

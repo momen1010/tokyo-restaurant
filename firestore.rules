@@ -110,6 +110,27 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // ---------- public order tracking ----------
+    // One small doc per order (same id): orderNumber, status, total, createdAt only.
+    // No name / phone / address. Readable by id (get), never listable.
+    match /tracking/{orderId} {
+      allow get: if true;
+      allow list: if isAdmin();
+      // Create right after the order: only if that order exists and totals match.
+      allow create: if request.resource.data.keys().hasOnly(['orderNumber', 'status', 'total', 'createdAt'])
+        && request.resource.data.orderNumber is string
+        && request.resource.data.orderNumber.matches('^TOKYO-[0-9]{8}-[0-9]{4}$')
+        && request.resource.data.status == 'new'
+        && request.resource.data.createdAt == request.time
+        && exists(/databases/$(database)/documents/orders/$(orderId))
+        && request.resource.data.total == get(/databases/$(database)/documents/orders/$(orderId)).data.total;
+      // Update: admin only, status only, along the same allowed moves.
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && statusMoveOk(resource.data.status, request.resource.data.status);
+      allow delete: if false;
+    }
+
     // Everything else: denied by default.
   }
 }

@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '@/features/auth/AuthProvider.jsx'
 import { formatEGP } from '@/shared/lib/money.js'
-import { subscribeMyOrders } from './data/trackingRepo.js'
+import { subscribeMyOrders, subscribeTracking } from './data/trackingRepo.js'
 import {
   ORDER_STATUS,
   STATUS_LABEL_AR,
@@ -140,7 +140,7 @@ function OrderCard({ order }) {
   )
 }
 
-export default function TrackOrderPage() {
+function MyOrdersPage() {
   const { user, loading: authLoading } = useAuth()
   const [orders, setOrders] = useState([])
   const [loading, setLoading] = useState(true)
@@ -270,4 +270,93 @@ export default function TrackOrderPage() {
       </div>
     </div>
   )
+}
+
+const PUBLIC_STEPS = [
+  ORDER_STATUS.NEW,
+  ORDER_STATUS.CONFIRMED,
+  ORDER_STATUS.PREPARING,
+  ORDER_STATUS.READY,
+  ORDER_STATUS.OUT_FOR_DELIVERY,
+  ORDER_STATUS.DELIVERED,
+]
+
+/** No-login tracking: reads tracking/{id} only (status, total, order number). */
+function PublicTrack({ id }) {
+  const [state, setState] = useState({ loading: true, data: null, error: false })
+  useEffect(() => {
+    setState({ loading: true, data: null, error: false })
+    return subscribeTracking(
+      id,
+      (data) => setState({ loading: false, data, error: false }),
+      () => setState({ loading: false, data: null, error: true })
+    )
+  }, [id])
+
+  const { loading, data, error } = state
+  const idx = data ? PUBLIC_STEPS.indexOf(data.status) : -1
+  const cancelled = data?.status === ORDER_STATUS.CANCELLED
+
+  return (
+    <div className="container-page py-10 sm:py-14">
+      <div className="mx-auto max-w-lg">
+        <h1 className="text-2xl font-bold text-white sm:text-3xl">تتبع طلبك</h1>
+        {loading && <div className="mt-10 h-48 animate-pulse rounded-card bg-coal-soft" />}
+        {!loading && (error || !data) && (
+          <div className="mt-8 rounded-card border border-coal-line bg-coal/40 p-8 text-center" role="alert">
+            <p className="font-bold text-white">مش لاقيين الطلب ده</p>
+            <p className="mt-2 text-sm text-paper/60">اتأكد إن اللينك كامل زي ما وصلك في رسالة الواتساب.</p>
+            <Link to="/menu" className="mt-6 inline-block min-h-[48px] rounded-md bg-blood px-6 py-3 font-bold text-white hover:bg-blood-bright">المنيو</Link>
+          </div>
+        )}
+        {!loading && data && (
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="mt-6 rounded-card border border-coal-line bg-coal/40 p-5 sm:p-6">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="text-xs text-paper/50">رقم الطلب</p>
+                <p className="font-bold text-white" dir="ltr">{data.orderNumber}</p>
+                <p className="mt-1 text-xs text-paper/50">{formatDate(data.createdAt)}</p>
+              </div>
+              <StatusBadge status={data.status} />
+            </div>
+
+            {cancelled ? (
+              <div className="mt-5 rounded-md border border-coal-line bg-coal p-3 text-center text-sm text-paper/60">تم إلغاء الطلب</div>
+            ) : (
+              <ol className="mt-6 space-y-0">
+                {PUBLIC_STEPS.map((s, i) => {
+                  const done = i <= idx
+                  const current = i === idx
+                  return (
+                    <li key={s} className="flex items-stretch gap-4">
+                      <div className="flex flex-col items-center">
+                        <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border-2 text-lg ${done ? 'border-blood-bright bg-blood text-white' : 'border-coal-line bg-coal text-paper/40'} ${current ? 'ring-4 ring-blood/30' : ''}`}>
+                          {STATUS_ICON[s]}
+                        </span>
+                        {i < PUBLIC_STEPS.length - 1 && <span className={`w-0.5 flex-1 ${i < idx ? 'bg-blood' : 'bg-coal-line'}`} style={{ minHeight: 18 }} />}
+                      </div>
+                      <span className={`pt-2 ${done ? 'font-bold text-white' : 'text-paper/40'}`}>{STATUS_LABEL_AR[s]}</span>
+                    </li>
+                  )
+                })}
+              </ol>
+            )}
+
+            <div className="mt-6 flex justify-between border-t border-coal-line pt-4 text-lg font-bold text-white">
+              <span>الإجمالي</span>
+              <span className="text-blood-bright">{formatEGP(data.total ?? 0)}</span>
+            </div>
+            <p className="mt-3 text-xs text-paper/50">الصفحة بتتحدث لوحدها لما حالة الطلب تتغير.</p>
+          </motion.div>
+        )}
+      </div>
+    </div>
+  )
+}
+
+export default function TrackOrderPage() {
+  const [params] = useSearchParams()
+  const id = (params.get('id') || '').trim()
+  if (/^[A-Za-z0-9]{10,40}$/.test(id)) return <PublicTrack id={id} />
+  return <MyOrdersPage />
 }

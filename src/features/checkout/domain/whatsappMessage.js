@@ -20,9 +20,9 @@ const PAYMENT_LABEL = {
  * Build the public tracking URL for an order.
  * Change APP_URL if you deploy to a custom domain.
  */
-function buildTrackUrl(orderNumber) {
+function buildTrackUrl(orderId) {
   const base = import.meta.env.VITE_APP_URL || window.location.origin
-  return `${base}/track-order?order=${encodeURIComponent(orderNumber)}`
+  return `${base}/track-order?id=${encodeURIComponent(orderId)}`
 }
 
 /**
@@ -33,15 +33,16 @@ function buildTrackUrl(orderNumber) {
  * @param {'cash'|'online'} args.paymentMethod
  * @param {Object} args.totals - { subtotal, deliveryFee, total }
  * @param {string} args.orderNumber - TOKYO-XXXXXXXX-XXXX
+ * @param {string} args.orderId - Firestore order id (also the public tracking doc id)
  */
-export function buildWhatsAppMessage({ lines, customer, orderType, paymentMethod, totals, orderNumber }) {
+export function buildWhatsAppMessage({ lines, customer, orderType, paymentMethod, totals, orderNumber, orderId }) {
   const nl = '\n'
   const rule = '━━━━━━━━━━━━━━'
   const items = lines
     .map((l) => `▫️ ${l.productName} ×${l.qty} — ${fmtShort(l.lineTotal)}`)
     .join(nl)
 
-  const trackUrl = buildTrackUrl(orderNumber)
+  const trackUrl = buildTrackUrl(orderId)
   const isPickup = orderType === 'pickup'
   const notes = String(customer.notes ?? '').trim()
 

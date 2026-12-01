@@ -6,6 +6,7 @@ import { formatEGP } from '@/shared/lib/money.js'
 import { createEmptyOrder, validateOrderForm, normalizePhone, PAYMENT_METHODS } from './domain/orderModel.js'
 import { PAYMENT_CONFIG } from './domain/paymentConfig.js'
 import { placeOrder, describeOrderError } from './services/orderService.js'
+import { createTracking } from '@/features/tracking/data/trackingRepo.js'
 import { buildWhatsAppMessage, buildWhatsAppLink } from './domain/whatsappMessage.js'
 import Field, { inputCls } from './components/Field.jsx'
 import PaymentChoice from './components/PaymentChoice.jsx'
@@ -57,9 +58,11 @@ export default function CheckoutPage() {
         items: summary.lines.map((l) => ({ productId: l.line.productId, variantId: l.line.variantId, addOnIds: l.line.addOnIds ?? [], qty: l.line.qty, price: l.lineTotal ?? 0 })),
         customer, orderType, paymentMethod: order.paymentMethod, totals,
       })
+      // Public tracking doc (status only, no personal data). Never blocks the order.
+      await createTracking(res.orderId, { orderNumber: res.orderNumber, total: res.total }).catch((e) => console.warn('[tracking] not created:', e?.code || e))
       const message = buildWhatsAppMessage({
         lines: summary.lines.map((l) => ({ productName: [l.product?.name ?? '—', l.variant?.name].filter(Boolean).join(' - '), qty: l.line.qty, lineTotal: l.lineTotal })),
-        customer, orderType, paymentMethod: order.paymentMethod, totals, orderNumber: res.orderNumber,
+        customer, orderType, paymentMethod: order.paymentMethod, totals, orderNumber: res.orderNumber, orderId: res.orderId,
       })
       // Fire-and-forget Telegram notification. Never blocks or fails the order.
       try {

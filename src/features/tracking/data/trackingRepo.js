@@ -8,6 +8,10 @@ import {
     where,
     orderBy,
     onSnapshot,
+    doc,
+    setDoc,
+    updateDoc,
+    serverTimestamp,
   } from 'firebase/firestore'
   import { getDb } from '@/shared/firebase/client.js'
   
@@ -49,3 +53,32 @@ import {
   export function findOrderByNumber(orders, orderNumber) {
     return orders.find((o) => o.orderNumber === orderNumber) ?? null
   }
+
+/** Public tracking doc (same id as the order). No personal data. Rules: get by id only. */
+const TRACKING = 'tracking'
+
+export async function createTracking(orderId, { orderNumber, total }) {
+  await setDoc(doc(getDb(), TRACKING, orderId), {
+    orderNumber,
+    status: 'new',
+    total,
+    createdAt: serverTimestamp(),
+  })
+}
+
+export function subscribeTracking(orderId, onData, onError) {
+  return onSnapshot(
+    doc(getDb(), TRACKING, orderId),
+    (snap) => onData(snap.exists() ? { id: snap.id, ...snap.data() } : null),
+    (err) => onError?.(err)
+  )
+}
+
+/** Admin only (rules). Best effort: old orders have no tracking doc. */
+export async function updateTrackingStatus(orderId, status) {
+  try {
+    await updateDoc(doc(getDb(), TRACKING, orderId), { status })
+  } catch (e) {
+    console.warn('[tracking] status not mirrored:', e?.code || e)
+  }
+}
