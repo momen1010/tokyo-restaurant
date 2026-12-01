@@ -6,10 +6,14 @@ import { PAYMENT_CONFIG } from './paymentConfig.js'
 import { PAYMENT_METHODS } from './orderModel.js'
 
 const fmt = (piasters) => `${(piasters / 100).toFixed(2)} ج.م`
+const fmtShort = (piasters) => {
+  const v = piasters / 100
+  return `${Number.isInteger(v) ? v : v.toFixed(2)} ج.م`
+}
 
 const PAYMENT_LABEL = {
-  [PAYMENT_METHODS.CASH]: 'الدفع عند الاستلام',
-  [PAYMENT_METHODS.ONLINE]: 'دفع إلكتروني (فودافون كاش / إنستاباي)',
+  [PAYMENT_METHODS.CASH]: 'كاش عند الاستلام',
+  [PAYMENT_METHODS.ONLINE]: 'فودافون كاش أو إنستاباي',
 }
 
 /**
@@ -33,37 +37,22 @@ function buildTrackUrl(orderNumber) {
 export function buildWhatsAppMessage({ lines, customer, orderType, paymentMethod, totals, orderNumber }) {
   const nl = '\n'
   const items = lines
-    .map((l) => `• ${l.productName} ×${l.qty} — ${fmt(l.lineTotal)}`)
+    .map((l) => `• ${l.productName} ×${l.qty} = ${fmtShort(l.lineTotal)}`)
     .join(nl)
 
   const trackUrl = buildTrackUrl(orderNumber)
+  const delivery = orderType === 'pickup' ? 'استلام' : fmtShort(totals.deliveryFee)
 
   const content = [
-    `🍜 *طلب جديد من طوكيو*`,
-    ``,
-    `📋 *رقم الطلب:* ${orderNumber}`,
-    ``,
-    `*الطلب:*`,
+    `🍜 طلب طوكيو ${orderNumber}`,
     items,
-    ``,
-    `💰 المجموع الفرعي: ${fmt(totals.subtotal)}`,
-    `🚚 التوصيل: ${orderType === 'pickup' ? 'مجاناً (استلام)' : fmt(totals.deliveryFee)}`,
-    `*📊 الإجمالي: ${fmt(totals.total)}*`,
-    ``,
-    `👤 الاسم: ${customer.name}`,
-    `📞 التليفون: ${customer.phone}`,
-    orderType === 'delivery' ? `📍 العنوان: ${customer.address}` : `🏪 استلام من الفرع`,
-    customer.notes ? `📝 ملاحظات: ${customer.notes}` : null,
-    ``,
-    `💳 طريقة الدفع: ${PAYMENT_LABEL[paymentMethod]}`,
-    paymentMethod === PAYMENT_METHODS.ONLINE
-      ? `📎 (صورة الإيصال في المرفقات)`
-      : null,
-    ``,
-    `━━━━━━━━━━━━━━━━━━━━`,
-    `🔗 *تتبع طلبك من هنا:*`,
+    `💰 الإجمالي ${fmtShort(totals.total)} (توصيل ${delivery})`,
+    `الاسم ${customer.name}`,
+    `📞 ${customer.phone}`,
+    orderType === 'delivery' ? `📍 ${customer.address}` : '🏪 استلام من الفرع',
+    customer.notes ? `ملاحظات ${customer.notes}` : null,
+    `الدفع ${PAYMENT_LABEL[paymentMethod]}`,
     trackUrl,
-    `━━━━━━━━━━━━━━━━━━━━`,
   ].filter(Boolean)
 
   return content.join(nl)

@@ -91,7 +91,7 @@ export default function ProductForm({ initial, categories, onSubmit, onCancel })
           value={form.id}
           onChange={(e) => set('id', e.target.value.toLowerCase())}
           disabled={!!initial}
-          placeholder="مثال: crepe-nutella"
+          placeholder="مثال: pizza-mix-cheese"
           className={`${inputCls} ${initial ? 'opacity-60' : ''}`}
           dir="ltr"
         />
@@ -107,7 +107,7 @@ export default function ProductForm({ initial, categories, onSubmit, onCancel })
           type="text"
           value={form.name}
           onChange={(e) => set('name', e.target.value)}
-          placeholder="كريب نوتيلا"
+          placeholder="بيتزا ميكس جبن"
           className={inputCls}
         />
       </div>
@@ -165,7 +165,7 @@ export default function ProductForm({ initial, categories, onSubmit, onCancel })
           type="text"
           value={form.imageUrl}
           onChange={(e) => set('imageUrl', e.target.value)}
-          placeholder="/images/crype.png"
+          placeholder="/images/menu/pizza-margherita.webp"
           className={inputCls}
           dir="ltr"
         />

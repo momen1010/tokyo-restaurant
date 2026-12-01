@@ -36,3 +36,9 @@ Production-ready restaurant web app for a real Egyptian restaurant.
 ```bash
 set GOOGLE_APPLICATION_CREDENTIALS=C:\secure\key.json
 node scripts/set-admin.mjs your@email.com --role=owner
+
+## ⚠️ Before handover
+The order WhatsApp number, the Vodafone Cash wallet and the InstaPay handle in
+`src/features/checkout/domain/paymentConfig.js` are still placeholders / personal
+numbers. They must be replaced with the restaurant's own before launch.
+See [TODO-BEFORE-HANDOVER.md](TODO-BEFORE-HANDOVER.md).
