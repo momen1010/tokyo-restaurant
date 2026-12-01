@@ -1,0 +1,1648 @@
+{
+ "categories": [
+  {
+   "id": "crepe",
+   "name": "كريب",
+   "tagline": "حلو أو مالح، على مزاجك",
+   "sortOrder": 1,
+   "imageUrl": "/images/menu/crepe-chicken.webp",
+   "isActive": true
+  },
+  {
+   "id": "pizza",
+   "name": "بيتزا",
+   "tagline": "من الفرن على طول",
+   "sortOrder": 2,
+   "imageUrl": "/images/menu/pizza-margherita.webp",
+   "isActive": true
+  },
+  {
+   "id": "fatayer",
+   "name": "فطاير",
+   "tagline": "مقرمشة ومحشية",
+   "sortOrder": 3,
+   "imageUrl": "/images/menu/fatira-kofta.webp",
+   "isActive": true
+  },
+  {
+   "id": "sandwiches",
+   "name": "ساندوتشات",
+   "tagline": "لقمة ورا لقمة",
+   "sortOrder": 4,
+   "imageUrl": "/images/menu/sandwich-zinger.webp",
+   "isActive": true
+  },
+  {
+   "id": "pasta",
+   "name": "مكرونة",
+   "tagline": "صوص على قد المزاج",
+   "sortOrder": 5,
+   "imageUrl": "/images/menu/pasta-shawarma.webp",
+   "isActive": true
+  }
+ ],
+ "products": [
+  {
+   "id": "crepe-kenda",
+   "categoryId": "crepe",
+   "name": "كريب كندة",
+   "description": "خليط جبنة سايحة في كريب مقرمش.",
+   "basePrice": 8500,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [],
+   "imageUrl": "/images/menu/crepe-kenda.webp",
+   "sortOrder": 1,
+   "isActive": true
+  },
+  {
+   "id": "crepe-burger-lahma",
+   "categoryId": "crepe",
+   "name": "كريب برجر لحمة",
+   "description": "قطع برجر لحمة مع جبنة وصوص.",
+   "basePrice": 9000,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [],
+   "imageUrl": "/images/menu/crepe-burger-lahma.webp",
+   "sortOrder": 2,
+   "isActive": true
+  },
+  {
+   "id": "crepe-lahma-mafruma",
+   "categoryId": "crepe",
+   "name": "كريب لحمة مفرومة",
+   "description": "لحمة مفرومة متتبلة مع جبنة.",
+   "basePrice": 10000,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [],
+   "imageUrl": "/images/menu/crepe-lahma-mafruma.webp",
+   "sortOrder": 3,
+   "isActive": true
+  },
+  {
+   "id": "crepe-kofta",
+   "categoryId": "crepe",
+   "name": "كريب كفتة",
+   "description": "كفتة مشوية مع فلفل وجبنة.",
+   "basePrice": 9500,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [],
+   "imageUrl": "/images/menu/crepe-kofta.webp",
+   "sortOrder": 4,
+   "isActive": true
+  },
+  {
+   "id": "crepe-sogok",
+   "categoryId": "crepe",
+   "name": "كريب سجق",
+   "description": "سجق بلدي حار مع جبنة سايحة.",
+   "basePrice": 9500,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [],
+   "imageUrl": "/images/menu/crepe-sogok.webp",
+   "sortOrder": 5,
+   "isActive": true
+  },
+  {
+   "id": "crepe-sosis",
+   "categoryId": "crepe",
+   "name": "كريب سوسيس لحمة",
+   "description": "سوسيس لحمة مع جبنة وخضار.",
+   "basePrice": 8500,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [],
+   "imageUrl": "/images/menu/crepe-sosis.webp",
+   "sortOrder": 6,
+   "isActive": true
+  },
+  {
+   "id": "crepe-shawarma",
+   "categoryId": "crepe",
+   "name": "كريب شاورما فراج",
+   "description": "شاورما فراخ بصوص الثوم.",
+   "basePrice": 10000,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [],
+   "imageUrl": "/images/menu/crepe-shawarma.webp",
+   "sortOrder": 7,
+   "isActive": true
+  },
+  {
+   "id": "crepe-panee",
+   "categoryId": "crepe",
+   "name": "كريب بانيه",
+   "description": "بانيه مقرمش مع جبنة وصوص.",
+   "basePrice": 9000,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [],
+   "imageUrl": "/images/menu/crepe-panee.webp",
+   "sortOrder": 8,
+   "isActive": true
+  },
+  {
+   "id": "crepe-strips",
+   "categoryId": "crepe",
+   "name": "كريب ستريس",
+   "description": "ستربس فراخ مقرمش مع جبنة.",
+   "basePrice": 10000,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [],
+   "imageUrl": "/images/menu/crepe-strips.webp",
+   "sortOrder": 9,
+   "isActive": true
+  },
+  {
+   "id": "crepe-tawook",
+   "categoryId": "crepe",
+   "name": "كريب شيش طاووق",
+   "description": "شيش طاووق مشوي مع فلفل ألوان.",
+   "basePrice": 10500,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [],
+   "imageUrl": "/images/menu/crepe-tawook.webp",
+   "sortOrder": 10,
+   "isActive": true
+  },
+  {
+   "id": "crepe-fajita",
+   "categoryId": "crepe",
+   "name": "كريب فاهيتا",
+   "description": "فراخ فاهيتا مع فلفل وبصل.",
+   "basePrice": 10500,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [],
+   "imageUrl": "/images/menu/crepe-fajita.webp",
+   "sortOrder": 11,
+   "isActive": true
+  },
+  {
+   "id": "crepe-potato",
+   "categoryId": "crepe",
+   "name": "كريب بطاطس",
+   "description": "بطاطس مقلية مع صوص في كريب.",
+   "basePrice": 6500,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [],
+   "imageUrl": "/images/menu/crepe-potato.webp",
+   "sortOrder": 12,
+   "isActive": true
+  },
+  {
+   "id": "crepe-tuna",
+   "categoryId": "crepe",
+   "name": "كريب تونة",
+   "description": "تونة مع بصل وزيتون.",
+   "basePrice": 10000,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [],
+   "imageUrl": "/images/menu/crepe-tuna.webp",
+   "sortOrder": 13,
+   "isActive": true
+  },
+  {
+   "id": "crepe-shrimp",
+   "categoryId": "crepe",
+   "name": "كريب جمبري",
+   "description": "جمبري مع ثوم وصوص طماطم.",
+   "basePrice": 18000,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [],
+   "imageUrl": "/images/menu/crepe-shrimp.webp",
+   "sortOrder": 14,
+   "isActive": true
+  },
+  {
+   "id": "crepe-mix-cheese",
+   "categoryId": "crepe",
+   "name": "كريب ميكس جبن",
+   "description": "خليط موتزريلا ورومي وشيدر.",
+   "basePrice": 9500,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [],
+   "imageUrl": "/images/menu/crepe-mix-cheese.webp",
+   "sortOrder": 15,
+   "isActive": true
+  },
+  {
+   "id": "crepe-mix-meat",
+   "categoryId": "crepe",
+   "name": "كريب ميكس لحوم",
+   "description": "لحمة مفرومة وكفتة وسجق.",
+   "basePrice": 12000,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [],
+   "imageUrl": "/images/menu/crepe-mix-meat.webp",
+   "sortOrder": 16,
+   "isActive": true
+  },
+  {
+   "id": "crepe-mix-chicken",
+   "categoryId": "crepe",
+   "name": "كريب ميكس فراخ",
+   "description": "شاورما وستربس وشيش طاووق.",
+   "basePrice": 12000,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [],
+   "imageUrl": "/images/menu/crepe-mix-chicken.webp",
+   "sortOrder": 17,
+   "isActive": true
+  },
+  {
+   "id": "crepe-mushroom",
+   "categoryId": "crepe",
+   "name": "كريب مشروم",
+   "description": "مشروم طازج مع جبنة.",
+   "basePrice": 7000,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [],
+   "imageUrl": "/images/menu/crepe-mushroom.webp",
+   "sortOrder": 18,
+   "isActive": true
+  },
+  {
+   "id": "crepe-ranch",
+   "categoryId": "crepe",
+   "name": "كريب تشيكن رانش",
+   "description": "فراخ مع صوص رانش كريمي.",
+   "basePrice": 13000,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [],
+   "imageUrl": "/images/menu/crepe-ranch.webp",
+   "sortOrder": 19,
+   "isActive": true
+  },
+  {
+   "id": "crepe-bbq",
+   "categoryId": "crepe",
+   "name": "كريب تشيكن باربيكيو",
+   "description": "فراخ بصوص باربيكيو مدخن.",
+   "basePrice": 13000,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [],
+   "imageUrl": "/images/menu/crepe-bbq.webp",
+   "sortOrder": 20,
+   "isActive": true
+  },
+  {
+   "id": "crepe-fighter",
+   "categoryId": "crepe",
+   "name": "كريب فايتر",
+   "description": "فراخ مقرمشة حارة مع جبنة وصوص طوكيو.",
+   "basePrice": 15000,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [],
+   "imageUrl": "/images/menu/crepe-fighter.webp",
+   "sortOrder": 21,
+   "isActive": true
+  },
+  {
+   "id": "crepe-chocolate",
+   "categoryId": "crepe",
+   "name": "كريب شيكولاتة",
+   "description": "شيكولاتة سايحة في كريب سخن.",
+   "basePrice": 7000,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [],
+   "imageUrl": "/images/menu/crepe-chocolate.webp",
+   "sortOrder": 22,
+   "isActive": true
+  },
+  {
+   "id": "pizza-burger-lahma",
+   "categoryId": "pizza",
+   "name": "بيتزا برجر لحمة",
+   "description": "قطع برجر لحمة متتبلة مع موتزريلا وصوص الطماطم.",
+   "basePrice": 14500,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 4000
+    }
+   ],
+   "addOns": [
+    {
+     "id": "mozzarella",
+     "name": "اضافه موتزريلا",
+     "price": 2000
+    }
+   ],
+   "imageUrl": "/images/menu/pizza-burger-lahma.webp",
+   "sortOrder": 23,
+   "isActive": true
+  },
+  {
+   "id": "pizza-lahma-mafruma",
+   "categoryId": "pizza",
+   "name": "بيتزا لحمة مفرومة",
+   "description": "لحمة مفرومة متتبلة ومغطاة بالجبنة السايحة.",
+   "basePrice": 17000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 4000
+    }
+   ],
+   "addOns": [
+    {
+     "id": "mozzarella",
+     "name": "اضافه موتزريلا",
+     "price": 2000
+    }
+   ],
+   "imageUrl": "/images/menu/pizza-lahma-mafruma.webp",
+   "sortOrder": 24,
+   "isActive": true
+  },
+  {
+   "id": "pizza-kofta",
+   "categoryId": "pizza",
+   "name": "بيتزا كفتة",
+   "description": "كفتة مشوية على الفحم مع فلفل وموتزريلا.",
+   "basePrice": 16000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 4000
+    }
+   ],
+   "addOns": [
+    {
+     "id": "mozzarella",
+     "name": "اضافه موتزريلا",
+     "price": 2000
+    }
+   ],
+   "imageUrl": "/images/menu/pizza-kofta.webp",
+   "badge": "popular",
+   "sortOrder": 25,
+   "isActive": true
+  },
+  {
+   "id": "pizza-sogok",
+   "categoryId": "pizza",
+   "name": "بيتزا سجق",
+   "description": "سجق بلدي حار مع جبنة موتزريلا وصوص طماطم.",
+   "basePrice": 17000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 5000
+    }
+   ],
+   "addOns": [
+    {
+     "id": "mozzarella",
+     "name": "اضافه موتزريلا",
+     "price": 2000
+    }
+   ],
+   "imageUrl": "/images/menu/pizza-sogok.webp",
+   "sortOrder": 26,
+   "isActive": true
+  },
+  {
+   "id": "pizza-sosis",
+   "categoryId": "pizza",
+   "name": "بيتزا سوسيس لحمة",
+   "description": "شرائح سوسيس لحمة مع جبنة وخضار مشوية.",
+   "basePrice": 14000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 4000
+    }
+   ],
+   "addOns": [
+    {
+     "id": "mozzarella",
+     "name": "اضافه موتزريلا",
+     "price": 2000
+    }
+   ],
+   "imageUrl": "/images/menu/pizza-sosis.webp",
+   "sortOrder": 27,
+   "isActive": true
+  },
+  {
+   "id": "pizza-shawarma",
+   "categoryId": "pizza",
+   "name": "بيتزا شاورما فراخ",
+   "description": "شاورما فراخ بصوص الثوم مع موتزريلا.",
+   "basePrice": 17000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 4000
+    }
+   ],
+   "addOns": [
+    {
+     "id": "mozzarella",
+     "name": "اضافه موتزريلا",
+     "price": 2000
+    }
+   ],
+   "imageUrl": "/images/menu/pizza-shawarma.webp",
+   "badge": "popular",
+   "sortOrder": 28,
+   "isActive": true
+  },
+  {
+   "id": "pizza-panee",
+   "categoryId": "pizza",
+   "name": "بيتزا بانيه",
+   "description": "قطع بانيه مقرمشة مع جبنة وصوص طوكيو.",
+   "basePrice": 14000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 4000
+    }
+   ],
+   "addOns": [
+    {
+     "id": "mozzarella",
+     "name": "اضافه موتزريلا",
+     "price": 2000
+    }
+   ],
+   "imageUrl": "/images/menu/pizza-panee.webp",
+   "sortOrder": 29,
+   "isActive": true
+  },
+  {
+   "id": "pizza-strips",
+   "categoryId": "pizza",
+   "name": "بيتزا ستربس",
+   "description": "ستربس فراخ مقرمش مع جبنة سايحة.",
+   "basePrice": 17000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 5000
+    }
+   ],
+   "addOns": [
+    {
+     "id": "mozzarella",
+     "name": "اضافه موتزريلا",
+     "price": 2000
+    }
+   ],
+   "imageUrl": "/images/menu/pizza-strips.webp",
+   "sortOrder": 30,
+   "isActive": true
+  },
+  {
+   "id": "pizza-tawook",
+   "categoryId": "pizza",
+   "name": "بيتزا شيش طاووق",
+   "description": "شيش طاووق مشوي مع فلفل ألوان وجبنة.",
+   "basePrice": 17500,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 4500
+    }
+   ],
+   "addOns": [
+    {
+     "id": "mozzarella",
+     "name": "اضافه موتزريلا",
+     "price": 2000
+    }
+   ],
+   "imageUrl": "/images/menu/pizza-tawook.webp",
+   "sortOrder": 31,
+   "isActive": true
+  },
+  {
+   "id": "pizza-fajita",
+   "categoryId": "pizza",
+   "name": "بيتزا فاهيتا",
+   "description": "فراخ فاهيتا مع فلفل وبصل وموتزريلا.",
+   "basePrice": 18000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 4000
+    }
+   ],
+   "addOns": [
+    {
+     "id": "mozzarella",
+     "name": "اضافه موتزريلا",
+     "price": 2000
+    }
+   ],
+   "imageUrl": "/images/menu/pizza-fajita.webp",
+   "sortOrder": 32,
+   "isActive": true
+  },
+  {
+   "id": "pizza-basturma",
+   "categoryId": "pizza",
+   "name": "بيتزا بسطرمة",
+   "description": "بسطرمة بالثوم مع جبنة موتزريلا.",
+   "basePrice": 24000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 4000
+    }
+   ],
+   "addOns": [
+    {
+     "id": "mozzarella",
+     "name": "اضافه موتزريلا",
+     "price": 2000
+    }
+   ],
+   "imageUrl": "/images/menu/pizza-basturma.webp",
+   "sortOrder": 33,
+   "isActive": true
+  },
+  {
+   "id": "pizza-mix-cheese",
+   "categoryId": "pizza",
+   "name": "بيتزا ميكس جبن",
+   "description": "خليط جبنة موتزريلا ورومي وشيدر.",
+   "basePrice": 17000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 3000
+    }
+   ],
+   "addOns": [
+    {
+     "id": "mozzarella",
+     "name": "اضافه موتزريلا",
+     "price": 2000
+    }
+   ],
+   "imageUrl": "/images/menu/pizza-mix-cheese.webp",
+   "sortOrder": 34,
+   "isActive": true
+  },
+  {
+   "id": "pizza-mix-meat",
+   "categoryId": "pizza",
+   "name": "بيتزا ميكس لحوم",
+   "description": "لحمة مفرومة وكفتة وسجق في بيتزا واحدة.",
+   "basePrice": 19000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 5000
+    }
+   ],
+   "addOns": [
+    {
+     "id": "mozzarella",
+     "name": "اضافه موتزريلا",
+     "price": 2000
+    }
+   ],
+   "imageUrl": "/images/menu/pizza-mix-meat.webp",
+   "badge": "popular",
+   "sortOrder": 35,
+   "isActive": true
+  },
+  {
+   "id": "pizza-mix-chicken",
+   "categoryId": "pizza",
+   "name": "بيتزا ميكس فراخ",
+   "description": "شاورما وستربس وشيش طاووق مع جبنة.",
+   "basePrice": 18500,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 5500
+    }
+   ],
+   "addOns": [
+    {
+     "id": "mozzarella",
+     "name": "اضافه موتزريلا",
+     "price": 2000
+    }
+   ],
+   "imageUrl": "/images/menu/pizza-mix-chicken.webp",
+   "sortOrder": 36,
+   "isActive": true
+  },
+  {
+   "id": "pizza-tuna",
+   "categoryId": "pizza",
+   "name": "بيتزا تونة",
+   "description": "تونة مع بصل وزيتون وجبنة.",
+   "basePrice": 18000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 7000
+    }
+   ],
+   "addOns": [
+    {
+     "id": "mozzarella",
+     "name": "اضافه موتزريلا",
+     "price": 2000
+    }
+   ],
+   "imageUrl": "/images/menu/pizza-tuna.webp",
+   "sortOrder": 37,
+   "isActive": true
+  },
+  {
+   "id": "pizza-ranch",
+   "categoryId": "pizza",
+   "name": "بيتزا تشيكن رانش",
+   "description": "فراخ مع صوص رانش كريمي وجبنة موتزريلا.",
+   "basePrice": 19000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 5000
+    }
+   ],
+   "addOns": [
+    {
+     "id": "mozzarella",
+     "name": "اضافه موتزريلا",
+     "price": 2000
+    }
+   ],
+   "imageUrl": "/images/menu/pizza-ranch.webp",
+   "badge": "new",
+   "sortOrder": 38,
+   "isActive": true
+  },
+  {
+   "id": "pizza-bbq",
+   "categoryId": "pizza",
+   "name": "بيتزا تشيكن باربيكيو",
+   "description": "فراخ بصوص باربيكيو مدخن مع جبنة.",
+   "basePrice": 19000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 5000
+    }
+   ],
+   "addOns": [
+    {
+     "id": "mozzarella",
+     "name": "اضافه موتزريلا",
+     "price": 2000
+    }
+   ],
+   "imageUrl": "/images/menu/pizza-bbq.webp",
+   "sortOrder": 39,
+   "isActive": true
+  },
+  {
+   "id": "pizza-mushroom",
+   "categoryId": "pizza",
+   "name": "بيتزا مشروم",
+   "description": "مشروم طازج مع جبنة موتزريلا.",
+   "basePrice": 13500,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 3500
+    }
+   ],
+   "addOns": [
+    {
+     "id": "mozzarella",
+     "name": "اضافه موتزريلا",
+     "price": 2000
+    }
+   ],
+   "imageUrl": "/images/menu/pizza-mushroom.webp",
+   "sortOrder": 40,
+   "isActive": true
+  },
+  {
+   "id": "pizza-shrimp",
+   "categoryId": "pizza",
+   "name": "بيتزا جمبري",
+   "description": "جمبري مع ثوم وصوص طماطم وجبنة.",
+   "basePrice": 27000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 8000
+    }
+   ],
+   "addOns": [
+    {
+     "id": "mozzarella",
+     "name": "اضافه موتزريلا",
+     "price": 2000
+    }
+   ],
+   "imageUrl": "/images/menu/pizza-shrimp.webp",
+   "sortOrder": 41,
+   "isActive": true
+  },
+  {
+   "id": "pizza-margherita",
+   "categoryId": "pizza",
+   "name": "بيتزا مارجريتا",
+   "description": "صوص طماطم وموتزريلا وريحان.",
+   "basePrice": 13000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 3000
+    }
+   ],
+   "addOns": [
+    {
+     "id": "mozzarella",
+     "name": "اضافه موتزريلا",
+     "price": 2000
+    }
+   ],
+   "imageUrl": "/images/menu/pizza-margherita.webp",
+   "sortOrder": 42,
+   "isActive": true
+  },
+  {
+   "id": "pizza-salami",
+   "categoryId": "pizza",
+   "name": "بيتزا سلامي",
+   "description": "شرائح سلامي مع موتزريلا وصوص طماطم.",
+   "basePrice": 20000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 4000
+    }
+   ],
+   "addOns": [
+    {
+     "id": "mozzarella",
+     "name": "اضافه موتزريلا",
+     "price": 2000
+    }
+   ],
+   "imageUrl": "/images/menu/pizza-salami.webp",
+   "sortOrder": 43,
+   "isActive": true
+  },
+  {
+   "id": "fatira-burger-lahma",
+   "categoryId": "fatayer",
+   "name": "فطيرة برجر لحمة",
+   "description": "قطع برجر لحمة جوّه عجينة مقرمشة.",
+   "basePrice": 16000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 5000
+    }
+   ],
+   "addOns": [],
+   "imageUrl": "/images/menu/fatira-burger-lahma.webp",
+   "sortOrder": 44,
+   "isActive": true
+  },
+  {
+   "id": "fatira-lahma-mafruma",
+   "categoryId": "fatayer",
+   "name": "فطيرة لحمة مفرومة",
+   "description": "لحمة مفرومة متتبلة في عجينة سمسم.",
+   "basePrice": 18500,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 4000
+    }
+   ],
+   "addOns": [],
+   "imageUrl": "/images/menu/fatira-lahma-mafruma.webp",
+   "badge": "popular",
+   "sortOrder": 45,
+   "isActive": true
+  },
+  {
+   "id": "fatira-kofta",
+   "categoryId": "fatayer",
+   "name": "فطيرة كفتة",
+   "description": "كفتة مشوية مع بصل وفلفل.",
+   "basePrice": 17000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 4000
+    }
+   ],
+   "addOns": [],
+   "imageUrl": "/images/menu/fatira-kofta.webp",
+   "sortOrder": 46,
+   "isActive": true
+  },
+  {
+   "id": "fatira-sogok",
+   "categoryId": "fatayer",
+   "name": "فطيرة سجق",
+   "description": "سجق بلدي حار في عجينة مقرمشة.",
+   "basePrice": 18000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 5500
+    }
+   ],
+   "addOns": [],
+   "imageUrl": "/images/menu/fatira-sogok.webp",
+   "sortOrder": 47,
+   "isActive": true
+  },
+  {
+   "id": "fatira-sosis",
+   "categoryId": "fatayer",
+   "name": "فطيرة سوسيس لحمة",
+   "description": "سوسيس لحمة مع جبنة وخضار.",
+   "basePrice": 16000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 5000
+    }
+   ],
+   "addOns": [],
+   "imageUrl": "/images/menu/fatira-sosis.webp",
+   "sortOrder": 48,
+   "isActive": true
+  },
+  {
+   "id": "fatira-shawarma",
+   "categoryId": "fatayer",
+   "name": "فطيرة شاورما فراخ",
+   "description": "شاورما فراخ بصوص الثوم مع مخلل.",
+   "basePrice": 18500,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 3500
+    }
+   ],
+   "addOns": [],
+   "imageUrl": "/images/menu/fatira-shawarma.webp",
+   "sortOrder": 49,
+   "isActive": true
+  },
+  {
+   "id": "fatira-panee",
+   "categoryId": "fatayer",
+   "name": "فطيرة بانيه",
+   "description": "بانيه مقرمش مع جبنة وصوص.",
+   "basePrice": 16000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 4000
+    }
+   ],
+   "addOns": [],
+   "imageUrl": "/images/menu/fatira-panee.webp",
+   "sortOrder": 50,
+   "isActive": true
+  },
+  {
+   "id": "fatira-strips",
+   "categoryId": "fatayer",
+   "name": "فطيرة ستربس",
+   "description": "ستربس فراخ مقرمش مع جبنة سايحة.",
+   "basePrice": 19000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 3000
+    }
+   ],
+   "addOns": [],
+   "imageUrl": "/images/menu/fatira-strips.webp",
+   "sortOrder": 51,
+   "isActive": true
+  },
+  {
+   "id": "fatira-tawook",
+   "categoryId": "fatayer",
+   "name": "فطيرة شيش طاووق",
+   "description": "شيش طاووق مشوي مع فلفل ألوان.",
+   "basePrice": 19000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 3000
+    }
+   ],
+   "addOns": [],
+   "imageUrl": "/images/menu/fatira-tawook.webp",
+   "sortOrder": 52,
+   "isActive": true
+  },
+  {
+   "id": "fatira-fajita",
+   "categoryId": "fatayer",
+   "name": "فطيرة فاهيتا",
+   "description": "فراخ فاهيتا مع فلفل وبصل وجبنة.",
+   "basePrice": 19500,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 4500
+    }
+   ],
+   "addOns": [],
+   "imageUrl": "/images/menu/fatira-fajita.webp",
+   "sortOrder": 53,
+   "isActive": true
+  },
+  {
+   "id": "fatira-basturma",
+   "categoryId": "fatayer",
+   "name": "فطيرة بسطرمة",
+   "description": "بسطرمة بالثوم مع جبنة.",
+   "basePrice": 24000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 4000
+    }
+   ],
+   "addOns": [],
+   "imageUrl": "/images/menu/fatira-basturma.webp",
+   "sortOrder": 54,
+   "isActive": true
+  },
+  {
+   "id": "fatira-mix-cheese",
+   "categoryId": "fatayer",
+   "name": "فطيرة ميكس جبن",
+   "description": "خليط جبنة موتزريلا ورومي وشيدر.",
+   "basePrice": 18000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 4500
+    }
+   ],
+   "addOns": [],
+   "imageUrl": "/images/menu/fatira-mix-cheese.webp",
+   "sortOrder": 55,
+   "isActive": true
+  },
+  {
+   "id": "fatira-mix-meat",
+   "categoryId": "fatayer",
+   "name": "فطيرة ميكس لحوم",
+   "description": "لحمة مفرومة وكفتة وسجق مع بعض.",
+   "basePrice": 21000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 5000
+    }
+   ],
+   "addOns": [],
+   "imageUrl": "/images/menu/fatira-mix-meat.webp",
+   "sortOrder": 56,
+   "isActive": true
+  },
+  {
+   "id": "fatira-mix-chicken",
+   "categoryId": "fatayer",
+   "name": "فطيرة ميكس فراخ",
+   "description": "شاورما وستربس وشيش طاووق في فطيرة واحدة.",
+   "basePrice": 21000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 5000
+    }
+   ],
+   "addOns": [],
+   "imageUrl": "/images/menu/fatira-mix-chicken.webp",
+   "badge": "popular",
+   "sortOrder": 57,
+   "isActive": true
+  },
+  {
+   "id": "fatira-tuna",
+   "categoryId": "fatayer",
+   "name": "فطيرة تونة",
+   "description": "تونة مع بصل وزيتون.",
+   "basePrice": 19000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 5000
+    }
+   ],
+   "addOns": [],
+   "imageUrl": "/images/menu/fatira-tuna.webp",
+   "sortOrder": 58,
+   "isActive": true
+  },
+  {
+   "id": "fatira-ranch",
+   "categoryId": "fatayer",
+   "name": "فطيرة تشيكن رانش",
+   "description": "فراخ مع صوص رانش كريمي.",
+   "basePrice": 21000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 3000
+    }
+   ],
+   "addOns": [],
+   "imageUrl": "/images/menu/fatira-ranch.webp",
+   "badge": "new",
+   "sortOrder": 59,
+   "isActive": true
+  },
+  {
+   "id": "fatira-bbq",
+   "categoryId": "fatayer",
+   "name": "فطيرة تشيكن باربيكيو",
+   "description": "فراخ بصوص باربيكيو مدخن.",
+   "basePrice": 21000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 3000
+    }
+   ],
+   "addOns": [],
+   "imageUrl": "/images/menu/fatira-bbq.webp",
+   "sortOrder": 60,
+   "isActive": true
+  },
+  {
+   "id": "fatira-mushroom",
+   "categoryId": "fatayer",
+   "name": "فطيرة مشروم",
+   "description": "مشروم طازج مع جبنة.",
+   "basePrice": 14500,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 2500
+    }
+   ],
+   "addOns": [],
+   "imageUrl": "/images/menu/fatira-mushroom.webp",
+   "sortOrder": 61,
+   "isActive": true
+  },
+  {
+   "id": "fatira-shrimp",
+   "categoryId": "fatayer",
+   "name": "فطيرة جمبري",
+   "description": "جمبري مع ثوم وصوص طماطم.",
+   "basePrice": 28000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 7000
+    }
+   ],
+   "addOns": [],
+   "imageUrl": "/images/menu/fatira-shrimp.webp",
+   "sortOrder": 62,
+   "isActive": true
+  },
+  {
+   "id": "fatira-sogok-kiri",
+   "categoryId": "fatayer",
+   "name": "فطيرة سجق كيري",
+   "description": "سجق مع جبنة كيري سايحة.",
+   "basePrice": 21000,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 5500
+    }
+   ],
+   "addOns": [],
+   "imageUrl": "/images/menu/fatira-sogok-kiri.webp",
+   "sortOrder": 63,
+   "isActive": true
+  },
+  {
+   "id": "sandwich-kofta",
+   "categoryId": "sandwiches",
+   "name": "ساندوتش كفتة",
+   "description": "كفتة مشوية مع طحينة وسلطة.",
+   "basePrice": 8500,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [],
+   "imageUrl": "/images/menu/sandwich-kofta.webp",
+   "sortOrder": 64,
+   "isActive": true
+  },
+  {
+   "id": "sandwich-liver",
+   "categoryId": "sandwiches",
+   "name": "ساندوتش كبدة جريل",
+   "description": "كبدة مشوية على الجريل مع فلفل وليمون.",
+   "basePrice": 5000,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [],
+   "imageUrl": "/images/menu/sandwich-liver.webp",
+   "sortOrder": 65,
+   "isActive": true
+  },
+  {
+   "id": "sandwich-sogok",
+   "categoryId": "sandwiches",
+   "name": "ساندوتش سجق",
+   "description": "سجق بلدي حار مع بصل وفلفل.",
+   "basePrice": 8500,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [],
+   "imageUrl": "/images/menu/sandwich-sogok.webp",
+   "sortOrder": 66,
+   "isActive": true
+  },
+  {
+   "id": "sandwich-fajita",
+   "categoryId": "sandwiches",
+   "name": "ساندوتش فاهيتا فراخ",
+   "description": "فراخ فاهيتا مع فلفل وجبنة.",
+   "basePrice": 9000,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [],
+   "imageUrl": "/images/menu/sandwich-fajita.webp",
+   "sortOrder": 67,
+   "isActive": true
+  },
+  {
+   "id": "sandwich-zinger",
+   "categoryId": "sandwiches",
+   "name": "ساندوتش زنجر",
+   "description": "زنجر مقرمش حار مع صوص خاص.",
+   "basePrice": 11000,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [],
+   "imageUrl": "/images/menu/sandwich-zinger.webp",
+   "badge": "popular",
+   "sortOrder": 68,
+   "isActive": true
+  },
+  {
+   "id": "sandwich-shawarma-french",
+   "categoryId": "sandwiches",
+   "name": "ساندوتش شاورما فراخ فرنساوي",
+   "description": "شاورما فراخ فرنساوي مع بطاطس وصوص ثوم.",
+   "basePrice": 9000,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [],
+   "imageUrl": "/images/menu/sandwich-shawarma-french.webp",
+   "sortOrder": 69,
+   "isActive": true
+  },
+  {
+   "id": "sandwich-shawarma-syrian",
+   "categoryId": "sandwiches",
+   "name": "ساندوتش شاورما فراخ سوري",
+   "description": "شاورما فراخ على الطريقة السورية مع طحينة.",
+   "basePrice": 9000,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [],
+   "imageUrl": "/images/menu/sandwich-shawarma-syrian.webp",
+   "badge": "popular",
+   "sortOrder": 70,
+   "isActive": true
+  },
+  {
+   "id": "sandwich-potato",
+   "categoryId": "sandwiches",
+   "name": "ساندوتش بطاطس سوري",
+   "description": "بطاطس مقلية مع صوص سوري في عيش صاج.",
+   "basePrice": 4500,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [],
+   "imageUrl": "/images/menu/sandwich-potato.webp",
+   "sortOrder": 71,
+   "isActive": true
+  },
+  {
+   "id": "sandwich-burger-beef",
+   "categoryId": "sandwiches",
+   "name": "ساندوتش برجر لحمة",
+   "description": "برجر لحمة مع جبنة وخضار.",
+   "basePrice": 13000,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [],
+   "imageUrl": "/images/menu/sandwich-burger-beef.webp",
+   "sortOrder": 72,
+   "isActive": true
+  },
+  {
+   "id": "sandwich-burger-chicken",
+   "categoryId": "sandwiches",
+   "name": "ساندوتش برجر فراخ",
+   "description": "برجر فراخ مقرمش مع جبنة وصوص.",
+   "basePrice": 13500,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [],
+   "imageUrl": "/images/menu/sandwich-burger-chicken.webp",
+   "sortOrder": 73,
+   "isActive": true
+  },
+  {
+   "id": "sandwich-twister",
+   "categoryId": "sandwiches",
+   "name": "ساندوتش تويستر",
+   "description": "ستربس فراخ ملفوف في عيش مع صوص.",
+   "basePrice": 11000,
+   "isAvailable": true,
+   "variants": [],
+   "addOns": [],
+   "imageUrl": "/images/menu/sandwich-twister.webp",
+   "sortOrder": 74,
+   "isActive": true
+  },
+  {
+   "id": "pasta-shawarma",
+   "categoryId": "pasta",
+   "name": "مكرونة شاورما فراخ",
+   "description": "مكرونة بصوص كريمي مع شاورما فراخ وجبنة.",
+   "basePrice": 12500,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 3500
+    }
+   ],
+   "addOns": [],
+   "imageUrl": "/images/menu/pasta-shawarma.webp",
+   "badge": "popular",
+   "sortOrder": 75,
+   "isActive": true
+  },
+  {
+   "id": "pasta-beef",
+   "categoryId": "pasta",
+   "name": "مكرونة لحمة مفرومة",
+   "description": "مكرونة بصوص طماطم مع لحمة مفرومة.",
+   "basePrice": 12500,
+   "isAvailable": true,
+   "variants": [
+    {
+     "id": "m",
+     "name": "وسط",
+     "priceDelta": 0
+    },
+    {
+     "id": "l",
+     "name": "كبير",
+     "priceDelta": 3500
+    }
+   ],
+   "addOns": [],
+   "imageUrl": "/images/menu/pasta-beef.webp",
+   "sortOrder": 76,
+   "isActive": true
+  }
+ ],
+ "settings": {
+  "deliveryFee": 3000,
+  "freeDeliveryOver": null,
+  "currency": "EGP"
+ }
+}

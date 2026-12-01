@@ -1,0 +1,633 @@
+{
+ "categories": [
+  {
+   "name": "projects/tokyo-bd717/databases/(default)/documents/categories/crepe",
+   "fields": {
+    "name": {
+     "stringValue": "كريب"
+    },
+    "imageUrl": {
+     "stringValue": "/images/crype.png"
+    },
+    "tagline": {
+     "stringValue": "سخن ومحشي"
+    },
+    "id": {
+     "stringValue": "crepe"
+    },
+    "isActive": {
+     "booleanValue": true
+    },
+    "createdAt": {
+     "timestampValue": "2026-10-08T15:01:00.369Z"
+    },
+    "sortOrder": {
+     "integerValue": "1"
+    },
+    "updatedAt": {
+     "timestampValue": "2026-10-08T15:01:00.369Z"
+    }
+   },
+   "createTime": "2026-10-03T16:01:11.970559Z",
+   "updateTime": "2026-10-08T15:01:00.616618Z"
+  },
+  {
+   "name": "projects/tokyo-bd717/databases/(default)/documents/categories/pasta",
+   "fields": {
+    "createdAt": {
+     "timestampValue": "2026-10-08T15:01:01.440Z"
+    },
+    "updatedAt": {
+     "timestampValue": "2026-10-08T15:01:01.440Z"
+    },
+    "sortOrder": {
+     "integerValue": "4"
+    },
+    "name": {
+     "stringValue": "مكرونات"
+    },
+    "isActive": {
+     "booleanValue": true
+    },
+    "tagline": {
+     "stringValue": "صوص على قد المزاج"
+    },
+    "imageUrl": {
+     "stringValue": "/images/pasta.webp"
+    },
+    "id": {
+     "stringValue": "pasta"
+    }
+   },
+   "createTime": "2026-10-03T16:01:11.970559Z",
+   "updateTime": "2026-10-08T15:01:01.466175Z"
+  },
+  {
+   "name": "projects/tokyo-bd717/databases/(default)/documents/categories/pies-pizza",
+   "fields": {
+    "isActive": {
+     "booleanValue": true
+    },
+    "sortOrder": {
+     "integerValue": "2"
+    },
+    "updatedAt": {
+     "timestampValue": "2026-10-08T15:01:00.960Z"
+    },
+    "id": {
+     "stringValue": "pies-pizza"
+    },
+    "tagline": {
+     "stringValue": "من الفرن للطبق"
+    },
+    "createdAt": {
+     "timestampValue": "2026-10-08T15:01:00.960Z"
+    },
+    "name": {
+     "stringValue": "فطائر وبيتزا"
+    },
+    "imageUrl": {
+     "stringValue": "/images/pizza.webp"
+    }
+   },
+   "createTime": "2026-10-03T16:01:11.970559Z",
+   "updateTime": "2026-10-08T15:01:00.969305Z"
+  },
+  {
+   "name": "projects/tokyo-bd717/databases/(default)/documents/categories/sandwiches",
+   "fields": {
+    "isActive": {
+     "booleanValue": true
+    },
+    "sortOrder": {
+     "integerValue": "3"
+    },
+    "updatedAt": {
+     "timestampValue": "2026-10-08T15:01:01.199Z"
+    },
+    "id": {
+     "stringValue": "sandwiches"
+    },
+    "createdAt": {
+     "timestampValue": "2026-10-08T15:01:01.199Z"
+    },
+    "tagline": {
+     "stringValue": "لقمة ورا لقمة"
+    },
+    "imageUrl": {
+     "stringValue": "/images/burger.webp"
+    },
+    "name": {
+     "stringValue": "ساندوتشات"
+    }
+   },
+   "createTime": "2026-10-03T16:01:11.970559Z",
+   "updateTime": "2026-10-08T15:01:01.218113Z"
+  }
+ ],
+ "products": [
+  {
+   "name": "projects/tokyo-bd717/databases/(default)/documents/products/crepe-chicken",
+   "fields": {
+    "imageUrl": {
+     "stringValue": "/images/crype.png"
+    },
+    "categoryId": {
+     "stringValue": "crepe"
+    },
+    "isAvailable": {
+     "booleanValue": true
+    },
+    "name": {
+     "stringValue": "كريب فراخ"
+    },
+    "basePrice": {
+     "integerValue": "7500"
+    },
+    "isActive": {
+     "booleanValue": true
+    },
+    "addOns": {
+     "arrayValue": {
+      "values": [
+       {
+        "mapValue": {
+         "fields": {
+          "id": {
+           "stringValue": "cheese"
+          },
+          "name": {
+           "stringValue": "جبنة زيادة"
+          },
+          "price": {
+           "integerValue": "1000"
+          }
+         }
+        }
+       }
+      ]
+     }
+    },
+    "description": {
+     "stringValue": "فراخ متتبلة مع جبنة وخضار طازة."
+    },
+    "createdAt": {
+     "timestampValue": "2026-10-08T15:01:01.745Z"
+    },
+    "sortOrder": {
+     "integerValue": "1"
+    },
+    "id": {
+     "stringValue": "crepe-chicken"
+    },
+    "updatedAt": {
+     "timestampValue": "2026-10-08T15:01:01.745Z"
+    },
+    "variants": {
+     "arrayValue": {
+      "values": [
+       {
+        "mapValue": {
+         "fields": {
+          "id": {
+           "stringValue": "m"
+          },
+          "name": {
+           "stringValue": "وسط"
+          },
+          "priceDelta": {
+           "integerValue": "0"
+          }
+         }
+        }
+       },
+       {
+        "mapValue": {
+         "fields": {
+          "id": {
+           "stringValue": "l"
+          },
+          "name": {
+           "stringValue": "كبير"
+          },
+          "priceDelta": {
+           "integerValue": "2500"
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   "createTime": "2026-10-03T16:01:11.970559Z",
+   "updateTime": "2026-10-08T15:01:01.932248Z"
+  },
+  {
+   "name": "projects/tokyo-bd717/databases/(default)/documents/products/crepe-sweet",
+   "fields": {
+    "basePrice": {
+     "integerValue": "6500"
+    },
+    "isActive": {
+     "booleanValue": true
+    },
+    "addOns": {
+     "arrayValue": {}
+    },
+    "variants": {
+     "arrayValue": {
+      "values": [
+       {
+        "mapValue": {
+         "fields": {
+          "id": {
+           "stringValue": "m"
+          },
+          "name": {
+           "stringValue": "وسط"
+          },
+          "priceDelta": {
+           "integerValue": "0"
+          }
+         }
+        }
+       },
+       {
+        "mapValue": {
+         "fields": {
+          "id": {
+           "stringValue": "l"
+          },
+          "name": {
+           "stringValue": "كبير"
+          },
+          "priceDelta": {
+           "integerValue": "2500"
+          }
+         }
+        }
+       }
+      ]
+     }
+    },
+    "createdAt": {
+     "timestampValue": "2026-10-08T15:01:02.167Z"
+    },
+    "sortOrder": {
+     "integerValue": "2"
+    },
+    "updatedAt": {
+     "timestampValue": "2026-10-08T15:01:02.167Z"
+    },
+    "categoryId": {
+     "stringValue": "crepe"
+    },
+    "description": {
+     "stringValue": "شوكولاتة سايحة مع موز."
+    },
+    "name": {
+     "stringValue": "كريب شوكولاتة"
+    },
+    "imageUrl": {
+     "stringValue": "/images/crype.png"
+    },
+    "isAvailable": {
+     "booleanValue": true
+    },
+    "id": {
+     "stringValue": "crepe-sweet"
+    }
+   },
+   "createTime": "2026-10-03T16:01:11.970559Z",
+   "updateTime": "2026-10-08T15:01:02.181802Z"
+  },
+  {
+   "name": "projects/tokyo-bd717/databases/(default)/documents/products/pasta-alfredo",
+   "fields": {
+    "isAvailable": {
+     "booleanValue": true
+    },
+    "createdAt": {
+     "timestampValue": "2026-10-08T15:01:03.338Z"
+    },
+    "sortOrder": {
+     "integerValue": "1"
+    },
+    "updatedAt": {
+     "timestampValue": "2026-10-08T15:01:03.338Z"
+    },
+    "id": {
+     "stringValue": "pasta-alfredo"
+    },
+    "name": {
+     "stringValue": "مكرونة ألفريدو"
+    },
+    "basePrice": {
+     "integerValue": "8500"
+    },
+    "addOns": {
+     "arrayValue": {}
+    },
+    "imageUrl": {
+     "stringValue": "/images/pasta.webp"
+    },
+    "variants": {
+     "arrayValue": {}
+    },
+    "categoryId": {
+     "stringValue": "pasta"
+    },
+    "description": {
+     "stringValue": "كريمة وجبنة وفراخ مشوية."
+    },
+    "isActive": {
+     "booleanValue": true
+    }
+   },
+   "createTime": "2026-10-03T16:01:11.970559Z",
+   "updateTime": "2026-10-08T15:01:03.346297Z"
+  },
+  {
+   "name": "projects/tokyo-bd717/databases/(default)/documents/products/pasta-red",
+   "fields": {
+    "categoryId": {
+     "stringValue": "pasta"
+    },
+    "isAvailable": {
+     "booleanValue": true
+    },
+    "imageUrl": {
+     "stringValue": "/images/pasta.webp"
+    },
+    "addOns": {
+     "arrayValue": {}
+    },
+    "variants": {
+     "arrayValue": {}
+    },
+    "basePrice": {
+     "integerValue": "7500"
+    },
+    "id": {
+     "stringValue": "pasta-red"
+    },
+    "name": {
+     "stringValue": "مكرونة صوص أحمر"
+    },
+    "isActive": {
+     "booleanValue": true
+    },
+    "description": {
+     "stringValue": "صوص طماطم حار على الطريقة الإيطالية."
+    },
+    "createdAt": {
+     "timestampValue": "2026-10-08T15:01:03.570Z"
+    },
+    "sortOrder": {
+     "integerValue": "2"
+    },
+    "updatedAt": {
+     "timestampValue": "2026-10-08T15:01:03.570Z"
+    }
+   },
+   "createTime": "2026-10-03T16:01:11.970559Z",
+   "updateTime": "2026-10-08T15:01:03.597360Z"
+  },
+  {
+   "name": "projects/tokyo-bd717/databases/(default)/documents/products/pie-cheese",
+   "fields": {
+    "id": {
+     "stringValue": "pie-cheese"
+    },
+    "name": {
+     "stringValue": "فطيرة جبنة"
+    },
+    "variants": {
+     "arrayValue": {}
+    },
+    "categoryId": {
+     "stringValue": "pies-pizza"
+    },
+    "description": {
+     "stringValue": "عجينة مقرمشة وحشو جبنة غني."
+    },
+    "addOns": {
+     "arrayValue": {}
+    },
+    "isActive": {
+     "booleanValue": true
+    },
+    "createdAt": {
+     "timestampValue": "2026-10-08T15:01:02.643Z"
+    },
+    "sortOrder": {
+     "integerValue": "2"
+    },
+    "updatedAt": {
+     "timestampValue": "2026-10-08T15:01:02.643Z"
+    },
+    "imageUrl": {
+     "stringValue": "/images/pizza.webp"
+    },
+    "basePrice": {
+     "integerValue": "7000"
+    },
+    "isAvailable": {
+     "booleanValue": false
+    }
+   },
+   "createTime": "2026-10-03T16:01:11.970559Z",
+   "updateTime": "2026-10-08T15:01:02.650274Z"
+  },
+  {
+   "name": "projects/tokyo-bd717/databases/(default)/documents/products/pizza-margherita",
+   "fields": {
+    "addOns": {
+     "arrayValue": {}
+    },
+    "imageUrl": {
+     "stringValue": "/images/pizza.webp"
+    },
+    "isAvailable": {
+     "booleanValue": true
+    },
+    "categoryId": {
+     "stringValue": "pies-pizza"
+    },
+    "basePrice": {
+     "integerValue": "9000"
+    },
+    "isActive": {
+     "booleanValue": true
+    },
+    "id": {
+     "stringValue": "pizza-margherita"
+    },
+    "name": {
+     "stringValue": "بيتزا مارجريتا"
+    },
+    "sortOrder": {
+     "integerValue": "1"
+    },
+    "createdAt": {
+     "timestampValue": "2026-10-08T15:01:02.404Z"
+    },
+    "updatedAt": {
+     "timestampValue": "2026-10-08T15:01:02.404Z"
+    },
+    "variants": {
+     "arrayValue": {
+      "values": [
+       {
+        "mapValue": {
+         "fields": {
+          "id": {
+           "stringValue": "m"
+          },
+          "name": {
+           "stringValue": "وسط"
+          },
+          "priceDelta": {
+           "integerValue": "0"
+          }
+         }
+        }
+       },
+       {
+        "mapValue": {
+         "fields": {
+          "id": {
+           "stringValue": "l"
+          },
+          "name": {
+           "stringValue": "كبير"
+          },
+          "priceDelta": {
+           "integerValue": "2500"
+          }
+         }
+        }
+       }
+      ]
+     }
+    },
+    "description": {
+     "stringValue": "صوص طماطم وموتزاريلا وريحان."
+    }
+   },
+   "createTime": "2026-10-03T16:01:11.970559Z",
+   "updateTime": "2026-10-08T15:01:02.411769Z"
+  },
+  {
+   "name": "projects/tokyo-bd717/databases/(default)/documents/products/sandwich-crispy",
+   "fields": {
+    "name": {
+     "stringValue": "ساندوتش برجر"
+    },
+    "variants": {
+     "arrayValue": {}
+    },
+    "sortOrder": {
+     "integerValue": "2"
+    },
+    "createdAt": {
+     "timestampValue": "2026-10-08T15:01:03.106Z"
+    },
+    "updatedAt": {
+     "timestampValue": "2026-10-08T15:52:23.365Z"
+    },
+    "description": {
+     "stringValue": "برجر مشوي وخس وصوص خاص."
+    },
+    "isActive": {
+     "booleanValue": true
+    },
+    "addOns": {
+     "arrayValue": {}
+    },
+    "basePrice": {
+     "integerValue": "6500"
+    },
+    "categoryId": {
+     "stringValue": "sandwiches"
+    },
+    "id": {
+     "stringValue": "sandwich-crispy"
+    },
+    "imageUrl": {
+     "stringValue": "/images/burger2.webp"
+    },
+    "isAvailable": {
+     "booleanValue": true
+    }
+   },
+   "createTime": "2026-10-03T16:01:11.970559Z",
+   "updateTime": "2026-10-08T15:52:23.389779Z"
+  },
+  {
+   "name": "projects/tokyo-bd717/databases/(default)/documents/products/sandwich-shawerma",
+   "fields": {
+    "id": {
+     "stringValue": "sandwich-shawerma"
+    },
+    "variants": {
+     "arrayValue": {}
+    },
+    "addOns": {
+     "arrayValue": {
+      "values": [
+       {
+        "mapValue": {
+         "fields": {
+          "id": {
+           "stringValue": "sauce"
+          },
+          "name": {
+           "stringValue": "صوص زيادة"
+          },
+          "price": {
+           "integerValue": "500"
+          }
+         }
+        }
+       }
+      ]
+     }
+    },
+    "description": {
+     "stringValue": "زينجر بصوص الرانش و  الثوم والمخلل."
+    },
+    "isActive": {
+     "booleanValue": true
+    },
+    "categoryId": {
+     "stringValue": "sandwiches"
+    },
+    "updatedAt": {
+     "timestampValue": "2026-10-08T15:51:56.070Z"
+    },
+    "sortOrder": {
+     "integerValue": "1"
+    },
+    "createdAt": {
+     "timestampValue": "2026-10-08T15:01:02.874Z"
+    },
+    "basePrice": {
+     "integerValue": "6000"
+    },
+    "imageUrl": {
+     "stringValue": "/images/burger.webp"
+    },
+    "isAvailable": {
+     "booleanValue": true
+    },
+    "name": {
+     "stringValue": "ساندوتش زنجر كريسبي"
+    }
+   },
+   "createTime": "2026-10-03T16:01:11.970559Z",
+   "updateTime": "2026-10-08T15:51:56.103780Z"
+  }
+ ]
+}
