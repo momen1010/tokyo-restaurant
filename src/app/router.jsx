@@ -6,6 +6,8 @@ import AdminLayout from './layouts/AdminLayout.jsx'
 import TrackOrderPage from '@/features/tracking/TrackOrderPage.jsx'
 import HomePage from '@/features/home/HomePage.jsx'
 import MenuPage from '@/features/menu/MenuPage.jsx'
+import CategoriesPage from '@/features/admin/categories/CategoriesPage.jsx'
+import SettingsPage from '@/features/admin/settings/SettingsPage.jsx'
 import ProductsPage from '@/features/admin/Products/ProductsPage.jsx'
 import LoginPage from '@/features/auth/LoginPage.jsx'
 import AccountPage from '@/features/auth/AccountPage.jsx'
@@ -95,21 +97,9 @@ export const router = createBrowserRouter(
       ),
       children: [
         { index: true, element: wait(<AdminDashboard />) },
-        { path: 'products', element: wait(<ProductsPage />) },  // ← جديد
-      ],
-    },
-    {
-      path: '/admin',
-      element: (
-        <RequireAdmin>
-          <AdminLayout />
-        </RequireAdmin>
-      ),
-      children: [
-        {
-          index: true,
-          element: wait(<AdminDashboard />),
-        },
+        { path: 'products', element: wait(<ProductsPage />) },
+        { path: 'categories', element: wait(<CategoriesPage />) },
+        { path: 'settings', element: wait(<SettingsPage />) },
       ],
     },
   ],

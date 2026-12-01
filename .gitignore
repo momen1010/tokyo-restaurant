@@ -13,4 +13,6 @@ service-account-key.json
 *service-account*.json
 *firebase-adminsdk*.json
 .env
-.env.local
+.env.localfirebase.local.json
+seed-local.mjs
+shot-local.mjs

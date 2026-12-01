@@ -67,7 +67,7 @@ export const getAuthClient = () =>
     'auth',
     getAuth,
     (auth) => {
-      connectAuthEmulator(auth, 'http://127.0.0.1:9099')
+      connectAuthEmulator(auth, `http://127.0.0.1:${Number(import.meta.env.VITE_AUTH_EMU_PORT) || 9099}`)
     }
   )
 
@@ -79,7 +79,7 @@ export const getDb = () =>
     'db',
     getFirestore,
     (db) => {
-      connectFirestoreEmulator(db, '127.0.0.1', 8080)
+      connectFirestoreEmulator(db, '127.0.0.1', Number(import.meta.env.VITE_FIRESTORE_EMU_PORT) || 8080)
     }
   )
 

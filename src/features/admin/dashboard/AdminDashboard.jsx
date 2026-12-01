@@ -1,111 +1,78 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useAuth } from '@/features/auth/AuthProvider.jsx'
-import { subscribeOrders, computeStats, getOrder } from '../data/adminOrdersRepo.js'
+import { subscribeOrders } from '../data/adminOrdersRepo.js'
+import { STATUS_LABEL_AR } from '../data/orderStatus.js'
 import useOrderNotification from '../hooks/useOrderNotification.js'
-import StatsCards from './StatsCards.jsx'
-import OrdersList from './OrdersList.jsx'
-import OrderDetail from './OrderDetail.jsx'
+import { PageHeader, StatCard, ErrorState, Panel, StatusBadge, money, formatDay } from '../ui/AdminUI.jsx'
+import OrdersTable from './OrdersTable.jsx'
+
+const toDate = (ts) => (ts?.toDate ? ts.toDate() : ts ? new Date(ts) : null)
+const sameDay = (a, b) => a && b && a.toDateString() === b.toDateString()
 
 export default function AdminDashboard() {
   const { user } = useAuth()
   const [orders, setOrders] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
-  const [filter, setFilter] = useState('all')
-  const [selectedId, setSelectedId] = useState(null)
-  const [selectedOrder, setSelectedOrder] = useState(null)
 
-  // Subscribe to orders
   useEffect(() => {
     if (!user) return undefined
     setLoading(true)
-    setError(null)
-
     const unsub = subscribeOrders(
-      { max: 200 },
-      (data) => {
-        setOrders(data)
-        setLoading(false)
-      },
-      (err) => {
-        console.error('[AdminDashboard] subscribe error:', err)
-        setError('تعذر تحميل الطلبات. حاول تحديث الصفحة.')
-        setLoading(false)
-      }
+      { max: 500 },
+      (d) => { setOrders(d); setLoading(false) },
+      () => { setError('تعذر تحميل الطلبات. حاول تحديث الصفحة.'); setLoading(false) }
     )
-
     return () => unsub()
   }, [user])
 
-  // Notify on new orders
   useOrderNotification(orders, true)
 
-  // Fetch selected order
-  useEffect(() => {
-    if (!selectedId) {
-      setSelectedOrder(null)
-      return
+  const stats = useMemo(() => {
+    const today = new Date()
+    const active = orders.filter((o) => o.status !== 'cancelled')
+    const delivered = orders.filter((o) => o.status === 'delivered')
+    const inProgress = orders.filter((o) => ['confirmed', 'preparing', 'ready', 'out_for_delivery'].includes(o.status))
+    const todays = active.filter((o) => sameDay(toDate(o.createdAt), today))
+    const dist = Object.keys(STATUS_LABEL_AR).map((k) => ({ key: k, n: orders.filter((o) => o.status === k).length })).filter((x) => x.n > 0)
+    return {
+      total: orders.length,
+      fresh: orders.filter((o) => o.status === 'new').length,
+      inProgress: inProgress.length,
+      revenue: delivered.reduce((s, o) => s + (o.total ?? 0), 0),
+      expected: [...inProgress, ...orders.filter((o) => o.status === 'new')].reduce((s, o) => s + (o.total ?? 0), 0),
+      todayCount: todays.length,
+      todayRevenue: todays.reduce((s, o) => s + (o.total ?? 0), 0),
+      avg: delivered.length ? Math.round(delivered.reduce((s, o) => s + (o.total ?? 0), 0) / delivered.length) : 0,
+      dist,
     }
-    const fromList = orders.find((o) => o.id === selectedId)
-    if (fromList) {
-      setSelectedOrder(fromList)
-      return
-    }
-    getOrder(selectedId).then(setSelectedOrder).catch(console.error)
-  }, [selectedId, orders])
-
-  const stats = useMemo(() => computeStats(orders), [orders])
-
-  // Auto-select first order
-  useEffect(() => {
-    if (!selectedId && orders.length > 0 && filter === 'all') {
-      setSelectedId(orders[0].id)
-    }
-  }, [orders, selectedId, filter])
-
-  if (loading) {
-    return <div className="p-8 text-center text-paper/60">جاري تحميل الطلبات...</div>
-  }
-
-  if (error) {
-    return (
-      <div className="p-8 text-center text-blood-bright" role="alert">
-        {error}
-      </div>
-    )
-  }
+  }, [orders])
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-white sm:text-3xl">لوحة التحكم</h1>
-        <p className="mt-1 text-sm text-paper/60">
-          متابعة الطلبات الحية وتحديث حالتها
-        </p>
+      <PageHeader title="لوحة التحكم" subtitle="متابعة الطلبات الحية وتحديث حالتها" />
+      {error && <ErrorState>{error}</ErrorState>}
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <StatCard label="طلبات اليوم" value={loading ? '...' : stats.todayCount} hint={loading ? '' : money(stats.todayRevenue)} />
+        <StatCard label="جديدة" value={loading ? '...' : stats.fresh} accent="text-blood-bright" hint="تنتظر التأكيد" />
+        <StatCard label="قيد التنفيذ" value={loading ? '...' : stats.inProgress} accent="text-amber-400" />
+        <StatCard label="إجمالي الطلبات" value={loading ? '...' : stats.total} />
+        <StatCard label="الإيرادات (مُسلّمة)" value={loading ? '...' : money(stats.revenue)} accent="text-emerald-400" />
+        <StatCard label="إيرادات متوقعة" value={loading ? '...' : money(stats.expected)} hint="جديد وقيد التنفيذ" />
+        <StatCard label="متوسط الطلب" value={loading ? '...' : money(stats.avg)} hint="للطلبات المُسلّمة" />
+        <Panel className="!p-4" title="حسب الحالة">
+          <div className="flex flex-wrap gap-2">
+            {stats.dist.length === 0 && <span className="text-xs text-paper/40">لا توجد طلبات</span>}
+            {stats.dist.map((d) => (
+              <span key={d.key} className="inline-flex items-center gap-1.5">
+                <StatusBadge status={d.key} />
+                <span className="text-xs font-bold text-paper/70">{d.n}</span>
+              </span>
+            ))}
+          </div>
+        </Panel>
       </div>
-
-      <StatsCards stats={stats} />
-
-      <div className="grid gap-6 lg:grid-cols-[380px_1fr]">
-        <div className="rounded-card border border-coal-line bg-coal/20 p-4">
-          <OrdersList
-            orders={orders}
-            selectedId={selectedId}
-            onSelect={setSelectedId}
-            filter={filter}
-            onFilterChange={setFilter}
-          />
-        </div>
-
-        <div className="rounded-card border border-coal-line bg-coal/20 p-4 sm:p-6">
-          <OrderDetail
-            order={selectedOrder}
-            onUpdated={() => {
-              // Subscription updates orders automatically
-            }}
-          />
-        </div>
-      </div>
+      <OrdersTable orders={orders} loading={loading} />
     </div>
   )
 }
