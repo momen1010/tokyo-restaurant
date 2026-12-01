@@ -1,0 +1,36 @@
+import { initializeTestEnvironment, assertSucceeds, assertFails } from '@firebase/rules-unit-testing'
+import { readFileSync } from 'fs'
+import { doc, setDoc, updateDoc, deleteDoc, getDoc, serverTimestamp } from 'firebase/firestore'
+const env = await initializeTestEnvironment({ projectId: 'demo-rules', firestore: { host: 'localhost', port: 8081, rules: readFileSync('firestore.rules', 'utf8') } })
+await env.withSecurityRulesDisabled(async (c) => {
+  const d = c.firestore()
+  await setDoc(doc(d, 'orders/o1'), { status: 'new', total: 100, customerId: 'u1', items: [] })
+  await setDoc(doc(d, 'orders/o2'), { status: 'delivered', total: 50, customerId: 'u1' })
+})
+const admin = env.authenticatedContext('a1', { admin: true, role: 'owner' }).firestore()
+const user = env.authenticatedContext('u1').firestore()
+const anon = env.unauthenticatedContext().firestore()
+const kitchen = env.authenticatedContext('k1', { role: 'kitchen' }).firestore()
+const fakeAdmin = env.authenticatedContext('x1', { admin: 'true' }).firestore()
+let ok = 0, bad = 0
+const t = async (name, p) => { try { await p; ok++; console.log('PASS', name) } catch (e) { bad++; console.log('FAIL', name, e.message.slice(0, 80)) } }
+const st = (s) => ({ status: s, updatedAt: serverTimestamp() })
+await t('admin new->confirmed', assertSucceeds(updateDoc(doc(admin, 'orders/o1'), st('confirmed'))))
+await t('admin confirmed->preparing', assertSucceeds(updateDoc(doc(admin, 'orders/o1'), st('preparing'))))
+await t('admin notes', assertSucceeds(updateDoc(doc(admin, 'orders/o1'), { notes: 'ok' })))
+await t('admin skip preparing->delivered denied', assertFails(updateDoc(doc(admin, 'orders/o1'), st('delivered'))))
+await t('admin delivered->new denied', assertFails(updateDoc(doc(admin, 'orders/o2'), st('new'))))
+await t('admin change total denied', assertFails(updateDoc(doc(admin, 'orders/o1'), { total: 1 })))
+await t('admin status+total denied', assertFails(updateDoc(doc(admin, 'orders/o1'), { ...st('ready'), total: 1 })))
+await t('admin bad updatedAt denied', assertFails(updateDoc(doc(admin, 'orders/o1'), { status: 'ready', updatedAt: new Date() })))
+await t('admin delete denied', assertFails(deleteDoc(doc(admin, 'orders/o1'))))
+await t('admin create denied', assertFails(setDoc(doc(admin, 'orders/o9'), { status: 'new' })))
+await t('customer update denied', assertFails(updateDoc(doc(user, 'orders/o1'), st('cancelled'))))
+await t('anon update denied', assertFails(updateDoc(doc(anon, 'orders/o1'), st('cancelled'))))
+await t('kitchen update denied', assertFails(updateDoc(doc(kitchen, 'orders/o1'), st('ready'))))
+await t('admin:"true" string denied', assertFails(updateDoc(doc(fakeAdmin, 'orders/o1'), st('ready'))))
+await t('customer reads own order', assertSucceeds(getDoc(doc(user, 'orders/o1'))))
+await t('anon read denied', assertFails(getDoc(doc(anon, 'orders/o1'))))
+console.log({ ok, bad })
+await env.cleanup()
+process.exit(bad ? 1 : 0)

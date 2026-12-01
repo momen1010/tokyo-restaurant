@@ -11,6 +11,14 @@ service cloud.firestore {
     function isStaff() { return isAdmin() || (role() != null && role() in ['kitchen', 'delivery', 'cashier']); }
     function isSelf(uid) { return signedIn() && request.auth.uid == uid; }
     function validMoney(v) { return v is int && v >= 0 && v <= 10000000; }
+    // Allowed order status moves. MUST match src/features/admin/data/orderStatus.js.
+    function statusMoveOk(from, to) {
+      return (from == 'new' && to in ['confirmed', 'cancelled'])
+        || (from == 'confirmed' && to in ['preparing', 'cancelled'])
+        || (from == 'preparing' && to in ['ready', 'cancelled'])
+        || (from == 'ready' && to in ['out_for_delivery', 'delivered'])
+        || (from == 'out_for_delivery' && to == 'delivered');
+    }
     function validName(v) { return v is string && v.size() > 0 && v.size() <= 120; }
 
     // ---------- catalog: public READ of active docs, admin WRITE ----------
@@ -50,10 +58,20 @@ service cloud.firestore {
       allow delete: if false;
     }
 
-    // ---------- orders: clients read only; all writes via Cloud Functions ----------
+    // ---------- orders: clients read only; creation via Cloud Functions ----------
+    // Admin (custom claim admin == true) may only move the status along an allowed
+    // path and set updatedAt / notes. Nothing else on the order can be changed.
     match /orders/{orderId} {
       allow read: if (signedIn() && resource.data.customerId == request.auth.uid) || isStaff();
-      allow write: if false;
+      allow create, delete: if false;
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt', 'notes'])
+        && (!('status' in request.resource.data.diff(resource.data).affectedKeys())
+            || statusMoveOk(resource.data.status, request.resource.data.status))
+        && (!('updatedAt' in request.resource.data.diff(resource.data).affectedKeys())
+            || request.resource.data.updatedAt == request.time)
+        && (!('notes' in request.resource.data.diff(resource.data).affectedKeys())
+            || (request.resource.data.notes is string && request.resource.data.notes.size() <= 1000));
       match /timeline/{eid} {
         allow read: if (signedIn() && get(/databases/$(database)/documents/orders/$(orderId)).data.customerId == request.auth.uid) || isStaff();
         allow write: if false;
