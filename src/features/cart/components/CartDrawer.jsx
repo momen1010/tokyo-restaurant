@@ -1,171 +1,62 @@
 import { Link } from 'react-router-dom'
 import Drawer from '@/shared/ui/Drawer.jsx'
-import Button from '@/shared/ui/Button.jsx'
 import { formatEGP } from '@/shared/lib/money.js'
-import { LIMITS } from '../domain/cartMath.js'
 import { useCart } from '../CartProvider.jsx'
-
-const ISSUE_AR = {
-  'not-found': 'المنتج ده اتشال من المنيو',
-  unavailable: 'غير متاح حالياً',
-  'invalid-variant': 'الحجم ده لم يعد متاحاً',
-  'variant-required': 'لازم تختار الحجم',
-  'invalid-addon': 'إضافة لم تعد متاحة',
-}
+import CartLine from './CartLine.jsx'
 
 const Row = ({ label, value, strong }) => (
-  <div className={`flex justify-between ${strong ? 'text-lg font-bold' : 'text-paper/80'}`}>
+  <div className={`flex items-center justify-between ${strong ? 'text-xl font-bold text-white' : 'text-paper/75'}`}>
     <span>{label}</span>
-    <span>{value}</span>
+    <span className={strong ? 'text-blood-bright' : ''}>{value}</span>
   </div>
 )
 
 export default function CartDrawer() {
-  const {
-    drawerOpen,
-    closeDrawer,
-    ready,
-    items,
-    summary,
-    orderType,
-    setOrderType,
-    setQty,
-    remove,
-    removeInvalid,
-  } = useCart()
-
-  // Don't allow checkout if there are issues (invalid items)
+  const { drawerOpen, closeDrawer, ready, items, summary, orderType, setOrderType, setQty, remove, removeInvalid } = useCart()
   const canCheckout = ready && items.length > 0 && !summary.hasIssues
+  const count = summary?.itemCount ?? items.length
 
   return (
-    <Drawer open={drawerOpen} onClose={closeDrawer} title="سلتك">
+    <Drawer open={drawerOpen} onClose={closeDrawer} title={count ? `سلتك (${count})` : 'سلتك'}>
       {!ready ? (
-        <p className="p-5 text-paper/70">جاري التحميل...</p>
+        <div className="space-y-3 p-5">{[0, 1].map((i) => <div key={i} className="h-24 animate-pulse rounded-xl bg-coal-soft" />)}</div>
       ) : items.length === 0 ? (
-        <div className="space-y-4 p-5">
-          <p className="text-paper/70">السلة فاضية. ابدأ باختيار حاجة من المنيو.</p>
-          <Button to="/menu" onClick={closeDrawer}>تصفح المنيو</Button>
+        <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
+          <span className="grid h-20 w-20 place-items-center rounded-full bg-blood/10 text-blood-bright">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="9" cy="21" r="1" /><circle cx="20" cy="21" r="1" /><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6" /></svg>
+          </span>
+          <p className="text-lg font-bold text-white">السلة فاضية</p>
+          <p className="text-paper/60">ابدأ باختيار حاجة حلوة من المنيو.</p>
+          <Link to="/menu" onClick={closeDrawer} className="min-h-[48px] rounded-md bg-blood px-6 py-3 font-bold text-white transition-colors hover:bg-blood-bright">تصفح المنيو</Link>
         </div>
       ) : (
         <>
-          <ul className="flex-1 space-y-3 overflow-y-auto p-5">
-            {summary.lines.map((l, i) => (
-              <li key={i} className="rounded-lg border border-coal-line p-3">
-                <div className="flex justify-between gap-3">
-                  <p className="font-bold">{l.product?.name ?? 'منتج غير موجود'}</p>
-                  {!l.issue && <p className="font-bold">{formatEGP(l.lineTotal)}</p>}
-                </div>
-                {!l.issue && (
-                  <p className="text-sm text-paper/60">
-                    {[l.variant?.name, ...l.addOns.map((a) => a.name)]
-                      .filter(Boolean)
-                      .join(' • ')}
-                  </p>
-                )}
-                {l.issue && (
-                  <p role="alert" className="text-sm text-blood-bright">
-                    {ISSUE_AR[l.issue]}
-                  </p>
-                )}
-                <div className="mt-2 flex items-center justify-between">
-                  {!l.issue ? (
-                    <div className="flex items-center rounded-md border border-coal-line">
-                      <button
-                        type="button"
-                        aria-label="تقليل"
-                        className="h-11 w-11"
-                        onClick={() => setQty(i, l.line.qty - 1)}
-                      >
-                        −
-                      </button>
-                      <span className="w-8 text-center font-bold" aria-live="polite">
-                        {l.line.qty}
-                      </span>
-                      <button
-                        type="button"
-                        aria-label="زيادة"
-                        className="h-11 w-11 disabled:opacity-40"
-                        disabled={l.line.qty >= LIMITS.MAX_QTY}
-                        onClick={() => setQty(i, l.line.qty + 1)}
-                      >
-                        +
-                      </button>
-                    </div>
-                  ) : (
-                    <span />
-                  )}
-                  <button
-                    type="button"
-                    className="min-h-[44px] px-2 text-sm text-paper/70 hover:text-white"
-                    onClick={() => remove(i)}
-                  >
-                    حذف
-                  </button>
-                </div>
-              </li>
-            ))}
+          <ul className="flex-1 space-y-3 overflow-y-auto p-4">
+            {summary.lines.map((l, i) => <CartLine key={`${l.line.productId}-${l.line.variantId}-${i}`} l={l} index={i} setQty={setQty} remove={remove} />)}
             {summary.hasIssues && (
-              <Button variant="dark" size="sm" onClick={removeInvalid}>
-                حذف العناصر غير المتاحة
-              </Button>
+              <button type="button" onClick={removeInvalid} className="min-h-[44px] w-full rounded-md border border-blood/50 font-bold text-blood-bright hover:bg-blood/10">حذف العناصر غير المتاحة</button>
             )}
           </ul>
 
-          <div
-            className="space-y-3 border-t border-coal-line p-5"
-            style={{ paddingBottom: 'max(1.25rem, env(safe-area-inset-bottom))' }}
-          >
-            {/* Order type */}
-            <div className="grid grid-cols-2 gap-2" role="group" aria-label="نوع الطلب">
-              {[
-                ['delivery', 'توصيل'],
-                ['pickup', 'استلام'],
-              ].map(([v, t]) => (
-                <button
-                  key={v}
-                  type="button"
-                  aria-pressed={orderType === v}
-                  onClick={() => setOrderType(v)}
-                  className={`min-h-[44px] rounded-md font-bold ${
-                    orderType === v ? 'bg-blood text-white' : 'border border-coal-line'
-                  }`}
-                >
-                  {t}
-                </button>
+          <div className="space-y-3 border-t border-coal-line bg-black/30 p-4" style={{ paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}>
+            <div className="grid grid-cols-2 gap-1 rounded-lg bg-coal p-1" role="group" aria-label="نوع الطلب">
+              {[['delivery', 'توصيل'], ['pickup', 'استلام من الفرع']].map(([v, t]) => (
+                <button key={v} type="button" aria-pressed={orderType === v} onClick={() => setOrderType(v)}
+                  className={`min-h-[44px] rounded-md font-bold transition-colors ${orderType === v ? 'bg-blood text-white shadow-red-glow' : 'text-paper/70 hover:text-white'}`}>{t}</button>
               ))}
             </div>
-
-            <Row label="المجموع الفرعي" value={formatEGP(summary.subtotal)} />
-            {summary.discount > 0 && (
-              <Row label="الخصم" value={`− ${formatEGP(summary.discount)}`} />
-            )}
-            <Row
-              label="التوصيل"
-              value={orderType === 'delivery' ? formatEGP(summary.deliveryFee) : 'مجاناً (استلام)'}
-            />
-            <Row strong label="الإجمالي التقديري" value={formatEGP(summary.total)} />
-            <p className="text-sm text-paper/50">
-              الإجمالي النهائي بيتحسب من السيرفر عند تأكيد الطلب.
-            </p>
-
-            {/* Checkout button — now a Link to /checkout */}
+            <div className="space-y-1.5">
+              <Row label="المجموع" value={formatEGP(summary.subtotal)} />
+              {summary.discount > 0 && <Row label="الخصم" value={`− ${formatEGP(summary.discount)}`} />}
+              <Row label="التوصيل" value={orderType === 'delivery' ? formatEGP(summary.deliveryFee) : 'مجاناً (استلام)'} />
+              <div className="border-t border-coal-line pt-2"><Row strong label="الإجمالي" value={formatEGP(summary.total)} /></div>
+            </div>
             {canCheckout ? (
-              <Link
-                to="/checkout"
-                onClick={closeDrawer}
-                className="block min-h-[48px] w-full rounded-md bg-blood py-3 text-center font-bold text-white transition-colors hover:bg-blood-bright"
-              >
-                إتمام الطلب
-              </Link>
+              <Link to="/checkout" onClick={closeDrawer} className="block min-h-[52px] w-full rounded-md bg-blood py-3.5 text-center text-lg font-bold text-white shadow-red-glow transition-colors hover:bg-blood-bright">إتمام الطلب ←</Link>
             ) : (
-              <button
-                type="button"
-                disabled
-                className="min-h-[48px] w-full rounded-md bg-coal-soft py-3 font-bold text-paper/50"
-              >
-                {summary.hasIssues ? 'أصلح العناصر غير المتاحة' : 'إتمام الطلب'}
-              </button>
+              <button type="button" disabled className="min-h-[52px] w-full rounded-md bg-coal-soft py-3 font-bold text-paper/50">{summary.hasIssues ? 'أصلح العناصر غير المتاحة' : 'إتمام الطلب'}</button>
             )}
+            <button type="button" onClick={closeDrawer} className="min-h-[48px] w-full rounded-md border border-coal-line font-bold text-paper/85 transition-colors hover:border-paper/40 hover:text-white">متابعة التسوق</button>
           </div>
         </>
       )}

@@ -7,7 +7,7 @@ import ProductArt from './ProductArt.jsx'
 const BADGE_AR = { popular: 'الأكثر طلباً', new: 'جديد' }
 
 export default function ProductCard({ product, onOpen }) {
-  const { addItem } = useCart()
+  const { addItem, openDrawer } = useCart()
   const [added, setAdded] = useState(false)
   const [err, setErr] = useState(null)
   const {
@@ -33,6 +33,7 @@ export default function ProductCard({ product, onOpen }) {
     const e = addItem({ productId: product.id, variantId: null, addOnIds: [], qty: 1 })
     setErr(e)
     setAdded(!e)
+    if (!e) openDrawer()
   }
 
   return (

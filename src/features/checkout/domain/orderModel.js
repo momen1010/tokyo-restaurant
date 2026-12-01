@@ -1,51 +1,33 @@
-// Order model + validation rules for checkout flow.
+// Order model + validation rules for the checkout flow.
 // Money = integer piasters.
 
-export const PAYMENT_METHODS = {
-    CASH: 'cash',
-    ONLINE: 'online',
+export const PAYMENT_METHODS = { CASH: 'cash', ONLINE: 'online' }
+
+export const createEmptyOrder = () => ({
+  customerName: '',
+  customerPhone: '',
+  customerAddress: '',
+  customerNotes: '',
+  paymentMethod: PAYMENT_METHODS.CASH,
+})
+
+const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩'
+/** Arabic-Indic digits to 0-9, spaces and dashes removed. */
+export const normalizePhone = (v = '') =>
+  String(v).replace(/[٠-٩]/g, (d) => AR_DIGITS.indexOf(d)).replace(/[\s-]/g, '')
+
+// Must stay compatible with firestore.rules: name 3..120, phone ^01[0-2,5][0-9]{8}$, address <= 500.
+export const validateOrderForm = (data, orderType) => {
+  const errors = {}
+  const name = data.customerName?.trim() ?? ''
+  if (name.length < 3) errors.customerName = 'اكتب اسمك (3 حروف على الأقل)'
+  const phone = normalizePhone(data.customerPhone)
+  if (!phone) errors.customerPhone = 'اكتب رقم تليفونك'
+  else if (!/^01[0-2,5]\d{8}$/.test(phone)) errors.customerPhone = 'الرقم لازم يكون 11 رقم ويبدأ بـ 01، مثال: 01012345678'
+  if (orderType === 'delivery') {
+    const addr = data.customerAddress?.trim() ?? ''
+    if (addr.length < 10) errors.customerAddress = 'اكتب العنوان بالتفصيل (المدينة، الشارع، رقم المبنى)'
+    else if (addr.length > 500) errors.customerAddress = 'العنوان طويل جداً'
   }
-  
-  export const ORDER_STATUS = {
-    PENDING: 'pending',
-    PAID: 'paid',
-    CONFIRMED: 'confirmed',
-    DELIVERED: 'delivered',
-    CANCELLED: 'cancelled',
-  }
-  
-  export const createEmptyOrder = () => ({
-    customerName: '',
-    customerPhone: '',
-    customerAddress: '',
-    customerNotes: '',
-    deliveryType: 'delivery',
-    paymentMethod: PAYMENT_METHODS.CASH,
-    paymentProof: null,
-    paymentReference: '',
-    items: [],
-    subtotal: 0,
-    deliveryFee: 0,
-    discount: 0,
-    total: 0,
-    status: ORDER_STATUS.PENDING,
-    createdAt: null,
-  })
-  
-  export const validateDeliveryForm = (data) => {
-    const errors = {}
-    if (!data.customerName?.trim() || data.customerName.trim().length < 3) {
-      errors.customerName = 'الاسم مطلوب (3 أحرف على الأقل)'
-    }
-    if (!data.customerPhone?.trim()) {
-      errors.customerPhone = 'رقم التليفون مطلوب'
-    } else if (!/^01[0-2,5]\d{8}$/.test(data.customerPhone.replace(/\s/g, ''))) {
-      errors.customerPhone = 'رقم تليفون مصري غير صحيح'
-    }
-    if (data.deliveryType === 'delivery') {
-      if (!data.customerAddress?.trim() || data.customerAddress.trim().length < 10) {
-        errors.customerAddress = 'العنوان مطلوب (10 أحرف على الأقل)'
-      }
-    }
-    return errors
-  }
+  return errors
+}
