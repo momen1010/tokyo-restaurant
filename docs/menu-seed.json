@@ -1226,15 +1226,6 @@
    ],
    "addOns": [
     {
-     "id": "mozzarella",
-     "name": "اضافه موتزريلا",
-     "price": 2000,
-     "priceByVariant": {
-      "m": 2000,
-      "l": 2500
-     }
-    },
-    {
      "id": "x-mozzarella",
      "name": "جبنة موتزريلا",
      "price": 1000
@@ -1300,15 +1291,6 @@
    ],
    "addOns": [
     {
-     "id": "mozzarella",
-     "name": "اضافه موتزريلا",
-     "price": 2000,
-     "priceByVariant": {
-      "m": 2000,
-      "l": 2500
-     }
-    },
-    {
      "id": "x-mozzarella",
      "name": "جبنة موتزريلا",
      "price": 1000
@@ -1373,15 +1355,6 @@
     }
    ],
    "addOns": [
-    {
-     "id": "mozzarella",
-     "name": "اضافه موتزريلا",
-     "price": 2000,
-     "priceByVariant": {
-      "m": 2000,
-      "l": 2500
-     }
-    },
     {
      "id": "x-mozzarella",
      "name": "جبنة موتزريلا",
@@ -1449,15 +1422,6 @@
    ],
    "addOns": [
     {
-     "id": "mozzarella",
-     "name": "اضافه موتزريلا",
-     "price": 2000,
-     "priceByVariant": {
-      "m": 2000,
-      "l": 2500
-     }
-    },
-    {
      "id": "x-mozzarella",
      "name": "جبنة موتزريلا",
      "price": 1000
@@ -1523,15 +1487,6 @@
    ],
    "addOns": [
     {
-     "id": "mozzarella",
-     "name": "اضافه موتزريلا",
-     "price": 2000,
-     "priceByVariant": {
-      "m": 2000,
-      "l": 2500
-     }
-    },
-    {
      "id": "x-mozzarella",
      "name": "جبنة موتزريلا",
      "price": 1000
@@ -1596,15 +1551,6 @@
     }
    ],
    "addOns": [
-    {
-     "id": "mozzarella",
-     "name": "اضافه موتزريلا",
-     "price": 2000,
-     "priceByVariant": {
-      "m": 2000,
-      "l": 2500
-     }
-    },
     {
      "id": "x-mozzarella",
      "name": "جبنة موتزريلا",
@@ -1672,15 +1618,6 @@
    ],
    "addOns": [
     {
-     "id": "mozzarella",
-     "name": "اضافه موتزريلا",
-     "price": 2000,
-     "priceByVariant": {
-      "m": 2000,
-      "l": 2500
-     }
-    },
-    {
      "id": "x-mozzarella",
      "name": "جبنة موتزريلا",
      "price": 1000
@@ -1745,15 +1682,6 @@
     }
    ],
    "addOns": [
-    {
-     "id": "mozzarella",
-     "name": "اضافه موتزريلا",
-     "price": 2000,
-     "priceByVariant": {
-      "m": 2000,
-      "l": 2500
-     }
-    },
     {
      "id": "x-mozzarella",
      "name": "جبنة موتزريلا",
@@ -1820,15 +1748,6 @@
    ],
    "addOns": [
     {
-     "id": "mozzarella",
-     "name": "اضافه موتزريلا",
-     "price": 2000,
-     "priceByVariant": {
-      "m": 2000,
-      "l": 2500
-     }
-    },
-    {
      "id": "x-mozzarella",
      "name": "جبنة موتزريلا",
      "price": 1000
@@ -1893,15 +1812,6 @@
     }
    ],
    "addOns": [
-    {
-     "id": "mozzarella",
-     "name": "اضافه موتزريلا",
-     "price": 2000,
-     "priceByVariant": {
-      "m": 2000,
-      "l": 2500
-     }
-    },
     {
      "id": "x-mozzarella",
      "name": "جبنة موتزريلا",
@@ -1968,15 +1878,6 @@
    ],
    "addOns": [
     {
-     "id": "mozzarella",
-     "name": "اضافه موتزريلا",
-     "price": 2000,
-     "priceByVariant": {
-      "m": 2000,
-      "l": 2500
-     }
-    },
-    {
      "id": "x-mozzarella",
      "name": "جبنة موتزريلا",
      "price": 1000
@@ -2042,15 +1943,6 @@
    ],
    "addOns": [
     {
-     "id": "mozzarella",
-     "name": "اضافه موتزريلا",
-     "price": 2000,
-     "priceByVariant": {
-      "m": 2000,
-      "l": 2500
-     }
-    },
-    {
      "id": "x-mozzarella",
      "name": "جبنة موتزريلا",
      "price": 1000
@@ -2115,15 +2007,6 @@
     }
    ],
    "addOns": [
-    {
-     "id": "mozzarella",
-     "name": "اضافه موتزريلا",
-     "price": 2000,
-     "priceByVariant": {
-      "m": 2000,
-      "l": 2500
-     }
-    },
     {
      "id": "x-mozzarella",
      "name": "جبنة موتزريلا",
@@ -2191,15 +2074,6 @@
    ],
    "addOns": [
     {
-     "id": "mozzarella",
-     "name": "اضافه موتزريلا",
-     "price": 2000,
-     "priceByVariant": {
-      "m": 2000,
-      "l": 2500
-     }
-    },
-    {
      "id": "x-mozzarella",
      "name": "جبنة موتزريلا",
      "price": 1000
@@ -2265,15 +2139,6 @@
    ],
    "addOns": [
     {
-     "id": "mozzarella",
-     "name": "اضافه موتزريلا",
-     "price": 2000,
-     "priceByVariant": {
-      "m": 2000,
-      "l": 2500
-     }
-    },
-    {
      "id": "x-mozzarella",
      "name": "جبنة موتزريلا",
      "price": 1000
@@ -2338,15 +2203,6 @@
     }
    ],
    "addOns": [
-    {
-     "id": "mozzarella",
-     "name": "اضافه موتزريلا",
-     "price": 2000,
-     "priceByVariant": {
-      "m": 2000,
-      "l": 2500
-     }
-    },
     {
      "id": "x-mozzarella",
      "name": "جبنة موتزريلا",
@@ -2414,15 +2270,6 @@
    ],
    "addOns": [
     {
-     "id": "mozzarella",
-     "name": "اضافه موتزريلا",
-     "price": 2000,
-     "priceByVariant": {
-      "m": 2000,
-      "l": 2500
-     }
-    },
-    {
      "id": "x-mozzarella",
      "name": "جبنة موتزريلا",
      "price": 1000
@@ -2487,15 +2334,6 @@
     }
    ],
    "addOns": [
-    {
-     "id": "mozzarella",
-     "name": "اضافه موتزريلا",
-     "price": 2000,
-     "priceByVariant": {
-      "m": 2000,
-      "l": 2500
-     }
-    },
     {
      "id": "x-mozzarella",
      "name": "جبنة موتزريلا",
@@ -2562,15 +2400,6 @@
    ],
    "addOns": [
     {
-     "id": "mozzarella",
-     "name": "اضافه موتزريلا",
-     "price": 2000,
-     "priceByVariant": {
-      "m": 2000,
-      "l": 2500
-     }
-    },
-    {
      "id": "x-mozzarella",
      "name": "جبنة موتزريلا",
      "price": 1000
@@ -2636,15 +2465,6 @@
    ],
    "addOns": [
     {
-     "id": "mozzarella",
-     "name": "اضافه موتزريلا",
-     "price": 2000,
-     "priceByVariant": {
-      "m": 2000,
-      "l": 2500
-     }
-    },
-    {
      "id": "x-mozzarella",
      "name": "جبنة موتزريلا",
      "price": 1000
@@ -2709,15 +2529,6 @@
     }
    ],
    "addOns": [
-    {
-     "id": "mozzarella",
-     "name": "اضافه موتزريلا",
-     "price": 2000,
-     "priceByVariant": {
-      "m": 2000,
-      "l": 2500
-     }
-    },
     {
      "id": "x-mozzarella",
      "name": "جبنة موتزريلا",

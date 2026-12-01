@@ -20,7 +20,8 @@ const sizes = (m, l) => [
 ]
 
 // Extras from the restaurant's "اضافات" page (prices in piasters).
-// The pizza page also lists "اضافة موتزريلا" at 20 (وسط) / 25 (كبير): that one is priced by size.
+// The pizza page also lists "اضافة موتزريلا" at 20 (وسط) / 25 (كبير); the owner asked to drop that
+// one and keep only the generic "جبنة موتزريلا" below.
 const extras = [
   { id: 'x-mozzarella', name: 'جبنة موتزريلا', price: 1000 },
   { id: 'x-roumi', name: 'جبنة رومي', price: 2000 },
@@ -31,12 +32,11 @@ const extras = [
   { id: 'x-sauce-bbq', name: 'صوص باربيكيو', price: 2500 },
   { id: 'x-sauce-smoky-fire', name: 'صوص سموكي فاير', price: 2000 },
 ]
-const pizzaMozzarella = { id: 'mozzarella', name: 'اضافه موتزريلا', price: 2000, priceByVariant: { m: 2000, l: 2500 } }
 // Sweet items get no extras (cheese and sauces make no sense on them).
 const NO_EXTRAS = new Set(['fatayer-sweet', 'crepe-chocolate'])
 const withExtras = (p) => {
   if (NO_EXTRAS.has(p.categoryId) || NO_EXTRAS.has(p.id)) return { ...p, addOns: [] }
-  return { ...p, addOns: p.categoryId === 'pizza' ? [pizzaMozzarella, ...extras] : extras }
+  return { ...p, addOns: extras }
 }
 
 const img = (slug) => `/images/menu/${slug}.webp`
