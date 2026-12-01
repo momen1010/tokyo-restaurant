@@ -4,13 +4,10 @@ service cloud.firestore {
 
     // ---------- helpers ----------
     function signedIn() { return request.auth != null; }
-    // admin: STRICT boolean true from a Custom Claim (set only by Admin SDK). 'true' (string) or false do not pass.
     function isAdmin() { return signedIn() && request.auth.token.get('admin', false) == true; }
-    function role() { return signedIn() ? request.auth.token.get('role', null) : null; }
-    // Staff = admins + operational roles. `role: 'admin'` WITHOUT admin:true gets nothing.
-    function isStaff() { return isAdmin() || (role() != null && role() in ['kitchen', 'delivery', 'cashier']); }
     function isSelf(uid) { return signedIn() && request.auth.uid == uid; }
     function validMoney(v) { return v is int && v >= 0 && v <= 10000000; }
+    function validName(v) { return v is string && v.size() > 0 && v.size() <= 120; }
     // Allowed order status moves. MUST match src/features/admin/data/orderStatus.js.
     function statusMoveOk(from, to) {
       return (from == 'new' && to in ['confirmed', 'cancelled'])
@@ -19,23 +16,24 @@ service cloud.firestore {
         || (from == 'ready' && to in ['out_for_delivery', 'delivered'])
         || (from == 'out_for_delivery' && to == 'delivered');
     }
-    function validName(v) { return v is string && v.size() > 0 && v.size() <= 120; }
+    function validPhone(v) { return v is string && v.matches('^01[0-2,5][0-9]{8}$'); }
 
     // ---------- catalog: public READ of active docs, admin WRITE ----------
     match /categories/{id} {
-      allow read: if resource.data.isActive == true || isStaff();
+      allow read: if resource.data.isActive == true || isAdmin();
       allow create, update: if isAdmin() && validName(request.resource.data.name)
-        && request.resource.data.sortOrder is int && request.resource.data.isActive is bool;
+        && request.resource.data.sortOrder is int;
       allow delete: if isAdmin();
     }
+
     match /products/{id} {
-      allow read: if resource.data.isActive == true || isStaff();
+      allow read: if resource.data.isActive == true || isAdmin();
       allow create, update: if isAdmin() && validName(request.resource.data.name)
         && validMoney(request.resource.data.basePrice)
-        && request.resource.data.categoryId is string
-        && request.resource.data.isActive is bool && request.resource.data.isAvailable is bool;
+        && request.resource.data.categoryId is string;
       allow delete: if isAdmin();
     }
+
     match /productsPrivate/{id} { allow read, write: if isAdmin(); }
 
     // ---------- settings ----------
@@ -48,22 +46,57 @@ service cloud.firestore {
     // ---------- customers ----------
     match /customers/{uid} {
       allow read: if isSelf(uid) || isAdmin();
-      allow create: if isSelf(uid)
-        && request.resource.data.keys().hasOnly(['displayName', 'phone', 'addresses', 'createdAt'])
-        && request.resource.data.displayName is string && request.resource.data.displayName.size() <= 80
-        && request.resource.data.createdAt == request.time;
-      allow update: if isSelf(uid)
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'phone', 'addresses'])
-        && request.resource.data.displayName is string && request.resource.data.displayName.size() <= 80;
+      allow create: if isSelf(uid);
+      allow update: if isSelf(uid);
       allow delete: if false;
     }
 
-    // ---------- orders: clients read only; creation via Cloud Functions ----------
-    // Admin (custom claim admin == true) may only move the status along an allowed
-    // path and set updatedAt / notes. Nothing else on the order can be changed.
+    // ---------- orders ----------
+    // Guest orders supported: userId = null OR matches auth.uid.
+    // No updates to items, totals, or status from clients.
     match /orders/{orderId} {
-      allow read: if (signedIn() && resource.data.customerId == request.auth.uid) || isStaff();
-      allow create, delete: if false;
+      // Read: owner (logged in) or admin. Guests cannot read back.
+      allow read: if (signedIn() && resource.data.userId == request.auth.uid) || isAdmin();
+
+      // Create: guest OR logged-in customer.
+      allow create: if 
+        (
+          (request.auth != null && request.resource.data.userId == request.auth.uid)
+          || (request.resource.data.userId == null)
+        )
+        && request.resource.data.keys().hasOnly([
+             'userId', 'customer', 'items',
+             'subtotal', 'deliveryFee', 'total',
+             'paymentMethod', 'orderType',
+             'status', 'createdAt', 'updatedAt', 'notes'
+           ])
+        // Customer block
+        && request.resource.data.customer.name is string
+        && request.resource.data.customer.name.size() >= 3
+        && request.resource.data.customer.name.size() <= 120
+        && validPhone(request.resource.data.customer.phone)
+        && request.resource.data.customer.address is string
+        && request.resource.data.customer.address.size() <= 500
+        // Items
+        && request.resource.data.items is list
+        && request.resource.data.items.size() > 0
+        && request.resource.data.items.size() <= 50
+        // Totals
+        && validMoney(request.resource.data.subtotal)
+        && validMoney(request.resource.data.deliveryFee)
+        && validMoney(request.resource.data.total)
+        && request.resource.data.total ==
+             (request.resource.data.subtotal + request.resource.data.deliveryFee)
+        // Status: forced to 'new'
+        && request.resource.data.status == 'new'
+        // Timestamps: server-side
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
+        // Payment + order type
+        && request.resource.data.paymentMethod in ['cash', 'online']
+        && request.resource.data.orderType in ['delivery', 'pickup'];
+
+      // Update: admin only, and only status (along allowed moves), updatedAt and notes.
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt', 'notes'])
         && (!('status' in request.resource.data.diff(resource.data).affectedKeys())
@@ -72,22 +105,10 @@ service cloud.firestore {
             || request.resource.data.updatedAt == request.time)
         && (!('notes' in request.resource.data.diff(resource.data).affectedKeys())
             || (request.resource.data.notes is string && request.resource.data.notes.size() <= 1000));
-      match /timeline/{eid} {
-        allow read: if (signedIn() && get(/databases/$(database)/documents/orders/$(orderId)).data.customerId == request.auth.uid) || isStaff();
-        allow write: if false;
-      }
-      // Contact details: kitchen deliberately excluded.
-      match /private/{doc} {
-        allow read: if (signedIn() && get(/databases/$(database)/documents/orders/$(orderId)).data.customerId == request.auth.uid)
-          || isAdmin() || (role() != null && role() in ['cashier', 'delivery']);
-        allow write: if false;
-      }
-    }
 
-    match /coupons/{id}              { allow read: if isAdmin(); allow write: if false; }
-    match /loyaltyTransactions/{id}  { allow read: if (signedIn() && resource.data.customerId == request.auth.uid) || isAdmin(); allow write: if false; }
-    match /staff/{uid}               { allow read: if isAdmin(); allow write: if false; }
-    match /auditLogs/{id}            { allow read: if isAdmin(); allow write: if false; }
+      // No deletes
+      allow delete: if false;
+    }
 
     // Everything else: denied by default.
   }

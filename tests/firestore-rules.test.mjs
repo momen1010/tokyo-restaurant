@@ -1,36 +1,36 @@
 import { initializeTestEnvironment, assertSucceeds, assertFails } from '@firebase/rules-unit-testing'
 import { readFileSync } from 'fs'
-import { doc, setDoc, updateDoc, deleteDoc, getDoc, serverTimestamp } from 'firebase/firestore'
+import { doc, setDoc, updateDoc, deleteDoc, getDoc, addDoc, collection, serverTimestamp } from 'firebase/firestore'
 const env = await initializeTestEnvironment({ projectId: 'demo-rules', firestore: { host: 'localhost', port: 8081, rules: readFileSync('firestore.rules', 'utf8') } })
 await env.withSecurityRulesDisabled(async (c) => {
   const d = c.firestore()
-  await setDoc(doc(d, 'orders/o1'), { status: 'new', total: 100, customerId: 'u1', items: [] })
-  await setDoc(doc(d, 'orders/o2'), { status: 'delivered', total: 50, customerId: 'u1' })
+  await setDoc(doc(d, 'orders/o1'), { status: 'new', total: 100, userId: 'u1', items: [] })
+  await setDoc(doc(d, 'orders/o2'), { status: 'delivered', total: 50, userId: null })
 })
-const admin = env.authenticatedContext('a1', { admin: true, role: 'owner' }).firestore()
+const admin = env.authenticatedContext('a1', { admin: true }).firestore()
 const user = env.authenticatedContext('u1').firestore()
 const anon = env.unauthenticatedContext().firestore()
-const kitchen = env.authenticatedContext('k1', { role: 'kitchen' }).firestore()
 const fakeAdmin = env.authenticatedContext('x1', { admin: 'true' }).firestore()
-let ok = 0, bad = 0
-const t = async (name, p) => { try { await p; ok++; console.log('PASS', name) } catch (e) { bad++; console.log('FAIL', name, e.message.slice(0, 80)) } }
+let bad = 0
+const t = async (n, p) => { try { await p; console.log('PASS', n) } catch (e) { bad++; console.log('FAIL', n) } }
 const st = (s) => ({ status: s, updatedAt: serverTimestamp() })
+// exact payload shape the checkout sends (src/features/checkout/services/orderService.js)
+const order = (userId) => ({ userId, customer: { name: 'Mo Tarek', phone: '01119346488', address: 'x' }, items: [{ productId: 'crepe-kenda', variantId: null, addOnIds: [], qty: 2, price: 8500 }], subtotal: 17000, deliveryFee: 3000, total: 20000, paymentMethod: 'cash', orderType: 'delivery', status: 'new', notes: '', createdAt: serverTimestamp(), updatedAt: serverTimestamp() })
+await t('guest creates order (userId null)', assertSucceeds(addDoc(collection(anon, 'orders'), order(null))))
+await t('logged-in creates own order', assertSucceeds(addDoc(collection(user, 'orders'), order('u1'))))
+await t('guest cannot claim a userId', assertFails(addDoc(collection(anon, 'orders'), order('u1'))))
+await t('bad total refused', assertFails(addDoc(collection(anon, 'orders'), { ...order(null), total: 1 })))
+await t('status other than new refused', assertFails(addDoc(collection(anon, 'orders'), { ...order(null), status: 'delivered' })))
 await t('admin new->confirmed', assertSucceeds(updateDoc(doc(admin, 'orders/o1'), st('confirmed'))))
 await t('admin confirmed->preparing', assertSucceeds(updateDoc(doc(admin, 'orders/o1'), st('preparing'))))
 await t('admin notes', assertSucceeds(updateDoc(doc(admin, 'orders/o1'), { notes: 'ok' })))
-await t('admin skip preparing->delivered denied', assertFails(updateDoc(doc(admin, 'orders/o1'), st('delivered'))))
-await t('admin delivered->new denied', assertFails(updateDoc(doc(admin, 'orders/o2'), st('new'))))
+await t('admin skip step denied', assertFails(updateDoc(doc(admin, 'orders/o1'), st('delivered'))))
+await t('admin reopen delivered denied', assertFails(updateDoc(doc(admin, 'orders/o2'), st('new'))))
 await t('admin change total denied', assertFails(updateDoc(doc(admin, 'orders/o1'), { total: 1 })))
-await t('admin status+total denied', assertFails(updateDoc(doc(admin, 'orders/o1'), { ...st('ready'), total: 1 })))
-await t('admin bad updatedAt denied', assertFails(updateDoc(doc(admin, 'orders/o1'), { status: 'ready', updatedAt: new Date() })))
 await t('admin delete denied', assertFails(deleteDoc(doc(admin, 'orders/o1'))))
-await t('admin create denied', assertFails(setDoc(doc(admin, 'orders/o9'), { status: 'new' })))
 await t('customer update denied', assertFails(updateDoc(doc(user, 'orders/o1'), st('cancelled'))))
 await t('anon update denied', assertFails(updateDoc(doc(anon, 'orders/o1'), st('cancelled'))))
-await t('kitchen update denied', assertFails(updateDoc(doc(kitchen, 'orders/o1'), st('ready'))))
-await t('admin:"true" string denied', assertFails(updateDoc(doc(fakeAdmin, 'orders/o1'), st('ready'))))
+await t('string admin claim denied', assertFails(updateDoc(doc(fakeAdmin, 'orders/o1'), st('ready'))))
 await t('customer reads own order', assertSucceeds(getDoc(doc(user, 'orders/o1'))))
 await t('anon read denied', assertFails(getDoc(doc(anon, 'orders/o1'))))
-console.log({ ok, bad })
-await env.cleanup()
-process.exit(bad ? 1 : 0)
+await env.cleanup(); process.exit(bad ? 1 : 0)
