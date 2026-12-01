@@ -61,6 +61,18 @@ export default function CheckoutPage() {
         lines: summary.lines.map((l) => ({ productName: [l.product?.name ?? '—', l.variant?.name].filter(Boolean).join(' - '), qty: l.line.qty, lineTotal: l.lineTotal })),
         customer, orderType, paymentMethod: order.paymentMethod, totals, orderNumber: res.orderNumber,
       })
+      // Fire-and-forget Telegram notification. Never blocks or fails the order.
+      try {
+        fetch('/api/notify', {
+          method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            orderId: res.orderId, orderNumber: res.orderNumber, total: res.total,
+            deliveryFee: totals.deliveryFee, orderType, paymentMethod: order.paymentMethod,
+            customer, notes: customer.notes,
+            items: summary.lines.map((l) => ({ name: l.product?.name ?? '—', variant: l.variant?.name ?? '', qty: l.line.qty })),
+          }),
+        }).catch(() => {})
+      } catch { /* ignore */ }
       const waUrl = buildWhatsAppLink(message, PAYMENT_CONFIG.whatsapp.number)
       window.open(waUrl, '_blank', 'noopener,noreferrer')
       clear()
