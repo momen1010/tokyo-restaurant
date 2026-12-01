@@ -11,7 +11,6 @@ export default function ProductArt({ name, src, className = '' }) {
         src={src}
         alt={name}
         loading="lazy"
-        decoding="async"
         onError={() => setFailed(true)}
         className={`aspect-[4/3] w-full object-cover ${className}`}
       />

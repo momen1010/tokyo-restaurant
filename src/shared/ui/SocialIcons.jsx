@@ -34,11 +34,10 @@ export function TikTokIcon({ size = 18 }) {
   )
 }
 
+// Only the Facebook page is confirmed (it is the one printed on the restaurant's menu).
+// The handle is shown as text rather than a link until the page URL is verified.
 const SOCIALS = [
-  { id: 'facebook', label: 'فيسبوك', href: '#', Icon: FacebookIcon },
-  { id: 'instagram', label: 'إنستجرام', href: '#', Icon: InstagramIcon },
-  { id: 'twitter', label: 'تويتر', href: '#', Icon: TwitterIcon },
-  { id: 'tiktok', label: 'تيك توك', href: '#', Icon: TikTokIcon },
+  { id: 'facebook', label: 'فيسبوك: TOKYO@', href: null, Icon: FacebookIcon },
 ]
 
 export default function SocialLinks() {
@@ -46,15 +45,21 @@ export default function SocialLinks() {
     <ul className="flex items-center gap-2" aria-label="حسابات التواصل الاجتماعي">
       {SOCIALS.map(({ id, label, href, Icon }) => (
         <li key={id}>
-          <a
-            href={href}
-            aria-label={label}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={base}
-          >
-            <Icon />
-          </a>
+          {href ? (
+            <a
+              href={href}
+              aria-label={label}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={base}
+            >
+              <Icon />
+            </a>
+          ) : (
+            <span className={base} aria-label={label} title={label}>
+              <Icon />
+            </span>
+          )}
         </li>
       ))}
     </ul>

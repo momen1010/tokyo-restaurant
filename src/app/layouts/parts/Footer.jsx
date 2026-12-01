@@ -13,10 +13,9 @@ const QUICK_LINKS = [
 ]
 
 const CONTACT = {
-  phone1: '01119346488',
-  phone2: '0155 650 7666',
-  email: 'hello@tokyo-eg.com',
-  address: 'مغاغه، المنيا',
+  phone1: '01221104263',
+  facebook: '@TOKYO',
+  address: 'مغاغة - شارع السلام - امام هارد روك',
 }
 
 export default function Footer() {
@@ -37,7 +36,7 @@ export default function Footer() {
         <div className="space-y-4">
           <Wordmark size="sm" />
           <p className="max-w-xs text-sm leading-relaxed text-paper/60">
-            عيش اللحظة... بطعم مختلف. من الكريب للبيتزا، ومن الساندوتشات للمكرونات — كل وجبة عندنا تحكي قصة.
+            عيش اللحظة... بطعم مختلف. من البيتزا للفطاير، ومن الساندوتشات للمكرونات — كل وجبة عندنا تحكي قصة.
           </p>
           <SocialLinks />
         </div>
@@ -87,19 +86,10 @@ export default function Footer() {
               <span dir="ltr">{CONTACT.phone1}</span>
             </li>
             <li className="flex items-center gap-2">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="text-blood-bright">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden className="text-blood-bright">
+                <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z" />
               </svg>
-              <span dir="ltr">{CONTACT.phone2}</span>
-            </li>
-            <li className="flex items-center gap-2">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="text-blood-bright">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                <polyline points="22,6 12,13 2,6" />
-              </svg>
-              <a href={`mailto:${CONTACT.email}`} className="hover:text-blood-bright" dir="ltr">
-                {CONTACT.email}
-              </a>
+              <span dir="ltr">{CONTACT.facebook}</span>
             </li>
             <li className="flex items-center gap-2">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="text-blood-bright">

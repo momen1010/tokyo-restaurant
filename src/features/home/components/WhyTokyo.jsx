@@ -23,7 +23,7 @@ const FEATURES = [
   {
     id: 'variety',
     title: 'خيارات متنوعة',
-    text: 'أكتر من 40 طبق: كريب، بيتزا، ساندوتشات، ومكرونات.',
+    text: 'أكتر من 50 طبق: بيتزا، فطاير، ساندوتشات، ومكرونات.',
     icon: (
       <>
         <path d="M4 3h16v4H4zM4 11h16v4H4zM4 19h16v2H4z" />
@@ -60,7 +60,7 @@ export default function WhyTokyo() {
           <div className="relative order-2 lg:order-1">
             <div className="relative overflow-hidden rounded-card border border-coal-line">
               <img
-                src="/images/burger2.webp"
+                src="/images/menu/sandwich-burger-beef.webp"
                 alt="برغر طوكيو مع البطاطس"
                 loading="lazy"
                 decoding="async"

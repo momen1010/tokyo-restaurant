@@ -5,6 +5,7 @@
 @layer base {
   html {
     background: #0A0A0A;
+    overflow-x: clip;
     color: #F5F5F5;
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
