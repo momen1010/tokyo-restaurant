@@ -36,22 +36,34 @@ function buildTrackUrl(orderNumber) {
  */
 export function buildWhatsAppMessage({ lines, customer, orderType, paymentMethod, totals, orderNumber }) {
   const nl = '\n'
+  const rule = '━━━━━━━━━━━━━━'
   const items = lines
-    .map((l) => `• ${l.productName} ×${l.qty} = ${fmtShort(l.lineTotal)}`)
+    .map((l) => `▫️ ${l.productName} ×${l.qty} — ${fmtShort(l.lineTotal)}`)
     .join(nl)
 
   const trackUrl = buildTrackUrl(orderNumber)
-  const delivery = orderType === 'pickup' ? 'استلام' : fmtShort(totals.deliveryFee)
+  const isPickup = orderType === 'pickup'
+  const notes = String(customer.notes ?? '').trim()
 
   const content = [
-    `🍜 طلب طوكيو ${orderNumber}`,
+    '🍣 *طلب جديد من طوكيو*',
+    `🧾 رقم الطلب: ${orderNumber}`,
+    rule,
+    '🍽️ *الطلب*',
     items,
-    `💰 الإجمالي ${fmtShort(totals.total)} (توصيل ${delivery})`,
-    `الاسم ${customer.name}`,
-    `📞 ${customer.phone}`,
-    orderType === 'delivery' ? `📍 ${customer.address}` : '🏪 استلام من الفرع',
-    customer.notes ? `ملاحظات ${customer.notes}` : null,
-    `الدفع ${PAYMENT_LABEL[paymentMethod]}`,
+    rule,
+    `🛒 المجموع: ${fmtShort(totals.subtotal)}`,
+    isPickup ? '🏪 استلام من الفرع: بدون توصيل' : `🛵 التوصيل: ${fmtShort(totals.deliveryFee)}`,
+    `💰 *الإجمالي: ${fmtShort(totals.total)}*`,
+    rule,
+    '👤 *بيانات العميل*',
+    `الاسم: ${customer.name}`,
+    `📞 الموبايل: ${customer.phone}`,
+    isPickup ? '📍 الاستلام: من الفرع' : `📍 العنوان: ${customer.address}`,
+    notes ? `📝 ملاحظات: ${notes}` : null,
+    `💳 الدفع: ${PAYMENT_LABEL[paymentMethod]}`,
+    rule,
+    '🔎 رابط طلبك وصل فين:',
     trackUrl,
   ].filter(Boolean)
 
