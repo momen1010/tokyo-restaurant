@@ -16,6 +16,8 @@ export function normalizeLine(raw) {
   const variantId = typeof raw.variantId === 'string' && raw.variantId ? raw.variantId : null
   return { productId: raw.productId, variantId, addOnIds, qty: clampQty(qty) }
 }
+/** Price of an add-on for the chosen size (some add-ons cost more on the large size). */
+export const addOnPrice = (a, variantId) => (variantId && a.priceByVariant && Number.isInteger(a.priceByVariant[variantId]) ? a.priceByVariant[variantId] : a.price)
 export const lineKey = (l) => JSON.stringify([l.productId, l.variantId ?? null, l.addOnIds])
 
 /** Adds or merges a line. Returns { items, error } where error is null | invalid-item | cart-full | max-qty. */
@@ -61,7 +63,7 @@ export function resolveLine(line, catalog) {
   for (const id of line.addOnIds) {
     const a = product.addOns.find((x) => x.id === id)
     if (!a) return { line, product, issue: 'invalid-addon' }
-    addOns.push(a); addOnTotal += a.price
+    addOns.push(a); addOnTotal += addOnPrice(a, variant?.id)
   }
   const unitPrice = product.basePrice + (variant?.priceDelta ?? 0) + addOnTotal
   return { line, product, variant, addOns, unitPrice, lineTotal: unitPrice * line.qty, issue: null }

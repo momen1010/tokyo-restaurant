@@ -61,7 +61,7 @@ export default function CheckoutPage() {
       // Public tracking doc (status only, no personal data). Never blocks the order.
       await createTracking(res.orderId, { orderNumber: res.orderNumber, total: res.total }).catch((e) => console.warn('[tracking] not created:', e?.code || e))
       const message = buildWhatsAppMessage({
-        lines: summary.lines.map((l) => ({ productName: [l.product?.name ?? '—', l.variant?.name].filter(Boolean).join(' - '), qty: l.line.qty, lineTotal: l.lineTotal })),
+        lines: summary.lines.map((l) => ({ productName: [[l.product?.name ?? '—', l.variant?.name].filter(Boolean).join(' - '), (l.addOns ?? []).length ? `+ ${l.addOns.map((a) => a.name).join(' + ')}` : ''].filter(Boolean).join(' '), qty: l.line.qty, lineTotal: l.lineTotal })),
         customer, orderType, paymentMethod: order.paymentMethod, totals, orderNumber: res.orderNumber, orderId: res.orderId,
       })
       // Fire-and-forget Telegram notification. Never blocks or fails the order.
@@ -72,7 +72,7 @@ export default function CheckoutPage() {
             orderId: res.orderId, orderNumber: res.orderNumber, total: res.total,
             deliveryFee: totals.deliveryFee, orderType, paymentMethod: order.paymentMethod,
             customer, notes: customer.notes,
-            items: summary.lines.map((l) => ({ name: l.product?.name ?? '—', variant: l.variant?.name ?? '', qty: l.line.qty })),
+            items: summary.lines.map((l) => ({ name: l.product?.name ?? '—', variant: l.variant?.name ?? '', extras: (l.addOns ?? []).map((a) => a.name), qty: l.line.qty })),
           }),
         }).catch(() => {})
       } catch { /* ignore */ }

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import Modal from '../../../shared/ui/Modal.jsx'
 import Button from '../../../shared/ui/Button.jsx'
 import { formatEGP } from '../../../shared/lib/money.js'
-import { LIMITS, resolveLine } from '../../cart/domain/cartMath.js'
+import { LIMITS, resolveLine, addOnPrice } from '../../cart/domain/cartMath.js'
 import { useCart } from '../../cart/CartProvider.jsx'
 import ProductArt from './ProductArt.jsx'
 
@@ -50,7 +50,7 @@ function Body({ product, onClose }) {
           {product.addOns.map((a) => (
             <label key={a.id} className="flex min-h-[44px] cursor-pointer items-center gap-3">
               <input type="checkbox" className="h-5 w-5 accent-blood-bright" checked={addOnIds.includes(a.id)} onChange={() => toggle(a.id)} />
-              <span>{a.name} <span className="text-paper/60">(+{formatEGP(a.price)})</span></span>
+              <span>{a.name} <span className="text-paper/60">(+{formatEGP(addOnPrice(a, variantId))})</span></span>
             </label>
           ))}
         </fieldset>
@@ -63,7 +63,8 @@ function Body({ product, onClose }) {
           <button type="button" aria-label="زيادة" className="h-12 w-12 disabled:opacity-40" disabled={qty >= LIMITS.MAX_QTY} onClick={() => setQty((q) => Math.min(LIMITS.MAX_QTY, q + 1))}>+</button>
         </div>
         <Button className="flex-1" disabled={!!preview.issue} onClick={add}>
-          إضافة للسلة{!preview.issue && ` · ${formatEGP(preview.lineTotal)}`}
+          إضافة للسلة
+          {!preview.issue && <span className="whitespace-nowrap"> · {formatEGP(preview.lineTotal)}</span>}
         </Button>
       </div>
       {err && <p role="alert" className="text-sm text-blood-bright">{ERR_AR[err]}</p>}

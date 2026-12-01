@@ -50,7 +50,7 @@ export default async function handler(req, res) {
 
   const type = b.orderType === 'delivery' ? 'توصيل' : 'استلام من الفرع'
   const pay = b.paymentMethod === 'online' ? 'دفع أونلاين' : 'كاش عند الاستلام'
-  const lines = items.map((i) => `• ${s(i.name, 60)}${i.variant ? ' - ' + s(i.variant, 30) : ''} × ${Math.max(1, Math.min(99, num(i.qty)))}`)
+  const lines = items.map((i) => `• ${s(i.name, 60)}${i.variant ? ' - ' + s(i.variant, 30) : ''} × ${Math.max(1, Math.min(99, num(i.qty)))}${Array.isArray(i.extras) && i.extras.length ? ' (+ ' + i.extras.slice(0, 10).map((x) => s(x, 40)).join(' + ') + ')' : ''}`)
   const text = [
     `🍣 طلب جديد ${orderNumber}`,
     '',

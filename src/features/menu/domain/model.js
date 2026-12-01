@@ -35,7 +35,14 @@ export const normalizeProduct = (id, d = {}) => ({
    })),
  addOns: list(d.addOns)
    .filter((a) => a && typeof a.id === 'string' && money(a.price) !== null)
-   .map((a) => ({ id: a.id, name: String(a.name ?? ''), price: a.price })),
+   .map((a) => {
+     const out = { id: a.id, name: String(a.name ?? ''), price: a.price }
+     if (a.priceByVariant && typeof a.priceByVariant === 'object') {
+       const pv = Object.fromEntries(Object.entries(a.priceByVariant).filter(([, v]) => money(v) !== null))
+       if (Object.keys(pv).length) out.priceByVariant = pv
+     }
+     return out
+   }),
 })
 
 export const normalizeCategory = (id, d = {}) => ({
