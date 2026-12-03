@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '@/features/auth/AuthProvider.jsx'
+import { useMenu } from '@/features/menu/MenuProvider.jsx'
 import { formatEGP } from '@/shared/lib/money.js'
 import { subscribeMyOrders, subscribeTracking } from './data/trackingRepo.js'
 import {
@@ -49,6 +50,8 @@ function formatDate(ts) {
 }
 
 function OrderCard({ order }) {
+  const { products = [] } = useMenu()
+  const names = useMemo(() => new Map(products.map((p) => [p.id, p.name])), [products])
   const currentIdx = STEPS.indexOf(order.status)
   const isCancelled = order.status === ORDER_STATUS.CANCELLED
 
@@ -125,7 +128,7 @@ function OrderCard({ order }) {
           {(order.items ?? []).map((it, i) => (
             <li key={i} className="flex justify-between text-paper/80">
               <span>
-                {it.productId} <span className="text-paper/50">×{it.qty}</span>
+                {it.productName ?? names.get(it.productId) ?? it.productId} <span className="text-paper/50">×{it.qty}</span>
               </span>
               <span>{formatEGP(it.price ?? 0)}</span>
             </li>
