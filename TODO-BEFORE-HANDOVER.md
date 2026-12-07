@@ -20,3 +20,12 @@ published menu, so they are already the restaurant's own.
 
 Once the numbers are known, change them in `paymentConfig.js` only. Nothing
 else reads them from anywhere else.
+
+## New since the driver/push work (Dec 2026)
+
+- Push needs the `VAPID_*` and `FIREBASE_SERVICE_ACCOUNT_B64` env vars in Vercel (see README).
+  Until they are set, `/api/push` returns `vapid_not_configured` and the app keeps working.
+- Driver links are per order and expire after 4 hours. The driver page needs location permission
+  on the phone; without it the customer just sees "السواق لسه بيفتح اللينك".
+- `firestore.rules` gained `dispatch`, `deliveries` and `push`; deploy with
+  `firebase deploy --only firestore:rules --project tokyo-bd717`.

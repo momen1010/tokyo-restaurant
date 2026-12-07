@@ -42,3 +42,28 @@ The order WhatsApp number, the Vodafone Cash wallet and the InstaPay handle in
 `src/features/checkout/domain/paymentConfig.js` are still placeholders / personal
 numbers. They must be replaced with the restaurant's own before launch.
 See [TODO-BEFORE-HANDOVER.md](TODO-BEFORE-HANDOVER.md).
+
+## 🚚 Driver links, live tracking and push (added Dec 2026)
+
+- **Driver link** — from the admin order panel, `لينك السواق` creates a random token, stores only
+  its sha256 in `dispatch/{hash}` and copies `/d/<token>` to the clipboard. The page trades the
+  token at `/api/driver-session` for a Firebase session limited to that one order
+  (claims `driver: true, orderId`), then writes its position to `deliveries/{orderId}` every 10s.
+  Links expire after 4 hours and can be revoked from the same panel.
+- **Customer tracking** — `/track-order?id=<orderId>` now shows the driver on a map with distance
+  and ETA, and can opt in to notifications.
+- **Push** — subscriptions live in `push/{id}` (write-only from the browser). Changing an order's
+  status calls `/api/push` (admin ID token required), which fans out through `web-push`.
+- **PWA** — `manifest.webmanifest`, `sw.js` (offline shell + push) and an install prompt.
+
+### Server env vars (Vercel -> Project -> Settings -> Environment Variables)
+
+| Key | What it is |
+| --- | --- |
+| `FIREBASE_SERVICE_ACCOUNT_B64` | base64 of the Admin SDK key for `tokyo-bd717` (used by `api/*`) |
+| `FIREBASE_WEB_API_KEY` | public web API key, used to validate the admin's ID token |
+| `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` | Web Push keys (`npx web-push generate-vapid-keys`) |
+| `VAPID_SUBJECT` | `mailto:` contact for the push service |
+
+`VITE_VAPID_PUBLIC_KEY` in `.env.production` must match `VAPID_PUBLIC_KEY` - it is the public half,
+safe to ship to the browser.
