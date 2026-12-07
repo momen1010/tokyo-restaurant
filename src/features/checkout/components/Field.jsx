@@ -6,10 +6,10 @@ export default function Field({ id, label, required, hint, error, children }) {
     <div>
       <label htmlFor={id} className="mb-2 block text-sm font-bold text-paper">
         {label} {required && <span className="text-blood-bright" aria-hidden>*</span>}
-        {!required && <span className="font-normal text-paper/50"> (اختياري)</span>}
+        {!required && <span className="font-normal text-paper/68"> (اختياري)</span>}
       </label>
       {children}
-      {hint && !error && <p className="mt-1.5 text-xs text-paper/50">{hint}</p>}
+      {hint && !error && <p className="mt-1.5 text-xs text-paper/68">{hint}</p>}
       {error && <p id={`${id}-err`} role="alert" className="mt-1.5 flex items-center gap-1.5 text-sm font-bold text-blood-bright"><span aria-hidden>⚠</span>{error}</p>}
     </div>
   )

@@ -21,7 +21,7 @@ export default function CheckoutSummary({ summary, orderType }) {
             </div>
             <div className="min-w-0 flex-1">
               <p className="truncate font-bold text-paper">{l.product?.name}</p>
-              {l.variant?.name && <p className="text-xs text-paper/60">{l.variant.name}</p>}
+              {l.variant?.name && <p className="text-xs text-paper/70">{l.variant.name}</p>}
             </div>
             <p className="font-bold text-paper/90">{formatEGP(l.lineTotal)}</p>
           </li>

@@ -96,7 +96,7 @@ export default function CheckoutPage() {
           </span>
           <h1 className="mt-5 text-3xl font-bold text-paper">تم استلام طلبك</h1>
           <p className="mt-2 text-paper/70">رقم الطلب <span className="font-bold text-paper" dir="ltr">{done.orderNumber}</span> · الإجمالي <span className="font-bold text-blood-bright">{formatEGP(done.total)}</span></p>
-          <p className="mt-4 text-sm text-paper/60">لو واتساب ما اتفتحش لوحده، اضغط الزر وابعت الرسالة لتأكيد الطلب{done.online ? '، وابعت معاها صورة إيصال التحويل' : ''}.</p>
+          <p className="mt-4 text-sm text-paper/70">لو واتساب ما اتفتحش لوحده، اضغط الزر وابعت الرسالة لتأكيد الطلب{done.online ? '، وابعت معاها صورة إيصال التحويل' : ''}.</p>
           <div className="mt-6 flex flex-col gap-3">
             <a href={done.waUrl} target="_blank" rel="noopener noreferrer" className="min-h-[52px] rounded-md bg-emerald-500 px-6 py-3.5 font-bold text-white hover:bg-emerald-400">فتح واتساب وتأكيد الطلب</a>
             <Link to="/menu" className="min-h-[48px] rounded-md border border-coal-line px-6 py-3 font-bold text-paper/85 hover:text-paper">العودة للمنيو</Link>
@@ -113,7 +113,7 @@ export default function CheckoutPage() {
     return (
       <div className="container-page py-20 text-center">
         <h1 className="text-2xl font-bold text-paper">السلة فاضية</h1>
-        <p className="mt-2 text-paper/60">اختار حاجة من المنيو الأول.</p>
+        <p className="mt-2 text-paper/70">اختار حاجة من المنيو الأول.</p>
         <Link to="/menu" className="mt-6 inline-block min-h-[48px] rounded-md bg-blood px-8 py-3 font-bold text-white hover:bg-blood-bright">تصفح المنيو</Link>
       </div>
     )
@@ -180,7 +180,7 @@ export default function CheckoutPage() {
             className="hidden min-h-[56px] w-full rounded-pill bg-blood text-lg font-bold text-white shadow-red-glow transition-colors duration-1 hover:bg-blood-bright disabled:cursor-not-allowed disabled:opacity-60 lg:block">
             {submitting ? 'جاري الإرسال...' : `تأكيد وإرسال الطلب · ${formatEGP(summary.total)}`}
           </button>
-          <p className="hidden text-center text-xs text-paper/50 lg:block">بعد التأكيد هيتفتح واتساب برسالة الطلب جاهزة.</p>
+          <p className="hidden text-center text-xs text-paper/68 lg:block">بعد التأكيد هيتفتح واتساب برسالة الطلب جاهزة.</p>
         </div>
 
         {/* Mobile sticky confirm bar */}

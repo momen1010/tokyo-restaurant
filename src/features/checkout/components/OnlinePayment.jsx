@@ -4,7 +4,7 @@ import { PAYMENT_CONFIG } from '../domain/paymentConfig.js'
 
 const Box = ({ label, children }) => (
   <div className="rounded-md border border-coal-line bg-coal p-4">
-    <p className="mb-1 text-xs font-bold uppercase tracking-wider text-paper/50">
+    <p className="mb-1 text-xs font-bold uppercase tracking-wider text-paper/68">
       {label}
     </p>
     <div className="flex items-center justify-between gap-3">
