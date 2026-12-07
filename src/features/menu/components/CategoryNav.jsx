@@ -71,7 +71,7 @@ export default function CategoryNav({ categories }) {
                 }`}
               >
                 {c.name}
-                <span className={`num text-cap font-semibold ${on ? 'text-white/70' : 'text-paper-faint'}`}>
+                <span className={`num text-cap font-semibold ${on ? 'text-white/85' : 'text-paper/70'}`}>
                   {num(c.products.length)}
                 </span>
               </button>
