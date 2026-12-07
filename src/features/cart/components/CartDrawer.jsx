@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import Drawer from '@/shared/ui/Drawer.jsx'
 import Price from '@/design/components/Price.jsx'
 import { formatEGP } from '@/shared/lib/money.js'
+import { num } from '@/shared/lib/format.js'
 import { useCart } from '../CartProvider.jsx'
 import CartLine from './CartLine.jsx'
 
@@ -23,7 +24,7 @@ export default function CartDrawer() {
   const count = summary?.itemCount ?? items.length
 
   return (
-    <Drawer open={drawerOpen} onClose={closeDrawer} title="سلتك" badge={count || null}>
+    <Drawer open={drawerOpen} onClose={closeDrawer} title="سلتك" badge={count ? num(count) : null}>
       {!ready ? (
         <div className="space-y-3 p-4">
           {[0, 1, 2].map((i) => <div key={i} className="h-20 animate-pulse rounded-lg bg-coal-soft" />)}

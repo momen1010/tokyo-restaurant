@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Modal from '@/shared/ui/Modal.jsx'
 import Price from '@/design/components/Price.jsx'
 import { formatEGP } from '@/shared/lib/money.js'
+import { num } from '@/shared/lib/format.js'
 import { LIMITS, resolveLine, addOnPrice } from '../../cart/domain/cartMath.js'
 import { useCart } from '../../cart/CartProvider.jsx'
 import ProductArt from './ProductArt.jsx'
@@ -36,11 +37,11 @@ function Body({ product, onClose }) {
   }
 
   const footer = (
-    <div className="flex items-center gap-3 p-3" style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}>
+    <div className="sticky bottom-0 z-10 flex items-center gap-3 border-t border-coal-line bg-coal p-3" style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}>
       <div className="flex shrink-0 items-center rounded-pill border border-coal-line bg-black/40">
         <button type="button" aria-label="تقليل" onClick={() => setQty((q) => Math.max(1, q - 1))}
           className="grid h-11 w-10 place-items-center rounded-pill text-xl leading-none text-paper-dim transition-colors duration-1 hover:text-white">−</button>
-        <span className="num w-7 text-center font-bold" aria-live="polite">{qty}</span>
+        <span className="num w-7 text-center font-bold" aria-live="polite">{num(qty)}</span>
         <button type="button" aria-label="زيادة" disabled={qty >= LIMITS.MAX_QTY} onClick={() => setQty((q) => Math.min(LIMITS.MAX_QTY, q + 1))}
           className="grid h-11 w-10 place-items-center rounded-pill text-xl leading-none text-paper-dim transition-colors duration-1 hover:text-white disabled:opacity-40">+</button>
       </div>

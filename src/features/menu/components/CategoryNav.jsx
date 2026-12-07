@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { num } from '@/shared/lib/format.js'
 
 /**
  * Sticky category chips + scroll-spy.
@@ -71,7 +72,7 @@ export default function CategoryNav({ categories }) {
               >
                 {c.name}
                 <span className={`num text-cap font-semibold ${on ? 'text-white/70' : 'text-paper-faint'}`}>
-                  {c.products.length}
+                  {num(c.products.length)}
                 </span>
               </button>
             </li>

@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom'
 import { useMenu } from './MenuProvider.jsx'
 import { filterSections } from './domain/search.js'
 import useMediaQuery from '@/shared/hooks/useMediaQuery.js'
+import { num } from '@/shared/lib/format.js'
 import CategoryNav from './components/CategoryNav.jsx'
 import ProductCard from './components/ProductCard.jsx'
 import ProductModal from './components/ProductModal.jsx'
@@ -53,7 +54,7 @@ export default function MenuPage() {
           </div>
           {!loading && !error && (
             <p className="text-b2 text-paper-mute" role="status">
-              {term ? <>نتايج البحث: <span className="num font-bold text-paper">{results}</span> صنف</> : <><span className="num font-bold text-paper">{results}</span> صنف في المنيو</>}
+              {term ? <>نتايج البحث: <span className="num font-bold text-paper">{num(results)}</span> صنف</> : <><span className="num font-bold text-paper">{num(results)}</span> صنف في المنيو</>}
             </p>
           )}
         </div>
@@ -75,7 +76,7 @@ export default function MenuPage() {
                   <h2 id={`h-${s.id}`} className="text-d2 font-bold">{s.name}</h2>
                   {s.tagline && <span className="text-b2 text-paper-mute">{s.tagline}</span>}
                   <span className="ms-auto shrink-0 rounded-pill border border-coal-line px-2.5 py-1 text-cap text-paper-mute">
-                    <span className="num">{s.products.length}</span> صنف
+                    <span className="num">{num(s.products.length)}</span> صنف
                   </span>
                 </div>
 

@@ -1,4 +1,5 @@
 import Price from '@/design/components/Price.jsx'
+import { num } from '@/shared/lib/format.js'
 import { LIMITS } from '../domain/cartMath.js'
 
 export const ISSUE_AR = {
@@ -53,7 +54,7 @@ export default function CartLine({ l, index, setQty, remove }) {
             <div className="flex items-center rounded-pill border border-coal-line bg-black/40">
               <button type="button" aria-label="تقليل" onClick={() => setQty(index, l.line.qty - 1)}
                 className="grid h-9 w-9 place-items-center rounded-pill text-lg leading-none text-paper-dim transition-colors duration-1 hover:text-white">−</button>
-              <span className="num w-7 text-center text-b2 font-bold" aria-live="polite">{l.line.qty}</span>
+              <span className="num w-7 text-center text-b2 font-bold" aria-live="polite">{num(l.line.qty)}</span>
               <button type="button" aria-label="زيادة" disabled={l.line.qty >= LIMITS.MAX_QTY} onClick={() => setQty(index, l.line.qty + 1)}
                 className="grid h-9 w-9 place-items-center rounded-pill text-lg leading-none text-paper-dim transition-colors duration-1 hover:text-white disabled:opacity-40">+</button>
             </div>
