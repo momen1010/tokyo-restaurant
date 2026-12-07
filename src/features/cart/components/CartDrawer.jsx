@@ -61,7 +61,7 @@ export default function CartDrawer() {
           </ul>
 
           <div
-            className="space-y-3 border-t border-coal-line bg-black/40 p-4"
+            className="space-y-3 border-t border-coal-line bg-inset p-4"
             style={{ paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}
           >
             <div className="grid grid-cols-2 gap-1 rounded-pill bg-coal-soft p-1" role="group" aria-label="نوع الطلب">
@@ -89,7 +89,7 @@ export default function CartDrawer() {
               <Link to="/checkout" onClick={closeDrawer}
                 className="flex min-h-[52px] w-full items-center justify-between gap-2 rounded-pill bg-blood px-5 text-h3 font-bold text-white shadow-red-glow transition-colors duration-1 hover:bg-blood-bright">
                 <span>إتمام الطلب</span>
-                <span className="num text-b2 font-semibold text-white/80">{formatEGP(summary.total)}</span>
+                <span className="num text-b2 font-semibold text-paper/80">{formatEGP(summary.total)}</span>
               </Link>
             ) : (
               <button type="button" disabled

@@ -1,6 +1,7 @@
 import { NavLink, Outlet } from 'react-router-dom'
 import Button from '@/shared/ui/Button.jsx'
 import { useAuth } from '@/features/auth/AuthProvider.jsx'
+import ThemeToggle from '@/app/theme/ThemeToggle.jsx'
 
 const LINKS = [
   { to: '/admin', label: 'الطلبات', end: true },
@@ -11,7 +12,7 @@ const LINKS = [
 
 const navCls = ({ isActive }) =>
   `px-4 py-2 text-sm font-bold rounded-md transition-colors ${
-    isActive ? 'bg-blood text-white' : 'text-paper/70 hover:text-white'
+    isActive ? 'bg-blood text-white' : 'text-paper/70 hover:text-paper'
   }`
 
 export default function AdminLayout() {
@@ -25,6 +26,7 @@ export default function AdminLayout() {
             <span dir="ltr" className="hidden text-paper/70 sm:inline">
               {user?.email} ({role ?? 'admin'})
             </span>
+            <ThemeToggle />
             <Button size="sm" variant="ghost" onClick={logout}>
               خروج
             </Button>

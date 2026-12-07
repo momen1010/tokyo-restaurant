@@ -14,7 +14,7 @@ import CheckoutSummary from './components/CheckoutSummary.jsx'
 
 const Step = ({ n, title, children }) => (
   <section className="rounded-card border border-coal-line bg-coal/40 p-5 sm:p-6">
-    <h2 className="mb-5 flex items-center gap-3 text-lg font-bold text-white">
+    <h2 className="mb-5 flex items-center gap-3 text-lg font-bold text-paper">
       <span className="grid h-8 w-8 place-items-center rounded-full bg-blood text-sm font-bold text-white">{n}</span>{title}
     </h2>
     {children}
@@ -94,12 +94,12 @@ export default function CheckoutPage() {
           <span className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-emerald-500/15 text-emerald-400">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
           </span>
-          <h1 className="mt-5 text-3xl font-bold text-white">تم استلام طلبك</h1>
-          <p className="mt-2 text-paper/70">رقم الطلب <span className="font-bold text-white" dir="ltr">{done.orderNumber}</span> · الإجمالي <span className="font-bold text-blood-bright">{formatEGP(done.total)}</span></p>
+          <h1 className="mt-5 text-3xl font-bold text-paper">تم استلام طلبك</h1>
+          <p className="mt-2 text-paper/70">رقم الطلب <span className="font-bold text-paper" dir="ltr">{done.orderNumber}</span> · الإجمالي <span className="font-bold text-blood-bright">{formatEGP(done.total)}</span></p>
           <p className="mt-4 text-sm text-paper/60">لو واتساب ما اتفتحش لوحده، اضغط الزر وابعت الرسالة لتأكيد الطلب{done.online ? '، وابعت معاها صورة إيصال التحويل' : ''}.</p>
           <div className="mt-6 flex flex-col gap-3">
             <a href={done.waUrl} target="_blank" rel="noopener noreferrer" className="min-h-[52px] rounded-md bg-emerald-500 px-6 py-3.5 font-bold text-white hover:bg-emerald-400">فتح واتساب وتأكيد الطلب</a>
-            <Link to="/menu" className="min-h-[48px] rounded-md border border-coal-line px-6 py-3 font-bold text-paper/85 hover:text-white">العودة للمنيو</Link>
+            <Link to="/menu" className="min-h-[48px] rounded-md border border-coal-line px-6 py-3 font-bold text-paper/85 hover:text-paper">العودة للمنيو</Link>
           </div>
         </motion.div>
       </div>
@@ -112,7 +112,7 @@ export default function CheckoutPage() {
   if (items.length === 0) {
     return (
       <div className="container-page py-20 text-center">
-        <h1 className="text-2xl font-bold text-white">السلة فاضية</h1>
+        <h1 className="text-2xl font-bold text-paper">السلة فاضية</h1>
         <p className="mt-2 text-paper/60">اختار حاجة من المنيو الأول.</p>
         <Link to="/menu" className="mt-6 inline-block min-h-[48px] rounded-md bg-blood px-8 py-3 font-bold text-white hover:bg-blood-bright">تصفح المنيو</Link>
       </div>
@@ -126,8 +126,8 @@ export default function CheckoutPage() {
   return (
     <div className="container-page pb-32 pt-8 lg:pb-14 lg:pt-12">
       <div className="mb-6 flex items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold text-white sm:text-3xl">إتمام الطلب</h1>
-        <Link to="/menu" className="min-h-[44px] rounded-md border border-coal-line px-4 py-2.5 text-sm font-bold text-paper/85 transition-colors hover:border-paper/40 hover:text-white">متابعة التسوق</Link>
+        <h1 className="text-2xl font-bold text-paper sm:text-3xl">إتمام الطلب</h1>
+        <Link to="/menu" className="min-h-[44px] rounded-md border border-coal-line px-4 py-2.5 text-sm font-bold text-paper/85 transition-colors hover:border-paper/40 hover:text-paper">متابعة التسوق</Link>
       </div>
 
       <form ref={formRef} onSubmit={submit} noValidate className="grid gap-6 lg:grid-cols-[1fr,400px]">
@@ -140,7 +140,7 @@ export default function CheckoutPage() {
             <div className="grid grid-cols-2 gap-2" role="group" aria-label="طريقة الاستلام">
               {[['delivery', 'توصيل للمنزل'], ['pickup', 'استلام من الفرع']].map(([v, t]) => (
                 <button key={v} type="button" aria-pressed={orderType === v} onClick={() => setOrderType(v)}
-                  className={`min-h-[56px] rounded-lg border-2 font-bold transition-all ${orderType === v ? 'border-blood-bright bg-blood/15 text-white shadow-red-glow' : 'border-coal-line bg-coal-soft text-paper/70 hover:border-paper/30 hover:text-white'}`}>{t}</button>
+                  className={`min-h-[56px] rounded-lg border-2 font-bold transition-all ${orderType === v ? 'border-blood-bright bg-blood/15 text-paper shadow-red-glow' : 'border-coal-line bg-coal-soft text-paper/70 hover:border-paper/30 hover:text-paper'}`}>{t}</button>
               ))}
             </div>
           </Step>

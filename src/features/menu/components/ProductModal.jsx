@@ -38,17 +38,17 @@ function Body({ product, onClose }) {
 
   const footer = (
     <div className="sticky bottom-0 z-10 flex items-center gap-3 border-t border-coal-line bg-coal p-3" style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}>
-      <div className="flex shrink-0 items-center rounded-pill border border-coal-line bg-black/40">
+      <div className="flex shrink-0 items-center rounded-pill border border-coal-line bg-inset">
         <button type="button" aria-label="تقليل" onClick={() => setQty((q) => Math.max(1, q - 1))}
-          className="grid h-11 w-10 place-items-center rounded-pill text-xl leading-none text-paper-dim transition-colors duration-1 hover:text-white">−</button>
+          className="grid h-11 w-10 place-items-center rounded-pill text-xl leading-none text-paper-dim transition-colors duration-1 hover:text-paper">−</button>
         <span className="num w-7 text-center font-bold" aria-live="polite">{num(qty)}</span>
         <button type="button" aria-label="زيادة" disabled={qty >= LIMITS.MAX_QTY} onClick={() => setQty((q) => Math.min(LIMITS.MAX_QTY, q + 1))}
-          className="grid h-11 w-10 place-items-center rounded-pill text-xl leading-none text-paper-dim transition-colors duration-1 hover:text-white disabled:opacity-40">+</button>
+          className="grid h-11 w-10 place-items-center rounded-pill text-xl leading-none text-paper-dim transition-colors duration-1 hover:text-paper disabled:opacity-40">+</button>
       </div>
       <button type="button" disabled={!!preview.issue} onClick={add}
         className="flex min-h-[48px] flex-1 items-center justify-between gap-2 rounded-pill bg-blood px-4 font-bold text-white transition-colors duration-1 hover:bg-blood-bright disabled:bg-coal-soft disabled:text-paper-faint">
         <span>إضافة للسلة</span>
-        {!preview.issue && <span className="num text-b2 font-semibold text-white/85">{formatEGP(preview.lineTotal)}</span>}
+        {!preview.issue && <span className="num text-b2 font-semibold text-paper/85">{formatEGP(preview.lineTotal)}</span>}
       </button>
     </div>
   )
@@ -88,7 +88,7 @@ function Body({ product, onClose }) {
                 return (
                   <label key={a.id} className="flex min-h-[48px] cursor-pointer items-center gap-3 py-1">
                     <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-[6px] border transition-colors duration-1 ${
-                      on ? 'border-blood bg-blood text-white' : 'border-coal-line bg-black/40 text-transparent'
+                      on ? 'border-blood bg-blood text-white' : 'border-coal-line bg-inset text-transparent'
                     }`}>
                       <Tick />
                     </span>

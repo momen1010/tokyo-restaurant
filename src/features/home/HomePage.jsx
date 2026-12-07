@@ -79,7 +79,7 @@ export default function HomePage() {
                       className="h-16 w-16 shrink-0 rounded-lg object-cover"
                     />
                     <span className="min-w-0">
-                      <span className="block font-bold text-white">{s.name}</span>
+                      <span className="block font-bold text-paper">{s.name}</span>
                       <span className="block text-sm text-paper/60">
                         {s.products.length} طبق
                         {s.products.length ? ` · يبدأ من ${formatEGP(Math.min(...s.products.map((p) => p.basePrice)))}` : ''}

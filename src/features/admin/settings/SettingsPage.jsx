@@ -5,7 +5,7 @@ import { subscribeSettings, updateSettings } from '../data/adminSettingsRepo.js'
 
 const inputCls =
   'min-h-[48px] w-full rounded-md border border-coal-line bg-coal-soft px-4 text-paper focus:border-blood-bright focus:outline-none'
-const labelCls = 'mb-1.5 block text-sm font-bold text-white'
+const labelCls = 'mb-1.5 block text-sm font-bold text-paper'
 
 export default function SettingsPage() {
   const [settings, setSettings] = useState(null)
@@ -61,7 +61,7 @@ export default function SettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-white sm:text-3xl">الإعدادات العامة</h1>
+        <h1 className="text-2xl font-bold text-paper sm:text-3xl">الإعدادات العامة</h1>
         <p className="mt-1 text-sm text-paper/60">إعدادات التوصيل والأسعار</p>
       </div>
 

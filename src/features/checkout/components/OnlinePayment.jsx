@@ -29,7 +29,7 @@ function CopyButton({ value }) {
       type="button"
       onClick={copy}
       aria-label="نسخ"
-      className="grid h-9 w-9 place-items-center rounded-md border border-coal-line text-paper/70 transition-colors hover:border-blood-bright hover:text-white"
+      className="grid h-9 w-9 place-items-center rounded-md border border-coal-line text-paper/70 transition-colors hover:border-blood-bright hover:text-paper"
     >
       {copied ? (
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
@@ -57,7 +57,7 @@ export default function OnlinePayment() {
     >
       {/* Steps */}
       <div className="rounded-card border border-coal-line bg-coal/40 p-5 sm:p-6">
-        <h3 className="mb-4 text-lg font-bold text-white">
+        <h3 className="mb-4 text-lg font-bold text-paper">
           طريقة الدفع الإلكتروني
         </h3>
         <ol className="space-y-3 text-sm text-paper/80">
@@ -78,13 +78,13 @@ export default function OnlinePayment() {
 
       {/* Vodafone Cash */}
       <Box label="فودافون كاش">
-        <span className="font-bold text-white" dir="ltr">{vodafoneCash.displayNumber}</span>
+        <span className="font-bold text-paper" dir="ltr">{vodafoneCash.displayNumber}</span>
         <CopyButton value={vodafoneCash.number} />
       </Box>
 
       {/* InstaPay */}
       <Box label="إنستاباي">
-        <span className="font-bold text-white" dir="ltr">{instapay.handle}</span>
+        <span className="font-bold text-paper" dir="ltr">{instapay.handle}</span>
         <CopyButton value={instapay.handle} />
       </Box>
 
@@ -93,7 +93,7 @@ export default function OnlinePayment() {
         <p className="text-sm text-paper/80">
           <span className="font-bold text-emerald-400">📱 واتساب:</span> بعد التحويل،
           ابعت صورة الإيصال على{' '}
-          <span className="font-bold text-white" dir="ltr">
+          <span className="font-bold text-paper" dir="ltr">
             {PAYMENT_CONFIG.whatsapp.displayNumber}
           </span>{' '}
           مع رقم طلبك.

@@ -77,9 +77,9 @@ export default function OrdersTable({ orders, loading }) {
             <tbody>
               {slice.map((o) => (
                 <tr key={o.id} onClick={() => setOpenId(o.id)} className="cursor-pointer border-b border-coal-line/60 hover:bg-coal-soft/40">
-                  <td className="py-3 font-bold text-white" dir="ltr">{o.orderNumber ?? o.id.slice(0, 8)}</td>
+                  <td className="py-3 font-bold text-paper" dir="ltr">{o.orderNumber ?? o.id.slice(0, 8)}</td>
                   <td className="py-3">
-                    <p className="font-bold text-white">{o.customer?.name ?? 'بدون اسم'}</p>
+                    <p className="font-bold text-paper">{o.customer?.name ?? 'بدون اسم'}</p>
                     <p className="text-xs text-paper/50" dir="ltr">{o.customer?.phone ?? '-'}</p>
                   </td>
                   <td className="py-3 text-paper/60">{formatDateTime(o.createdAt)}</td>

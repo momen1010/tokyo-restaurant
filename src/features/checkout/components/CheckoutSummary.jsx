@@ -2,7 +2,7 @@ import { formatEGP } from '@/shared/lib/money.js'
 import { Thumb } from '@/features/cart/components/CartLine.jsx'
 
 const Row = ({ label, value, strong }) => (
-  <div className={`flex items-center justify-between ${strong ? 'text-xl font-bold text-white' : 'text-sm text-paper/75'}`}>
+  <div className={`flex items-center justify-between ${strong ? 'text-xl font-bold text-paper' : 'text-sm text-paper/75'}`}>
     <span>{label}</span><span className={strong ? 'text-blood-bright' : ''}>{value}</span>
   </div>
 )
@@ -11,7 +11,7 @@ const Row = ({ label, value, strong }) => (
 export default function CheckoutSummary({ summary, orderType }) {
   return (
     <section aria-label="ملخص الطلب" className="rounded-card border border-coal-line bg-coal/50 p-5">
-      <h2 className="mb-4 text-lg font-bold text-white">ملخص الطلب</h2>
+      <h2 className="mb-4 text-lg font-bold text-paper">ملخص الطلب</h2>
       <ul className="mb-4 max-h-[38vh] space-y-3 overflow-y-auto pe-1">
         {summary.lines.map((l, i) => (
           <li key={i} className="flex items-center gap-3">
@@ -20,7 +20,7 @@ export default function CheckoutSummary({ summary, orderType }) {
               <span className="absolute -start-1.5 -top-1.5 grid h-6 min-w-[1.5rem] place-items-center rounded-full bg-blood px-1 text-xs font-bold text-white">{l.line.qty}</span>
             </div>
             <div className="min-w-0 flex-1">
-              <p className="truncate font-bold text-white">{l.product?.name}</p>
+              <p className="truncate font-bold text-paper">{l.product?.name}</p>
               {l.variant?.name && <p className="text-xs text-paper/60">{l.variant.name}</p>}
             </div>
             <p className="font-bold text-paper/90">{formatEGP(l.lineTotal)}</p>

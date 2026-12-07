@@ -47,7 +47,7 @@ export default function PromoCards() {
           <h2 id="offers-title" className="text-2xl font-bold sm:text-3xl">عروض مختارة</h2>
           <p className="mt-1 text-sm text-paper/60">أطباق بيطلبها الناس كل يوم</p>
         </div>
-        <Link to="/menu" className="shrink-0 text-sm font-bold text-blood-bright hover:text-white">
+        <Link to="/menu" className="shrink-0 text-sm font-bold text-blood-bright hover:text-paper">
           كل المنيو
         </Link>
       </div>
@@ -73,7 +73,7 @@ export default function PromoCards() {
                 </span>
               </div>
               <div className="relative -mt-8 space-y-1.5 p-4">
-                <h3 className="text-lg font-bold text-white">{c.title}</h3>
+                <h3 className="text-lg font-bold text-paper">{c.title}</h3>
                 <p className="text-sm text-paper/70">{c.text}</p>
                 <p className="pt-1 text-sm text-paper/60">
                   يبدأ من <span className="font-bold text-blood-bright">{formatEGP(c.price)}</span>

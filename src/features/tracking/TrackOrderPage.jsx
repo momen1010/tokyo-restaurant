@@ -70,7 +70,7 @@ function OrderCard({ order }) {
           <p className="text-xs uppercase tracking-wider text-paper/50">
             رقم الطلب
           </p>
-          <p className="font-bold text-white" dir="ltr">
+          <p className="font-bold text-paper" dir="ltr">
             {order.orderNumber ?? order.id}
           </p>
           <p className="mt-1 text-xs text-paper/50">
@@ -99,7 +99,7 @@ function OrderCard({ order }) {
                   </div>
                   <span
                     className={`mt-2 text-center text-xs ${
-                      done ? 'font-bold text-white' : 'text-paper/40'
+                      done ? 'font-bold text-paper' : 'text-paper/40'
                     }`}
                   >
                     {STATUS_LABEL_AR[s]}
@@ -137,7 +137,7 @@ function OrderCard({ order }) {
             </li>
           ))}
         </ul>
-        <div className="mt-3 flex justify-between border-t border-coal-line pt-3 text-lg font-bold text-white">
+        <div className="mt-3 flex justify-between border-t border-coal-line pt-3 text-lg font-bold text-paper">
           <span>الإجمالي</span>
           <span className="text-blood-bright">{formatEGP(order.total ?? 0)}</span>
         </div>
@@ -197,7 +197,7 @@ function MyOrdersPage() {
   if (!user) {
     return (
       <div className="container-page py-16 text-center">
-        <h1 className="text-2xl font-bold text-white">تتبع طلباتك</h1>
+        <h1 className="text-2xl font-bold text-paper">تتبع طلباتك</h1>
         <p className="mt-3 text-paper/60">
           لازم تسجّل دخول عشان تشوف طلباتك.
         </p>
@@ -216,7 +216,7 @@ function MyOrdersPage() {
     <div className="container-page py-10 sm:py-14">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-white sm:text-3xl">
+        <h1 className="text-2xl font-bold text-paper sm:text-3xl">
           تتبع طلباتك
         </h1>
         <p className="mt-2 text-sm text-paper/60">
@@ -353,11 +353,11 @@ function PublicTrack({ id }) {
   return (
     <div className="container-page py-10 sm:py-14">
       <div className="mx-auto max-w-lg">
-        <h1 className="text-2xl font-bold text-white sm:text-3xl">تتبع طلبك</h1>
+        <h1 className="text-2xl font-bold text-paper sm:text-3xl">تتبع طلبك</h1>
         {loading && <div className="mt-10 h-48 animate-pulse rounded-card bg-coal-soft" />}
         {!loading && (error || !data) && (
           <div className="mt-8 rounded-card border border-coal-line bg-coal/40 p-8 text-center" role="alert">
-            <p className="font-bold text-white">مش لاقيين الطلب ده</p>
+            <p className="font-bold text-paper">مش لاقيين الطلب ده</p>
             <p className="mt-2 text-sm text-paper/60">اتأكد إن اللينك كامل زي ما وصلك في رسالة الواتساب.</p>
             <Link to="/menu" className="mt-6 inline-block min-h-[48px] rounded-md bg-blood px-6 py-3 font-bold text-white hover:bg-blood-bright">المنيو</Link>
           </div>
@@ -367,7 +367,7 @@ function PublicTrack({ id }) {
             <div className="flex items-start justify-between gap-3">
               <div>
                 <p className="text-xs text-paper/50">رقم الطلب</p>
-                <p className="font-bold text-white" dir="ltr">{data.orderNumber}</p>
+                <p className="font-bold text-paper" dir="ltr">{data.orderNumber}</p>
                 <p className="mt-1 text-xs text-paper/50">{formatDate(data.createdAt)}</p>
               </div>
               <StatusBadge status={data.status} />
@@ -388,14 +388,14 @@ function PublicTrack({ id }) {
                         </span>
                         {i < PUBLIC_STEPS.length - 1 && <span className={`w-0.5 flex-1 ${i < idx ? 'bg-blood' : 'bg-coal-line'}`} style={{ minHeight: 18 }} />}
                       </div>
-                      <span className={`pt-2 ${done ? 'font-bold text-white' : 'text-paper/40'}`}>{STATUS_LABEL_AR[s]}</span>
+                      <span className={`pt-2 ${done ? 'font-bold text-paper' : 'text-paper/40'}`}>{STATUS_LABEL_AR[s]}</span>
                     </li>
                   )
                 })}
               </ol>
             )}
 
-            <div className="mt-6 flex justify-between border-t border-coal-line pt-4 text-lg font-bold text-white">
+            <div className="mt-6 flex justify-between border-t border-coal-line pt-4 text-lg font-bold text-paper">
               <span>الإجمالي</span>
               <span className="text-blood-bright">{formatEGP(data.total ?? 0)}</span>
             </div>
@@ -420,7 +420,7 @@ function PublicTrack({ id }) {
         {!loading && data && (driverPos || delivery?.stage) && !cancelled && (
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="mt-4 rounded-card border border-coal-line bg-coal/40 p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-lg font-bold text-white">
+              <h2 className="text-lg font-bold text-paper">
                 {delivery?.stage === 'arrived' ? 'السواق وصل' : 'السواق في الطريق'}
               </h2>
               <span className={`rounded-md px-2 py-0.5 text-xs font-bold ${delivery?.stage === 'arrived' ? 'bg-emerald-500 text-white' : 'bg-blood text-white'}`}>
