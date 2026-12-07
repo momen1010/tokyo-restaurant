@@ -1,10 +1,13 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '@/features/auth/AuthProvider.jsx'
 import { useMenu } from '@/features/menu/MenuProvider.jsx'
 import { formatEGP } from '@/shared/lib/money.js'
-import { subscribeMyOrders, subscribeTracking } from './data/trackingRepo.js'
+import { subscribeMyOrders, subscribeTracking, subscribeDelivery } from './data/trackingRepo.js'
+import LiveMap from './components/LiveMap.jsx'
+import { distanceMeters, etaMinutes, kmLabel } from './lib/geo.js'
+import { enablePush, notifyNow, pushSupported } from './lib/push.js'
 import {
   ORDER_STATUS,
   STATUS_LABEL_AR,
@@ -287,18 +290,65 @@ const PUBLIC_STEPS = [
 /** No-login tracking: reads tracking/{id} only (status, total, order number). */
 function PublicTrack({ id }) {
   const [state, setState] = useState({ loading: true, data: null, error: false })
+  const [delivery, setDelivery] = useState(null)
+  const [myPos, setMyPos] = useState(null)
+  const [geoMsg, setGeoMsg] = useState('')
+  const [perm, setPerm] = useState(typeof Notification !== 'undefined' ? Notification.permission : 'unsupported')
+  const [pushNote, setPushNote] = useState('')
+  const prevStatus = useRef(null)
+
   useEffect(() => {
     setState({ loading: true, data: null, error: false })
     return subscribeTracking(
       id,
-      (data) => setState({ loading: false, data, error: false }),
+      (data) => {
+        const name = data?.status && prevStatus.current && data.status !== prevStatus.current
+          ? STATUS_LABEL_AR[data.status]
+          : null
+        if (name) notifyNow('طوكيو | TOKYO', name, `/track-order?id=${id}`)
+        if (data?.status) prevStatus.current = data.status
+        setState({ loading: false, data, error: false })
+      },
       () => setState({ loading: false, data: null, error: true })
     )
   }, [id])
 
+  // live driver position (public doc, no personal data)
+  useEffect(() => subscribeDelivery(id, setDelivery, () => {}), [id])
+
   const { loading, data, error } = state
   const idx = data ? PUBLIC_STEPS.indexOf(data.status) : -1
   const cancelled = data?.status === ORDER_STATUS.CANCELLED
+
+  const driverPos = delivery && Number.isFinite(Number(delivery.lat)) ? { lat: Number(delivery.lat), lng: Number(delivery.lng) } : null
+  const meters = driverPos && myPos ? distanceMeters(driverPos, myPos) : null
+  const lastSeenMin = delivery?.at ? Math.max(0, Math.round((Date.now() - Number(delivery.at)) / 60000)) : null
+  const markers = []
+  if (driverPos) markers.push({ lat: driverPos.lat, lng: driverPos.lng, tone: '#E11D2E', label: 'السواق' })
+  if (myPos) markers.push({ lat: myPos.lat, lng: myPos.lng, tone: '#10B981', label: 'مكانك' })
+
+  const shareMyLocation = () => {
+    if (!navigator.geolocation) { setGeoMsg('المتصفح مش بيدعم تحديد الموقع.'); return }
+    setGeoMsg('بنجيب موقعك…')
+    navigator.geolocation.getCurrentPosition(
+      (p) => { setMyPos({ lat: p.coords.latitude, lng: p.coords.longitude }); setGeoMsg('') },
+      () => setGeoMsg('مش قادرين نجيب موقعك — اسمح بالوصول للموقع.'),
+      { enableHighAccuracy: true, timeout: 15000 },
+    )
+  }
+
+  const turnOnNotifications = async () => {
+    const res = await enablePush(id)
+    if (res.ok) {
+      setPerm('granted')
+      setPushNote('هنبلّغك على الموبايل أول ما الطلب يتحرك — حتى لو الموقع مقفول.')
+    } else if (res.reason === 'denied') {
+      setPerm('denied')
+      setPushNote('الإشعارات متقفلة من إعدادات المتصفح.')
+    } else {
+      setPushNote('الإشعارات مش متاحة على المتصفح ده.')
+    }
+  }
 
   return (
     <div className="container-page py-10 sm:py-14">
@@ -349,7 +399,56 @@ function PublicTrack({ id }) {
               <span>الإجمالي</span>
               <span className="text-blood-bright">{formatEGP(data.total ?? 0)}</span>
             </div>
+            {pushSupported() && perm !== 'granted' && (
+              <button
+                type="button"
+                onClick={turnOnNotifications}
+                className="mt-4 w-full rounded-md border border-coal-line bg-coal px-4 py-3 text-sm font-bold text-paper/80 hover:border-blood-bright"
+              >
+                {perm === 'denied' ? 'الإشعارات متقفلة من إعدادات المتصفح' : 'فعّل الإشعارات — نبلّغك أول ما الطلب يتحرك'}
+              </button>
+            )}
+            {(perm === 'granted' || pushNote) && (
+              <p className="mt-3 text-center text-xs font-bold text-emerald-300">
+                {pushNote || 'الإشعارات مفعّلة — هنبلّغك أول ما الطلب يتحرك.'}
+              </p>
+            )}
             <p className="mt-3 text-xs text-paper/50">الصفحة بتتحدث لوحدها لما حالة الطلب تتغير.</p>
+          </motion.div>
+        )}
+
+        {!loading && data && (driverPos || delivery?.stage) && !cancelled && (
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="mt-4 rounded-card border border-coal-line bg-coal/40 p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-lg font-bold text-white">
+                {delivery?.stage === 'arrived' ? 'السواق وصل' : 'السواق في الطريق'}
+              </h2>
+              <span className={`rounded-md px-2 py-0.5 text-xs font-bold ${delivery?.stage === 'arrived' ? 'bg-emerald-500 text-white' : 'bg-blood text-white'}`}>
+                {delivery?.stage === 'arrived' ? 'وصل' : 'ماشي'}
+              </span>
+            </div>
+            {driverPos ? (
+              <>
+                <div className="mt-3">
+                  <LiveMap center={driverPos} zoom={15} markers={markers} height={220} />
+                </div>
+                {meters != null ? (
+                  <p className="mt-3 text-sm font-bold text-paper/80">
+                    السواق على بعد <span>{kmLabel(meters)}</span> — تقريبًا <span>{etaMinutes(meters)}</span> دقيقة.
+                  </p>
+                ) : (
+                  <button type="button" onClick={shareMyLocation} className="mt-3 rounded-md border border-coal-line bg-coal px-4 py-2 text-sm font-bold text-paper/80">
+                    شارك موقعك عشان نعرف السواق قرب منك قد إيه
+                  </button>
+                )}
+                {geoMsg && <p className="mt-2 text-xs text-paper/50">{geoMsg}</p>}
+                <p className="mt-2 text-xs text-paper/50">
+                  {lastSeenMin != null && lastSeenMin <= 1 ? 'موقع السواق بيتحدّث كل ١٠ ثواني تقريبًا.' : `آخر تحديث لموقع السواق قبل ${lastSeenMin} دقيقة.`}
+                </p>
+              </>
+            ) : (
+              <p className="mt-2 text-sm text-paper/70">السواق لسه بيفتح اللينك — استنى لحظة وهتلاقي مكانه على الخريطة.</p>
+            )}
           </motion.div>
         )}
       </div>

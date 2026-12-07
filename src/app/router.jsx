@@ -15,6 +15,8 @@ import { RequireAuth, RequireAdmin } from '@/features/auth/guards.jsx'
 
 import AdminLoginPage from '@/features/admin/auth/AdminLoginPage.jsx'
 
+import DriverPage from '@/features/driver/DriverPage.jsx'
+
 import NotFound from '@/shared/ui/NotFound.jsx'
 
 const AdminDashboard = lazy(
@@ -82,6 +84,12 @@ export const router = createBrowserRouter(
           element: <NotFound />,
         },
       ],
+    },
+
+    {
+      // driver link: its own session, never inside the customer or admin shell
+      path: '/d/:token',
+      element: <DriverPage />,
     },
 
     {

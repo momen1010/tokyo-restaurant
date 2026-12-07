@@ -14,7 +14,7 @@ import {
     updateDoc,
     serverTimestamp,
   } from 'firebase/firestore'
-  import { getDb } from '@/shared/firebase/client.js'
+  import { getDb, getAuthClient } from '@/shared/firebase/client.js'
   import { updateTrackingStatus } from '@/features/tracking/data/trackingRepo.js'
   
   const ORDERS = 'orders'
@@ -73,6 +73,24 @@ import {
     })
     // Mirror to the public tracking doc (customer-facing page).
     await updateTrackingStatus(orderId, newStatus)
+    // Push to every device watching this order (works with the app closed).
+    await notifyOrderPush(orderId, newStatus)
+  }
+
+  /** Best effort: the status change already went through, so a push failure is not an error. */
+  async function notifyOrderPush(orderId, status) {
+    try {
+      const user = getAuthClient().currentUser
+      const idToken = user ? await user.getIdToken() : ''
+      if (!idToken) return
+      await fetch('/api/push', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${idToken}` },
+        body: JSON.stringify({ orderId, status }),
+      })
+    } catch {
+      /* notifications are best effort */
+    }
   }
   
   /**

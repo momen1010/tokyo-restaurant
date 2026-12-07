@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { STATUS_LABEL_AR, STATUS_COLOR, getNextStatuses } from '../data/orderStatus.js'
 import { updateOrderStatus } from '../data/adminOrdersRepo.js'
+import { makeDriverLink, revokeDriverLink } from '../data/driverLinks.js'
+import { printTicket } from './printTicket.js'
 import { useMenu } from '@/features/menu/MenuProvider.jsx'
 import { StatusBadge, ConfirmDialog, ErrorState, money, formatDateTime } from '../ui/AdminUI.jsx'
 
@@ -16,8 +18,37 @@ export default function OrderDetail({ order, onClose }) {
   const [pending, setPending] = useState(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(null)
+  const [linkBusy, setLinkBusy] = useState(false)
+  const [linkNote, setLinkNote] = useState(null)
   const names = new Map(products.map((p) => [p.id, p.name]))
   const next = getNextStatuses(order.status)
+
+  const copyDriverLink = async () => {
+    setLinkBusy(true)
+    setLinkNote(null)
+    try {
+      const url = await makeDriverLink(order)
+      await navigator.clipboard.writeText(url)
+      setLinkNote('لينك السواق اتنسخ — ابعته له على واتساب.')
+    } catch {
+      setLinkNote('مش قادرين نعمل لينك السواق. جرّب تاني.')
+    } finally {
+      setLinkBusy(false)
+    }
+  }
+
+  const killDriverLink = async () => {
+    setLinkBusy(true)
+    setLinkNote(null)
+    try {
+      await revokeDriverLink(order)
+      setLinkNote('اتلغى لينك السواق.')
+    } catch {
+      setLinkNote('مش قادرين نلغي اللينك. جرّب تاني.')
+    } finally {
+      setLinkBusy(false)
+    }
+  }
 
   const run = async () => {
     setBusy(true); setError(null)
@@ -69,6 +100,40 @@ export default function OrderDetail({ order, onClose }) {
             <div className="flex justify-between text-paper/60"><span>التوصيل</span><span>{money(order.deliveryFee)}</span></div>
             <div className="flex justify-between border-t border-coal-line pt-2 text-lg font-bold text-white"><span>الإجمالي</span><span className="text-blood-bright">{money(order.total)}</span></div>
           </div>
+        </Section>
+
+        <Section title="التوصيل">
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              disabled={linkBusy}
+              onClick={copyDriverLink}
+              className="min-h-[44px] rounded-md bg-blood px-4 text-sm font-bold text-white hover:bg-blood-bright disabled:opacity-50"
+            >
+              {linkBusy ? '...' : 'لينك السواق'}
+            </button>
+            {order.driverLinkHash && (
+              <button
+                type="button"
+                disabled={linkBusy}
+                onClick={killDriverLink}
+                className="min-h-[44px] rounded-md border border-coal-line px-4 text-sm font-bold text-paper/70 hover:text-white disabled:opacity-50"
+              >
+                ألغي اللينك
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => printTicket(order)}
+              className="min-h-[44px] rounded-md border border-coal-line px-4 text-sm font-bold text-paper/70 hover:text-white"
+            >
+              طباعة الفاتورة
+            </button>
+          </div>
+          <p className="mt-2 text-xs text-paper/50">
+            اللينك بيفتح صفحة للسواق فيها بيانات الطلب بس، وبيقفل لوحده بعد ٤ ساعات أو لما تلغيه.
+          </p>
+          {linkNote && <p className="mt-2 text-xs font-bold text-emerald-300">{linkNote}</p>}
         </Section>
 
         {next.length > 0 && (

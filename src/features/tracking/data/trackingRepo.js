@@ -57,6 +57,15 @@ import {
 /** Public tracking doc (same id as the order). No personal data. Rules: get by id only. */
 const TRACKING = 'tracking'
 
+/** Live driver position for one order. Public get, no personal data (lat/lng/stage/at only). */
+export function subscribeDelivery(orderId, onData, onError) {
+  return onSnapshot(
+    doc(getDb(), 'deliveries', orderId),
+    (snap) => onData(snap.exists() ? { id: snap.id, ...snap.data() } : null),
+    (err) => onError?.(err)
+  )
+}
+
 export async function createTracking(orderId, { orderNumber, total }) {
   await setDoc(doc(getDb(), TRACKING, orderId), {
     orderNumber,
