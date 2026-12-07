@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { num } from '@/shared/lib/format.js'
 
 /** Small line icons, one per menu section. Decorative: the chip label carries the meaning. */
 const ICONS = {
@@ -65,7 +66,7 @@ export default function CategoryChips({ categories, counts = {}, className = '' 
               </span>
               <span className="text-sm font-bold text-paper group-hover:text-white">{c.name}</span>
               {counts[c.id] ? (
-                <span className="rounded-full bg-coal-soft px-2 py-0.5 text-xs font-bold text-paper/60">{counts[c.id]}</span>
+                <span className="num rounded-full bg-coal-soft px-2 py-0.5 text-cap font-bold text-paper-mute">{num(counts[c.id])}</span>
               ) : null}
             </Link>
           </li>

@@ -177,7 +177,7 @@ export default function CheckoutPage() {
           {submitError && <div role="alert" className="rounded-lg border border-blood/50 bg-blood/10 p-4 text-sm font-bold text-blood-bright">{submitError}</div>}
           {blocked && <div role="alert" className="rounded-lg border border-blood/50 bg-blood/10 p-4 text-sm font-bold text-blood-bright">في عناصر في السلة مش متاحة. افتح السلة واحذفها الأول.</div>}
           <button type="submit" disabled={submitting || blocked}
-            className="hidden min-h-[56px] w-full rounded-md bg-emerald-500 text-lg font-bold text-white shadow-lg transition-colors hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-60 lg:block">
+            className="hidden min-h-[56px] w-full rounded-pill bg-blood text-lg font-bold text-white shadow-red-glow transition-colors duration-1 hover:bg-blood-bright disabled:cursor-not-allowed disabled:opacity-60 lg:block">
             {submitting ? 'جاري الإرسال...' : `تأكيد وإرسال الطلب · ${formatEGP(summary.total)}`}
           </button>
           <p className="hidden text-center text-xs text-paper/50 lg:block">بعد التأكيد هيتفتح واتساب برسالة الطلب جاهزة.</p>
@@ -186,7 +186,7 @@ export default function CheckoutPage() {
         {/* Mobile sticky confirm bar */}
         <div className="fixed inset-x-0 bottom-0 z-30 border-t border-coal-line bg-black/95 p-3 backdrop-blur lg:hidden" style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}>
           <button type="submit" disabled={submitting || blocked}
-            className="flex min-h-[56px] w-full items-center justify-between rounded-md bg-emerald-500 px-5 font-bold text-white shadow-lg disabled:cursor-not-allowed disabled:opacity-60">
+            className="flex min-h-[56px] w-full items-center justify-between rounded-pill bg-blood px-5 font-bold text-white shadow-red-glow transition-colors duration-1 hover:bg-blood-bright disabled:cursor-not-allowed disabled:opacity-60">
             <span>{submitting ? 'جاري الإرسال...' : 'تأكيد الطلب'}</span><span>{formatEGP(summary.total)}</span>
           </button>
         </div>
