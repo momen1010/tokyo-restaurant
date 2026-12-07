@@ -8,7 +8,7 @@ import { StatusBadge, ConfirmDialog, ErrorState, money, formatDateTime } from '.
 
 const Section = ({ title, children }) => (
   <div className="rounded-md border border-coal-line bg-coal p-3">
-    <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-paper/50">{title}</h3>
+    <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-paper/68">{title}</h3>
     {children}
   </div>
 )
@@ -67,7 +67,7 @@ export default function OrderDetail({ order, onClose }) {
           <div>
             <h2 className="text-xl font-bold text-paper">{order.customer?.name ?? 'بدون اسم'}</h2>
             <p className="text-sm text-paper/60" dir="ltr">{order.customer?.phone ?? '-'}</p>
-            <p className="mt-1 text-xs text-paper/40" dir="ltr">{order.orderNumber ?? order.id}</p>
+            <p className="mt-1 text-xs text-paper/62" dir="ltr">{order.orderNumber ?? order.id}</p>
           </div>
           <div className="flex items-center gap-2">
             <StatusBadge status={order.status} />
@@ -77,11 +77,11 @@ export default function OrderDetail({ order, onClose }) {
 
         <Section title="بيانات الطلب">
           <div className="space-y-1 text-sm text-paper/80">
-            <p><span className="text-paper/50">العنوان: </span>{order.customer?.address || 'استلام من الفرع'}</p>
-            <p><span className="text-paper/50">النوع: </span>{order.orderType === 'delivery' ? 'توصيل' : 'استلام'}</p>
-            <p><span className="text-paper/50">الدفع: </span>{order.paymentMethod === 'cash' ? 'عند الاستلام' : 'إلكتروني'}</p>
-            {order.notes && <p><span className="text-paper/50">ملاحظات: </span>{order.notes}</p>}
-            <p className="text-paper/50">{formatDateTime(order.createdAt)}</p>
+            <p><span className="text-paper/68">العنوان: </span>{order.customer?.address || 'استلام من الفرع'}</p>
+            <p><span className="text-paper/68">النوع: </span>{order.orderType === 'delivery' ? 'توصيل' : 'استلام'}</p>
+            <p><span className="text-paper/68">الدفع: </span>{order.paymentMethod === 'cash' ? 'عند الاستلام' : 'إلكتروني'}</p>
+            {order.notes && <p><span className="text-paper/68">ملاحظات: </span>{order.notes}</p>}
+            <p className="text-paper/68">{formatDateTime(order.createdAt)}</p>
           </div>
         </Section>
 
@@ -130,7 +130,7 @@ export default function OrderDetail({ order, onClose }) {
               طباعة الفاتورة
             </button>
           </div>
-          <p className="mt-2 text-xs text-paper/50">
+          <p className="mt-2 text-xs text-paper/68">
             اللينك بيفتح صفحة للسواق فيها بيانات الطلب بس، وبيقفل لوحده بعد ٤ ساعات أو لما تلغيه.
           </p>
           {linkNote && <p className="mt-2 text-xs font-bold text-emerald-300">{linkNote}</p>}

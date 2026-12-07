@@ -18,9 +18,9 @@ export function PageHeader({ title, subtitle, actions }) {
 export function StatCard({ label, value, hint, accent = 'text-paper' }) {
   return (
     <div className="rounded-card border border-coal-line bg-coal/40 p-4">
-      <p className="text-xs font-bold uppercase tracking-wider text-paper/50">{label}</p>
+      <p className="text-xs font-bold uppercase tracking-wider text-paper/68">{label}</p>
       <p className={`mt-2 text-2xl font-bold ${accent}`}>{value}</p>
-      {hint && <p className="mt-1 text-xs text-paper/40">{hint}</p>}
+      {hint && <p className="mt-1 text-xs text-paper/62">{hint}</p>}
     </div>
   )
 }
@@ -56,7 +56,7 @@ export function Field({ label, children, hint }) {
     <label className="block space-y-1.5">
       <span className="block text-xs font-bold text-paper/60">{label}</span>
       {children}
-      {hint && <span className="block text-xs text-paper/40">{hint}</span>}
+      {hint && <span className="block text-xs text-paper/62">{hint}</span>}
     </label>
   )
 }
@@ -66,7 +66,7 @@ export const inputCls =
 
 export function EmptyState({ children }) {
   return (
-    <div className="rounded-card border border-coal-line bg-coal/40 py-12 text-center text-paper/50">
+    <div className="rounded-card border border-coal-line bg-coal/40 py-12 text-center text-paper/68">
       {children}
     </div>
   )

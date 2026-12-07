@@ -66,7 +66,7 @@ export default function OrdersTable({ orders, loading }) {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] text-sm">
             <thead>
-              <tr className="border-b border-coal-line text-start text-xs text-paper/50">
+              <tr className="border-b border-coal-line text-start text-xs text-paper/68">
                 <th className="py-2 text-start font-bold">الطلب</th>
                 <th className="py-2 text-start font-bold">العميل</th>
                 <th className="py-2 text-start font-bold">التاريخ</th>
@@ -80,7 +80,7 @@ export default function OrdersTable({ orders, loading }) {
                   <td className="py-3 font-bold text-paper" dir="ltr">{o.orderNumber ?? o.id.slice(0, 8)}</td>
                   <td className="py-3">
                     <p className="font-bold text-paper">{o.customer?.name ?? 'بدون اسم'}</p>
-                    <p className="text-xs text-paper/50" dir="ltr">{o.customer?.phone ?? '-'}</p>
+                    <p className="text-xs text-paper/68" dir="ltr">{o.customer?.phone ?? '-'}</p>
                   </td>
                   <td className="py-3 text-paper/60">{formatDateTime(o.createdAt)}</td>
                   <td className="py-3"><StatusBadge status={o.status} /></td>

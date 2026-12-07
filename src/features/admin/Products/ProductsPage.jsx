@@ -117,7 +117,7 @@ export default function ProductsPage() {
 
       {/* List */}
       {filtered.length === 0 ? (
-        <p className="rounded-card border border-coal-line bg-coal/40 py-12 text-center text-paper/50">
+        <p className="rounded-card border border-coal-line bg-coal/40 py-12 text-center text-paper/68">
           مفيش منتجات.
         </p>
       ) : (
@@ -141,7 +141,7 @@ export default function ProductsPage() {
                 )}
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-bold text-paper">{p.name}</p>
-                  <p className="truncate text-xs text-paper/50">
+                  <p className="truncate text-xs text-paper/68">
                     {p.categoryId} · {p.id}
                   </p>
                   <p className="mt-1 font-bold text-blood-bright">
@@ -149,7 +149,7 @@ export default function ProductsPage() {
                   </p>
                   <div className="mt-1 flex flex-wrap gap-1">
                     {p.isActive === false && (
-                      <span className="rounded bg-coal-soft px-1.5 py-0.5 text-xs text-paper/50">مخفي</span>
+                      <span className="rounded bg-coal-soft px-1.5 py-0.5 text-xs text-paper/68">مخفي</span>
                     )}
                     {p.isAvailable === false && (
                       <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-xs text-amber-300">غير متاح</span>

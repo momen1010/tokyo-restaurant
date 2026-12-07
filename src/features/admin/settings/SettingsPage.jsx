@@ -82,7 +82,7 @@ export default function SettingsPage() {
             className={inputCls}
             dir="ltr"
           />
-          <p className="mt-1 text-xs text-paper/40">
+          <p className="mt-1 text-xs text-paper/62">
             {formatEGP(Math.round((Number(form.deliveryFeeEgp) || 0) * 100))}
           </p>
         </div>
@@ -99,7 +99,7 @@ export default function SettingsPage() {
             className={inputCls}
             dir="ltr"
           />
-          <p className="mt-1 text-xs text-paper/40">
+          <p className="mt-1 text-xs text-paper/62">
             لو مجموع الطلب ≥ الرقم ده، التوصيل مجاني.
           </p>
         </div>
@@ -120,7 +120,7 @@ export default function SettingsPage() {
         {settings && (
           <div className="mt-4 rounded-md border border-coal-line bg-coal p-3 text-xs text-paper/60">
             <p>
-              <span className="text-paper/40">القيم الحالية: </span>
+              <span className="text-paper/62">القيم الحالية: </span>
               توصيل {formatEGP(settings.deliveryFee)}
               {settings.freeDeliveryOver
                 ? ` · مجاني فوق ${formatEGP(settings.freeDeliveryOver)}`

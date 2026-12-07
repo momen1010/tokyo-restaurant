@@ -62,7 +62,7 @@ export default function AdminDashboard() {
         <StatCard label="متوسط الطلب" value={loading ? '...' : money(stats.avg)} hint="للطلبات المُسلّمة" />
         <Panel className="!p-4" title="حسب الحالة">
           <div className="flex flex-wrap gap-2">
-            {stats.dist.length === 0 && <span className="text-xs text-paper/40">لا توجد طلبات</span>}
+            {stats.dist.length === 0 && <span className="text-xs text-paper/62">لا توجد طلبات</span>}
             {stats.dist.map((d) => (
               <span key={d.key} className="inline-flex items-center gap-1.5">
                 <StatusBadge status={d.key} />

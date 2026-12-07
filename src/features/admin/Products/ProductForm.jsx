@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 import { formatEGP } from '@/shared/lib/money.js'
 
 const inputCls =
-  'min-h-[48px] w-full rounded-md border border-coal-line bg-coal-soft px-4 text-paper placeholder:text-paper/40 focus:border-blood-bright focus:outline-none'
+  'min-h-[48px] w-full rounded-md border border-coal-line bg-coal-soft px-4 text-paper placeholder:text-paper/62 focus:border-blood-bright focus:outline-none'
 const labelCls = 'mb-1.5 block text-sm font-bold text-paper'
 
 const emptyProduct = {
@@ -95,7 +95,7 @@ export default function ProductForm({ initial, categories, onSubmit, onCancel })
           className={`${inputCls} ${initial ? 'opacity-60' : ''}`}
           dir="ltr"
         />
-        <p className="mt-1 text-xs text-paper/40">
+        <p className="mt-1 text-xs text-paper/62">
           حروف إنجليزية صغيرة، أرقام، وشرطات فقط.
         </p>
       </div>
@@ -153,7 +153,7 @@ export default function ProductForm({ initial, categories, onSubmit, onCancel })
           className={inputCls}
           dir="ltr"
         />
-        <p className="mt-1 text-xs text-paper/40">
+        <p className="mt-1 text-xs text-paper/62">
           {formatEGP(Math.round((form.basePrice || 0) * 100))}
         </p>
       </div>

@@ -31,7 +31,7 @@ export const ORDER_STATUS = {
     [ORDER_STATUS.READY]: 'bg-emerald-500 text-white',
     [ORDER_STATUS.OUT_FOR_DELIVERY]: 'bg-blue-500 text-white',
     [ORDER_STATUS.DELIVERED]: 'bg-coal-soft text-paper',
-    [ORDER_STATUS.CANCELLED]: 'bg-coal text-paper/50',
+    [ORDER_STATUS.CANCELLED]: 'bg-coal text-paper/68',
   }
   
   /** Allowed transitions — server enforces too. */

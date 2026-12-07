@@ -108,6 +108,9 @@ dialog.tokyo-drawer::backdrop {
 :root[data-theme='light'] .text-emerald-400 { color: #0a6b4a; }
 :root[data-theme='light'] .bg-amber-500\/20 { background-color: rgba(162, 74, 0, .12); }
 :root[data-theme='light'] .bg-emerald-500\/20 { background-color: rgba(10, 107, 74, .12); }
+:root[data-theme='light'] .bg-amber-500 { background-color: #a24a00; }
+:root[data-theme='light'] .bg-emerald-500,
+:root[data-theme='light'] .bg-emerald-600 { background-color: #0a6b4a; }
 :root[data-theme='light'] .text-blood-bright { color: var(--tk-red-500); }
 
 @media (max-width: 360px) {
