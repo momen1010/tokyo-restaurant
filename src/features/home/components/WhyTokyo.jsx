@@ -69,7 +69,7 @@ export default function WhyTokyo() {
               {/* Red overlay */}
               <div
                 aria-hidden
-                className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"
+                className="absolute inset-0 bg-[linear-gradient(to_top,rgba(10,8,7,0.88),rgba(10,8,7,0.15)_55%,transparent)]"
               />
               {/* Brush text overlay */}
               <div className="absolute bottom-6 end-6 text-end">

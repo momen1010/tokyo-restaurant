@@ -63,7 +63,7 @@ export default function Testimonials() {
                 />
                 <div>
                   <p className="font-bold text-paper">{t.name}</p>
-                  <p className="text-xs text-paper/50">{t.role}</p>
+                  <p className="text-xs text-paper/70">{t.role}</p>
                 </div>
               </div>
 
