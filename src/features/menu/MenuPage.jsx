@@ -75,7 +75,7 @@ export default function MenuPage() {
                 <div className="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-s-2 border-blood-bright ps-3">
                   <h2 id={`h-${s.id}`} className="text-d2 font-bold">{s.name}</h2>
                   {s.tagline && <span className="text-b2 text-paper-mute">{s.tagline}</span>}
-                  <span className="ms-auto shrink-0 rounded-pill border border-coal-line px-2.5 py-1 text-cap text-paper-mute">
+                  <span className="shrink-0 rounded-pill border border-coal-line px-2.5 py-1 text-cap text-paper-mute">
                     <span className="num">{num(s.products.length)}</span> صنف
                   </span>
                 </div>
