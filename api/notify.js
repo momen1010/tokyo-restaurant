@@ -2,11 +2,18 @@
 // Env vars (set in Vercel): TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID.
 // The caller sends the order summary after the order is saved in Firestore.
 // Plain text only (no parse_mode), so customer text can never inject markup.
+//
+// The order is looked up in Firestore before anything is sent: a notification
+// must describe an order that really exists and was created moments ago, so a
+// hand-made POST cannot fake a new order or spam the owner's Telegram.
+import { fsGet } from './_lib.js'
 
 const ALLOWED_ORIGINS = new Set([
   'https://tokyo-restaurant-eight.vercel.app',
   'http://localhost:5173',
 ])
+const MAX_AGE_MS = 15 * 60 * 1000 // the client writes the order, then calls this
+const CLOCK_SKEW_MS = 60 * 1000
 const seen = new Map() // orderId -> ts (best effort, per warm instance)
 const hits = new Map() // ip -> [ts]
 
@@ -45,6 +52,22 @@ export default async function handler(req, res) {
   if (!/^[A-Za-z0-9]{10,40}$/.test(orderId) || !/^TOKYO-\d{8}-\d{4}$/.test(orderNumber)) return res.status(400).json({ ok: false })
   if (!items.length || total <= 0 || total > 200000) return res.status(400).json({ ok: false })
   if (seen.has(orderId)) return res.status(200).json({ ok: true, duplicate: true })
+
+  // The order has to exist, be fresh, and match the total being announced.
+  let order = null
+  try {
+    order = await fsGet(`orders/${orderId}`)
+  } catch {
+    return res.status(503).json({ ok: false, error: 'lookup-failed' })
+  }
+  if (!order) return res.status(403).json({ ok: false, error: 'unknown-order' })
+  const createdMs = Date.parse(order.createdAt || '')
+  const age = Date.now() - createdMs
+  if (!Number.isFinite(createdMs) || age > MAX_AGE_MS || age < -CLOCK_SKEW_MS) {
+    return res.status(403).json({ ok: false, error: 'stale-order' })
+  }
+  if (num(order.total) !== total) return res.status(403).json({ ok: false, error: 'total-mismatch' })
+
   seen.set(orderId, Date.now())
   if (seen.size > 500) seen.clear()
 
