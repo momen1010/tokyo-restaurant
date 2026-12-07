@@ -6,6 +6,12 @@ service cloud.firestore {
     function signedIn() { return request.auth != null; }
     function isAdmin() { return signedIn() && request.auth.token.get('admin', false) == true; }
     function isSelf(uid) { return signedIn() && request.auth.uid == uid; }
+    // a driver session is a custom token limited to one order (minted by /api/driver-session)
+    function isDriverOf(orderId) {
+      return signedIn()
+        && request.auth.token.get('driver', false) == true
+        && request.auth.token.get('orderId', '') == orderId;
+    }
     function validMoney(v) { return v is int && v >= 0 && v <= 10000000; }
     function validName(v) { return v is string && v.size() > 0 && v.size() <= 120; }
     // Allowed order status moves. MUST match src/features/admin/data/orderStatus.js.
@@ -55,8 +61,8 @@ service cloud.firestore {
     // Guest orders supported: userId = null OR matches auth.uid.
     // No updates to items, totals, or status from clients.
     match /orders/{orderId} {
-      // Read: owner (logged in) or admin. Guests cannot read back.
-      allow read: if (signedIn() && resource.data.userId == request.auth.uid) || isAdmin();
+      // Read: owner (logged in), admin, or the driver assigned to this order. Guests cannot read back.
+      allow read: if (signedIn() && resource.data.userId == request.auth.uid) || isAdmin() || isDriverOf(orderId);
 
       // Create: guest OR logged-in customer.
       allow create: if 
@@ -96,15 +102,20 @@ service cloud.firestore {
         && request.resource.data.paymentMethod in ['cash', 'online']
         && request.resource.data.orderType in ['delivery', 'pickup'];
 
-      // Update: admin only, and only status (along allowed moves), updatedAt and notes.
+      // Update: admin only, and only status (along allowed moves), updatedAt, notes,
+      // plus the driver-link pointer the admin panel writes.
       allow update: if isAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt', 'notes'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt', 'notes', 'driverLinkHash', 'driverLinkExpiresAt'])
         && (!('status' in request.resource.data.diff(resource.data).affectedKeys())
             || statusMoveOk(resource.data.status, request.resource.data.status))
         && (!('updatedAt' in request.resource.data.diff(resource.data).affectedKeys())
             || request.resource.data.updatedAt == request.time)
         && (!('notes' in request.resource.data.diff(resource.data).affectedKeys())
-            || (request.resource.data.notes is string && request.resource.data.notes.size() <= 1000));
+            || (request.resource.data.notes is string && request.resource.data.notes.size() <= 1000))
+        && (!('driverLinkHash' in request.resource.data.diff(resource.data).affectedKeys())
+            || (request.resource.data.driverLinkHash is string && request.resource.data.driverLinkHash.size() == 64))
+        && (!('driverLinkExpiresAt' in request.resource.data.diff(resource.data).affectedKeys())
+            || request.resource.data.driverLinkExpiresAt is int);
 
       // No deletes
       allow delete: if false;
@@ -129,6 +140,39 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
         && statusMoveOk(resource.data.status, request.resource.data.status);
       allow delete: if false;
+    }
+
+    // ---------- driver links ----------
+    // One doc per link, keyed by sha256(token). Written by the admin panel, read only by the server.
+    match /dispatch/{id} {
+      allow read, write: if isAdmin();
+      allow get: if false;
+      allow list: if isAdmin();
+    }
+
+    // ---------- live driver position ----------
+    // Public get by order id (same id the customer already has in their tracking link).
+    // Holds coordinates and a stage only: no name, no phone, no address.
+    match /deliveries/{orderId} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create, update: if isDriverOf(orderId)
+        && request.resource.data.keys().hasOnly(['lat', 'lng', 'stage', 'at', 'expireAt', 'updatedAt'])
+        && request.resource.data.stage in ['heading', 'arrived']
+        && request.resource.data.at is int
+        && (!('lat' in request.resource.data) || (request.resource.data.lat is number && request.resource.data.lng is number));
+      allow delete: if isAdmin();
+    }
+
+    // ---------- push subscriptions ----------
+    // Write-only from the customer's browser, read by the server (service account bypasses rules).
+    match /push/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['endpoint', 'keys', 'orderId', 'createdAt', 'expireAt'])
+        && request.resource.data.endpoint is string
+        && request.resource.data.orderId is string;
+      allow update: if request.resource.data.endpoint == resource.data.endpoint
+        && request.resource.data.keys().hasOnly(['endpoint', 'keys', 'orderId', 'createdAt', 'expireAt']);
+      allow read, delete: if false;
     }
 
     // Everything else: denied by default.

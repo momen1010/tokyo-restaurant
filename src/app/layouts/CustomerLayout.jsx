@@ -5,6 +5,7 @@ import Footer from './parts/Footer.jsx'
 import CartDrawer from '../../features/cart/components/CartDrawer.jsx'
 
 import BackToTop from '@/shared/ui/BackToTop.jsx'
+import InstallPrompt from '@/features/pwa/InstallPrompt.jsx'
 
 
 <BackToTop />
@@ -21,6 +22,7 @@ export default function CustomerLayout() {
       <main className="flex-1"><Outlet /></main>
       <Footer />
       <CartDrawer />
+      <InstallPrompt />
       <ScrollRestoration getKey={(l) => l.pathname} />
     </div>
   )

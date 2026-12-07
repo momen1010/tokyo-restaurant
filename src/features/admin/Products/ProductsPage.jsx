@@ -45,6 +45,15 @@ export default function ProductsPage() {
     await archiveProduct(id)
   }
 
+  // one tap from the list: sold out now, or back on the menu
+  const handleSoldOut = async (p) => {
+    try {
+      await upsertProduct(p.id, { ...p, isAvailable: p.isAvailable === false })
+    } catch {
+      setError('تعذر تحديث حالة المنتج.')
+    }
+  }
+
   if (loading) {
     return <div className="p-8 text-center text-paper/60">جاري التحميل...</div>
   }
@@ -175,6 +184,18 @@ export default function ProductsPage() {
                     إظهار
                   </button>
                 )}
+                <button
+                  type="button"
+                  onClick={() => handleSoldOut(p)}
+                  aria-pressed={p.isAvailable === false}
+                  className={`min-h-[36px] flex-1 rounded-md border text-xs font-bold ${
+                    p.isAvailable === false
+                      ? 'border-amber-400/50 bg-amber-500/20 text-amber-300'
+                      : 'border-coal-line text-paper/60 hover:text-white'
+                  }`}
+                >
+                  {p.isAvailable === false ? 'رجّعه متاح' : 'خلصان'}
+                </button>
               </div>
             </motion.div>
           ))}
