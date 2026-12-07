@@ -1,0 +1,109 @@
+/* ============================================================
+   TOKYO DESIGN SYSTEM — tokens v1.0
+   One source of truth for colour, type, spacing, radius, elevation
+   and motion. tailwind.config.js reads these variables, so a value
+   changed here changes the whole site. Components never hardcode a
+   raw hex, a pixel radius or an ad-hoc font size.
+   Brand: near-black canvas, paper-white type, one red accent ramp.
+   ============================================================ */
+
+:root {
+  /* RGB channels: Tailwind builds rgb(var(--x) / <alpha>) from these,
+     so every colour keeps working with /10, /40, /80 opacity modifiers. */
+  --tk-black-rgb: 10 10 10;
+  --tk-coal-rgb: 20 20 20;
+  --tk-coal-soft-rgb: 31 31 31;
+  --tk-coal-line-rgb: 46 46 46;
+  --tk-line-soft-rgb: 35 35 35;
+  --tk-red-900-rgb: 90 10 18;
+  --tk-red-700-rgb: 139 15 31;
+  --tk-red-600-rgb: 225 29 46;
+  --tk-red-500-rgb: 255 45 74;
+  --tk-paper-rgb: 245 245 245;
+
+  /* --- Colour: neutrals (the brand is built on black) ------ */
+  --tk-black: #0a0a0a;      /* page canvas */
+  --tk-coal: #141414;       /* card surface */
+  --tk-coal-soft: #1f1f1f;  /* raised surface / input */
+  --tk-coal-line: #2e2e2e;  /* hairline */
+  --tk-line-soft: #232323;  /* quieter divider */
+
+  /* --- Colour: brand red ramp ------------------------------
+     #E11D2E is the logo red. 500 is the hover/active accent,
+     700/900 keep buttons and glows in the same family. */
+  --tk-red-900: #5a0a12;
+  --tk-red-700: #8b0f1f;
+  --tk-red-600: #e11d2e; /* primary */
+  --tk-red-500: #ff2d4a; /* hover, price, active */
+
+  /* --- Colour: type on dark --------------------------------
+     Four steps only: full paper, then three de-emphasis levels. */
+  --tk-paper: #f5f5f5;
+  --tk-paper-dim: rgba(245, 245, 245, 0.74);
+  --tk-paper-mute: rgba(245, 245, 245, 0.54);
+  --tk-paper-faint: rgba(245, 245, 245, 0.34);
+
+  /* --- Typography ------------------------------------------
+     Display: Reem Kufi (Arabic + Latin, geometric, confident).
+     Body: IBM Plex Sans Arabic. Fluid where it matters. */
+  --tk-font-display: 'Reem Kufi', Tajawal, sans-serif;
+  --tk-font-body: 'IBM Plex Sans Arabic', Tajawal, system-ui, sans-serif;
+
+  --tk-text-d1: clamp(2.5rem, 6vw, 4rem);      /* page title */
+  --tk-text-d2: clamp(1.75rem, 3.4vw, 2.5rem); /* section title */
+  --tk-text-h1: clamp(1.375rem, 2.2vw, 1.75rem);
+  --tk-text-h2: 1.25rem;
+  --tk-text-h3: 1.0625rem;
+  --tk-text-b1: 1rem;
+  --tk-text-b2: 0.875rem;
+  --tk-text-cap: 0.75rem;
+
+  --tk-leading-tight: 1.15;
+  --tk-leading-snug: 1.4;
+  --tk-leading-body: 1.7;
+
+  /* --- Spacing: 4px base ----------------------------------- */
+  --tk-space-1: 0.25rem;
+  --tk-space-2: 0.5rem;
+  --tk-space-3: 0.75rem;
+  --tk-space-4: 1rem;
+  --tk-space-5: 1.25rem;
+  --tk-space-6: 1.5rem;
+  --tk-space-8: 2rem;
+  --tk-space-12: 3rem;
+  --tk-space-section: clamp(2.5rem, 5vw, 4rem); /* rhythm between sections */
+  --tk-space-gutter: clamp(1rem, 4vw, 1.5rem);
+
+  /* --- Radii ----------------------------------------------- */
+  --tk-radius-sm: 8px;
+  --tk-radius-md: 12px;
+  --tk-radius-lg: 16px;
+  --tk-radius-xl: 24px;
+  --tk-radius-pill: 999px;
+
+  /* --- Elevation ------------------------------------------- */
+  --tk-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --tk-shadow-2: 0 10px 30px -18px rgba(0, 0, 0, 0.9);
+  --tk-shadow-3: 0 30px 70px -30px rgba(0, 0, 0, 0.95);
+  --tk-shadow-glow: 0 0 0 1px var(--tk-red-600), 0 14px 40px -14px rgba(225, 29, 46, 0.6);
+  --tk-shadow-red: 0 0 30px rgba(225, 29, 46, 0.35);
+
+  /* --- Motion ---------------------------------------------- */
+  --tk-dur-1: 120ms;
+  --tk-dur-2: 220ms;
+  --tk-dur-3: 420ms;
+  --tk-ease-std: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --tk-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* --- Layout ---------------------------------------------- */
+  --tk-shell: 72rem;   /* 1152px content width */
+  --tk-header-h: 4rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --tk-dur-1: 0ms;
+    --tk-dur-2: 0ms;
+    --tk-dur-3: 0ms;
+  }
+}

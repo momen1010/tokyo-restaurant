@@ -1,4 +1,4 @@
-/** TOKYO design tokens. Logical utilities (ms-*, ps-*, text-start, border-s) keep RTL correct. */
+/** TOKYO design tokens -> Tailwind. Every value points at src/design/tokens.css. */
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
@@ -13,30 +13,69 @@ export default {
     },
     extend: {
       colors: {
-        black: '#0A0A0A',
-        paper: '#F5F5F5',
+        black: 'rgb(var(--tk-black-rgb) / <alpha-value>)',
+        paper: {
+          DEFAULT: 'rgb(var(--tk-paper-rgb) / <alpha-value>)',
+          dim: 'var(--tk-paper-dim)',
+          mute: 'var(--tk-paper-mute)',
+          faint: 'var(--tk-paper-faint)',
+        },
         blood: {
-          DEFAULT: '#E11D2E',
-          deep: '#8B0F1F',
-          bright: '#FF2D4A',
+          DEFAULT: 'rgb(var(--tk-red-600-rgb) / <alpha-value>)',
+          deep: 'rgb(var(--tk-red-700-rgb) / <alpha-value>)',
+          darker: 'rgb(var(--tk-red-900-rgb) / <alpha-value>)',
+          bright: 'rgb(var(--tk-red-500-rgb) / <alpha-value>)',
         },
         coal: {
-          DEFAULT: '#141414',
-          soft: '#1F1F1F',
-          line: '#2E2E2E',
+          DEFAULT: 'rgb(var(--tk-coal-rgb) / <alpha-value>)',
+          soft: 'rgb(var(--tk-coal-soft-rgb) / <alpha-value>)',
+          line: 'rgb(var(--tk-coal-line-rgb) / <alpha-value>)',
+          hair: 'rgb(var(--tk-line-soft-rgb) / <alpha-value>)',
         },
       },
       fontFamily: {
-        display: ['"Reem Kufi"', 'Tajawal', 'sans-serif'],
-        body: ['"IBM Plex Sans Arabic"', 'Tajawal', 'system-ui', 'sans-serif'],
+        display: ['var(--tk-font-display)'],
+        body: ['var(--tk-font-body)'],
+      },
+      fontSize: {
+        d1: ['var(--tk-text-d1)', { lineHeight: 'var(--tk-leading-tight)', letterSpacing: '-0.01em' }],
+        d2: ['var(--tk-text-d2)', { lineHeight: 'var(--tk-leading-tight)', letterSpacing: '-0.01em' }],
+        h1: ['var(--tk-text-h1)', { lineHeight: 'var(--tk-leading-snug)' }],
+        h2: ['var(--tk-text-h2)', { lineHeight: 'var(--tk-leading-snug)' }],
+        h3: ['var(--tk-text-h3)', { lineHeight: 'var(--tk-leading-snug)' }],
+        b1: ['var(--tk-text-b1)', { lineHeight: 'var(--tk-leading-body)' }],
+        b2: ['var(--tk-text-b2)', { lineHeight: 'var(--tk-leading-snug)' }],
+        cap: ['var(--tk-text-cap)', { lineHeight: '1.3' }],
       },
       borderRadius: {
-        card: '12px',
-        btn: '8px',
+        sm: 'var(--tk-radius-sm)',
+        md: 'var(--tk-radius-md)',
+        lg: 'var(--tk-radius-lg)',
+        xl: 'var(--tk-radius-xl)',
+        pill: 'var(--tk-radius-pill)',
+      },
+      spacing: {
+        section: 'var(--tk-space-section)',
+        header: 'var(--tk-header-h)',
+      },
+      maxWidth: {
+        shell: 'var(--tk-shell)',
       },
       boxShadow: {
-        glow: '0 0 0 1px #E11D2E, 0 14px 40px -14px rgba(225,29,46,.6)',
-        'red-glow': '0 0 30px rgba(225,29,46,.35)',
+        1: 'var(--tk-shadow-1)',
+        2: 'var(--tk-shadow-2)',
+        3: 'var(--tk-shadow-3)',
+        glow: 'var(--tk-shadow-glow)',
+        'red-glow': 'var(--tk-shadow-red)',
+      },
+      transitionDuration: {
+        1: 'var(--tk-dur-1)',
+        2: 'var(--tk-dur-2)',
+        3: 'var(--tk-dur-3)',
+      },
+      transitionTimingFunction: {
+        std: 'var(--tk-ease-std)',
+        out: 'var(--tk-ease-out)',
       },
       keyframes: {
         rise: {

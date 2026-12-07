@@ -10,9 +10,9 @@ export default function MenuState({ kind, detail, onRetry, onClear }) {
   const c = COPY[kind]
   return (
     <div className="container-page py-16 text-center" role={kind === 'error' ? 'alert' : 'status'}>
-      <h2 className="text-2xl font-bold">{c.title}</h2>
-      <p className="mt-2 text-paper/70">{c.text}</p>
-      {detail && <p dir="ltr" className="mt-2 text-sm text-paper/40">{detail}</p>}
+      <h2 className="text-h1 font-bold">{c.title}</h2>
+      <p className="mt-2 text-paper-mute">{c.text}</p>
+      {detail && <p dir="ltr" className="mt-2 text-sm text-paper-faint">{detail}</p>}
       <div className="mt-6 flex justify-center gap-3">
         {kind === 'error' && <Button onClick={onRetry}>إعادة المحاولة</Button>}
         {kind === 'noResults' && <Button variant="ghost" onClick={onClear}>مسح البحث</Button>}
