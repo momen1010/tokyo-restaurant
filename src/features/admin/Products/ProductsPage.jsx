@@ -67,7 +67,7 @@ export default function ProductsPage() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-white sm:text-3xl">إدارة المنتجات</h1>
+          <h1 className="text-2xl font-bold text-paper sm:text-3xl">إدارة المنتجات</h1>
           <p className="mt-1 text-sm text-paper/60">{products.length} منتج</p>
         </div>
         <button
@@ -140,7 +140,7 @@ export default function ProductsPage() {
                   />
                 )}
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-bold text-white">{p.name}</p>
+                  <p className="truncate font-bold text-paper">{p.name}</p>
                   <p className="truncate text-xs text-paper/50">
                     {p.categoryId} · {p.id}
                   </p>
@@ -163,7 +163,7 @@ export default function ProductsPage() {
                 <button
                   type="button"
                   onClick={() => setEditing(p)}
-                  className="min-h-[36px] flex-1 rounded-md border border-coal-line text-xs font-bold text-paper/80 hover:border-paper/30 hover:text-white"
+                  className="min-h-[36px] flex-1 rounded-md border border-coal-line text-xs font-bold text-paper/80 hover:border-paper/30 hover:text-paper"
                 >
                   تعديل
                 </button>
@@ -171,7 +171,7 @@ export default function ProductsPage() {
                   <button
                     type="button"
                     onClick={() => handleArchive(p.id)}
-                    className="min-h-[36px] flex-1 rounded-md border border-coal-line text-xs font-bold text-paper/60 hover:text-white"
+                    className="min-h-[36px] flex-1 rounded-md border border-coal-line text-xs font-bold text-paper/60 hover:text-paper"
                   >
                     إخفاء
                   </button>
@@ -191,7 +191,7 @@ export default function ProductsPage() {
                   className={`min-h-[36px] flex-1 rounded-md border text-xs font-bold ${
                     p.isAvailable === false
                       ? 'border-amber-400/50 bg-amber-500/20 text-amber-300'
-                      : 'border-coal-line text-paper/60 hover:text-white'
+                      : 'border-coal-line text-paper/60 hover:text-paper'
                   }`}
                 >
                   {p.isAvailable === false ? 'رجّعه متاح' : 'خلصان'}

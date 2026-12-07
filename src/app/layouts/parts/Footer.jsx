@@ -43,7 +43,7 @@ export default function Footer() {
 
         {/* Quick links */}
         <nav aria-label="روابط سريعة">
-          <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-white">روابط سريعة</h3>
+          <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-paper">روابط سريعة</h3>
           <ul className="space-y-2 text-sm">
             {QUICK_LINKS.map((l) => (
               <li key={l.to}>
@@ -60,7 +60,7 @@ export default function Footer() {
 
         {/* Categories */}
         <nav aria-label="أقسامنا">
-          <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-white">أقسامنا</h3>
+          <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-paper">أقسامنا</h3>
           <ul className="space-y-2 text-sm">
             {cats.map((c) => (
               <li key={c.id}>
@@ -77,7 +77,7 @@ export default function Footer() {
 
         {/* Contact */}
         <div>
-          <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-white">تواصل معنا</h3>
+          <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-paper">تواصل معنا</h3>
           <ul className="space-y-3 text-sm text-paper/60">
             <li className="flex items-center gap-2">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="text-blood-bright">
@@ -107,7 +107,7 @@ export default function Footer() {
         <div className="container-page flex flex-col items-start gap-4 py-8 sm:flex-row sm:items-center sm:justify-between">
           <NewsletterForm />
           <p className="text-sm text-paper/50 sm:max-w-xs sm:text-end">
-            انضم لأكثر من <span className="font-bold text-white">1000</span> عميل بيوصلهم عروضنا أول بأول.
+            انضم لأكثر من <span className="font-bold text-paper">1000</span> عميل بيوصلهم عروضنا أول بأول.
           </p>
         </div>
       </div>
@@ -123,7 +123,7 @@ export default function Footer() {
             <span aria-hidden className="text-coal-line">·</span>
             <span>
               صُنع بـ <span className="text-blood-bright">❤</span> بواسطة{' '}
-              <span className="font-bold text-white">مؤمن طارق</span>
+              <span className="font-bold text-paper">مؤمن طارق</span>
             </span>
           </div>
         </div>

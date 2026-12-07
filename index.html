@@ -4,7 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5" />
     <meta name="theme-color" content="#0A0A0A" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="dark light" />
+    <script>
+      // Set the theme before the first paint so the page never flashes the wrong one.
+      (function () {
+        try {
+          var saved = localStorage.getItem('tokyo.theme');
+          var light = saved ? saved === 'light' : window.matchMedia('(prefers-color-scheme: light)').matches;
+          if (light) {
+            document.documentElement.dataset.theme = 'light';
+            document.documentElement.style.colorScheme = 'light';
+          }
+        } catch (e) {}
+      })();
+    </script>
     <title>طوكيو | TOKYO</title>
     <meta name="description" content="طوكيو — منيو كريب وبيتزا وساندوتشات، اطلب أونلاين وتابع طلبك لحظة بلحظة." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

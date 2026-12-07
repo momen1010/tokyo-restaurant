@@ -36,7 +36,7 @@ export default function LoginPage() {
         {mode === 'login' ? 'دخول' : 'إنشاء الحساب'}
       </Button>
       <Button className="w-full" variant="ghost" disabled={busy} onClick={() => run(signInGoogle)}>الدخول بحساب جوجل</Button>
-      <button type="button" className="min-h-[44px] text-paper/70 hover:text-white" onClick={() => setMode(mode === 'login' ? 'signup' : 'login')}>
+      <button type="button" className="min-h-[44px] text-paper/70 hover:text-paper" onClick={() => setMode(mode === 'login' ? 'signup' : 'login')}>
         {mode === 'login' ? 'معندكش حساب؟ سجّل' : 'عندك حساب؟ ادخل'}
       </button>
     </div>

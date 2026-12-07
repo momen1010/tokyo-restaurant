@@ -4,7 +4,7 @@ export const inputCls = (err) =>
 export default function Field({ id, label, required, hint, error, children }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-2 block text-sm font-bold text-white">
+      <label htmlFor={id} className="mb-2 block text-sm font-bold text-paper">
         {label} {required && <span className="text-blood-bright" aria-hidden>*</span>}
         {!required && <span className="font-normal text-paper/50"> (اختياري)</span>}
       </label>

@@ -4,7 +4,7 @@ import { formatEGP } from '@/shared/lib/money.js'
 
 const inputCls =
   'min-h-[48px] w-full rounded-md border border-coal-line bg-coal-soft px-4 text-paper placeholder:text-paper/40 focus:border-blood-bright focus:outline-none'
-const labelCls = 'mb-1.5 block text-sm font-bold text-white'
+const labelCls = 'mb-1.5 block text-sm font-bold text-paper'
 
 const emptyProduct = {
   id: '',
@@ -77,7 +77,7 @@ export default function ProductForm({ initial, categories, onSubmit, onCancel })
       animate={{ opacity: 1, y: 0 }}
       className="space-y-4 rounded-card border border-coal-line bg-coal/40 p-5"
     >
-      <h3 className="text-lg font-bold text-white">
+      <h3 className="text-lg font-bold text-paper">
         {initial ? 'تعديل منتج' : 'إضافة منتج جديد'}
       </h3>
 
@@ -224,7 +224,7 @@ export default function ProductForm({ initial, categories, onSubmit, onCancel })
         <button
           type="button"
           onClick={onCancel}
-          className="min-h-[48px] rounded-md border border-coal-line px-6 font-bold text-paper/80 transition-colors hover:border-paper/30 hover:text-white"
+          className="min-h-[48px] rounded-md border border-coal-line px-6 font-bold text-paper/80 transition-colors hover:border-paper/30 hover:text-paper"
         >
           إلغاء
         </button>

@@ -61,17 +61,17 @@ export default function OrderDetail({ order, onClose }) {
   }
 
   return (
-    <div className="fixed inset-0 z-40 flex justify-start bg-black/60" onClick={onClose}>
+    <div className="fixed inset-0 z-40 flex justify-start bg-scrim" onClick={onClose}>
       <aside onClick={(e) => e.stopPropagation()} className="h-full w-full max-w-md space-y-4 overflow-y-auto border-e border-coal-line bg-coal-soft p-5" role="dialog" aria-modal="true">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 className="text-xl font-bold text-white">{order.customer?.name ?? 'بدون اسم'}</h2>
+            <h2 className="text-xl font-bold text-paper">{order.customer?.name ?? 'بدون اسم'}</h2>
             <p className="text-sm text-paper/60" dir="ltr">{order.customer?.phone ?? '-'}</p>
             <p className="mt-1 text-xs text-paper/40" dir="ltr">{order.orderNumber ?? order.id}</p>
           </div>
           <div className="flex items-center gap-2">
             <StatusBadge status={order.status} />
-            <button type="button" onClick={onClose} aria-label="إغلاق" className="min-h-[40px] rounded-md border border-coal-line px-3 text-paper/70 hover:text-white">✕</button>
+            <button type="button" onClick={onClose} aria-label="إغلاق" className="min-h-[40px] rounded-md border border-coal-line px-3 text-paper/70 hover:text-paper">✕</button>
           </div>
         </div>
 
@@ -89,7 +89,7 @@ export default function OrderDetail({ order, onClose }) {
           <ul className="space-y-2 text-sm">
             {(order.items ?? []).map((it, i) => (
               <li key={i} className="flex items-start justify-between gap-3">
-                <span className="flex-1 font-bold text-white">{it.productName ?? names.get(it.productId) ?? it.productId}</span>
+                <span className="flex-1 font-bold text-paper">{it.productName ?? names.get(it.productId) ?? it.productId}</span>
                 <span className="text-paper/60">×{it.qty}</span>
                 <span className="whitespace-nowrap font-bold text-paper/80">{money(it.lineTotal ?? it.price ?? 0)}</span>
               </li>
@@ -98,7 +98,7 @@ export default function OrderDetail({ order, onClose }) {
           <div className="mt-3 space-y-1 border-t border-coal-line pt-3 text-sm">
             <div className="flex justify-between text-paper/60"><span>المجموع الفرعي</span><span>{money(order.subtotal)}</span></div>
             <div className="flex justify-between text-paper/60"><span>التوصيل</span><span>{money(order.deliveryFee)}</span></div>
-            <div className="flex justify-between border-t border-coal-line pt-2 text-lg font-bold text-white"><span>الإجمالي</span><span className="text-blood-bright">{money(order.total)}</span></div>
+            <div className="flex justify-between border-t border-coal-line pt-2 text-lg font-bold text-paper"><span>الإجمالي</span><span className="text-blood-bright">{money(order.total)}</span></div>
           </div>
         </Section>
 
@@ -117,7 +117,7 @@ export default function OrderDetail({ order, onClose }) {
                 type="button"
                 disabled={linkBusy}
                 onClick={killDriverLink}
-                className="min-h-[44px] rounded-md border border-coal-line px-4 text-sm font-bold text-paper/70 hover:text-white disabled:opacity-50"
+                className="min-h-[44px] rounded-md border border-coal-line px-4 text-sm font-bold text-paper/70 hover:text-paper disabled:opacity-50"
               >
                 ألغي اللينك
               </button>
@@ -125,7 +125,7 @@ export default function OrderDetail({ order, onClose }) {
             <button
               type="button"
               onClick={() => printTicket(order)}
-              className="min-h-[44px] rounded-md border border-coal-line px-4 text-sm font-bold text-paper/70 hover:text-white"
+              className="min-h-[44px] rounded-md border border-coal-line px-4 text-sm font-bold text-paper/70 hover:text-paper"
             >
               طباعة الفاتورة
             </button>

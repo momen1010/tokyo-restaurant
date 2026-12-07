@@ -108,7 +108,7 @@ export default function WhyTokyo() {
                   </svg>
                 </span>
                 <div>
-                  <h3 className="mb-1 text-lg font-bold text-white">{f.title}</h3>
+                  <h3 className="mb-1 text-lg font-bold text-paper">{f.title}</h3>
                   <p className="text-sm leading-relaxed text-paper/60">{f.text}</p>
                 </div>
               </li>

@@ -64,7 +64,7 @@ export default function CategoryChips({ categories, counts = {}, className = '' 
                   {ICONS[c.id] || ICONS.sandwiches}
                 </svg>
               </span>
-              <span className="text-sm font-bold text-paper group-hover:text-white">{c.name}</span>
+              <span className="text-sm font-bold text-paper group-hover:text-paper">{c.name}</span>
               {counts[c.id] ? (
                 <span className="num rounded-full bg-coal-soft px-2 py-0.5 text-cap font-bold text-paper-mute">{num(counts[c.id])}</span>
               ) : null}

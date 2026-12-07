@@ -51,7 +51,7 @@ export default function Testimonials() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-50px' }}
               transition={{ duration: 0.4, delay: i * 0.1 }}
-              className="rounded-card border border-coal-line bg-black/40 p-5 sm:p-6"
+              className="rounded-card border border-coal-line bg-inset p-5 sm:p-6"
             >
               {/* Header */}
               <div className="mb-4 flex items-center gap-3">
@@ -62,7 +62,7 @@ export default function Testimonials() {
                   className="h-14 w-14 rounded-full border-2 border-blood/30 object-cover"
                 />
                 <div>
-                  <p className="font-bold text-white">{t.name}</p>
+                  <p className="font-bold text-paper">{t.name}</p>
                   <p className="text-xs text-paper/50">{t.role}</p>
                 </div>
               </div>

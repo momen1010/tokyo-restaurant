@@ -51,7 +51,7 @@ export default function ProductArt({
 
   return (
     <div
-      className={`relative grid ${ratio} place-items-center overflow-hidden bg-[radial-gradient(circle_at_30%_20%,var(--tk-red-700),var(--tk-black)_75%)] ${className}`}
+      className={`relative grid ${ratio} place-items-center overflow-hidden bg-[radial-gradient(circle_at_30%_20%,var(--tk-red-700),var(--tk-photo-bg)_75%)] ${className}`}
       aria-hidden
     >
       <span className="absolute -start-6 top-0 h-full w-10 -skew-x-[18deg] bg-blood-bright/80" />

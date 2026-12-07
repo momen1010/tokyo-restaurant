@@ -5,6 +5,7 @@ import Drawer from '@/shared/ui/Drawer.jsx'
 import IconButton from '@/shared/ui/IconButton.jsx'
 import { useCart } from '@/features/cart/CartProvider.jsx'
 import { useAuth } from '@/features/auth/AuthProvider.jsx'
+import ThemeToggle from '@/app/theme/ThemeToggle.jsx'
 
 const LINKS = [
   { to: '/', label: 'الرئيسية', end: true },
@@ -61,7 +62,7 @@ export default function Navbar() {
           key={l.to}
           to={l.to}
           onClick={onClick}
-          className={`${base} text-paper/80 hover:text-white`}
+          className={`${base} text-paper/80 hover:text-paper`}
         >
           {l.label}
         </Link>
@@ -94,6 +95,7 @@ export default function Navbar() {
 
         {/* Icons */}
         <div className="flex items-center gap-1">
+          <ThemeToggle />
           {/* Search (placeholder) */}
           <IconButton label="البحث" size="md" className="hidden sm:inline-grid">
             <Icon>
@@ -150,6 +152,9 @@ export default function Navbar() {
           className="flex flex-col gap-1 p-4 text-lg [&_a]:min-h-[48px] [&_a]:rounded-md [&_a]:px-4 [&_a]:py-3 [&_a:hover]:bg-coal-soft"
         >
           {items(close)}
+          <div className="mt-2 border-t border-coal-line pt-2">
+            <ThemeToggle withLabel />
+          </div>
         </nav>
       </Drawer>
     </header>

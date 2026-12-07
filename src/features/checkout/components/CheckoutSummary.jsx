@@ -2,7 +2,7 @@ import { formatEGP } from '@/shared/lib/money.js'
 import { Thumb } from '@/features/cart/components/CartLine.jsx'
 
 const Row = ({ label, value, strong }) => (
-  <div className={`flex items-center justify-between ${strong ? 'text-xl font-bold text-white' : 'text-sm text-paper/75'}`}>
+  <div className={`flex items-center justify-between ${strong ? 'text-xl font-bold text-paper' : 'text-sm text-paper/75'}`}>
     <span>{label}</span><span className={strong ? 'text-blood-bright' : ''}>{value}</span>
   </div>
 )

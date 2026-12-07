@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 const base = 'inline-flex items-center justify-center gap-2 rounded-md font-bold transition-colors duration-150 disabled:opacity-50 disabled:pointer-events-none select-none'
 const variants = {
   primary: 'bg-blood text-white hover:bg-blood-bright active:bg-blood-deep',
-  ghost: 'border border-coal-line text-paper hover:border-blood-bright hover:text-white',
+  ghost: 'border border-coal-line text-paper hover:border-blood-bright hover:text-paper',
   dark: 'bg-coal-soft text-paper hover:bg-coal-line',
 }
 const sizes = { sm: 'min-h-[40px] px-4 text-sm', md: 'min-h-[48px] px-6', lg: 'min-h-[56px] px-8 text-lg' }

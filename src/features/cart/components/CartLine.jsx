@@ -13,7 +13,7 @@ export const ISSUE_AR = {
 export function Thumb({ src, name, size = 'h-16 w-16' }) {
   if (!src) {
     return (
-      <span className={`${size} grid shrink-0 place-items-center rounded-md bg-[radial-gradient(circle_at_30%_20%,var(--tk-red-700),var(--tk-black)_75%)] font-display text-xl font-bold text-white/90`} aria-hidden>
+      <span className={`${size} grid shrink-0 place-items-center rounded-md bg-[radial-gradient(circle_at_30%_20%,var(--tk-red-700),var(--tk-photo-bg)_75%)] font-display text-xl font-bold text-white/90`} aria-hidden>
         {(name ?? '').trim().charAt(0)}
       </span>
     )
@@ -51,12 +51,12 @@ export default function CartLine({ l, index, setQty, remove }) {
           <p role="alert" className="mt-1.5 text-b2 font-semibold text-blood-bright">{ISSUE_AR[l.issue]}</p>
         ) : (
           <div className="mt-2.5 flex items-center justify-between gap-2">
-            <div className="flex items-center rounded-pill border border-coal-line bg-black/40">
+            <div className="flex items-center rounded-pill border border-coal-line bg-inset">
               <button type="button" aria-label="تقليل" onClick={() => setQty(index, l.line.qty - 1)}
-                className="grid h-9 w-9 place-items-center rounded-pill text-lg leading-none text-paper-dim transition-colors duration-1 hover:text-white">−</button>
+                className="grid h-9 w-9 place-items-center rounded-pill text-lg leading-none text-paper-dim transition-colors duration-1 hover:text-paper">−</button>
               <span className="num w-7 text-center text-b2 font-bold" aria-live="polite">{num(l.line.qty)}</span>
               <button type="button" aria-label="زيادة" disabled={l.line.qty >= LIMITS.MAX_QTY} onClick={() => setQty(index, l.line.qty + 1)}
-                className="grid h-9 w-9 place-items-center rounded-pill text-lg leading-none text-paper-dim transition-colors duration-1 hover:text-white disabled:opacity-40">+</button>
+                className="grid h-9 w-9 place-items-center rounded-pill text-lg leading-none text-paper-dim transition-colors duration-1 hover:text-paper disabled:opacity-40">+</button>
             </div>
             <Price value={l.lineTotal} size="md" />
           </div>

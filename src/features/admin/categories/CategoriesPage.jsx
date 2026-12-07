@@ -52,13 +52,13 @@ export default function CategoriesPage() {
           {rows.map((c) => (
             <div key={c.id} className={`rounded-card border border-coal-line bg-coal/40 p-4 ${c.isActive === false ? 'opacity-60' : ''}`}>
               <div className="flex items-start justify-between gap-2">
-                <div><p className="text-lg font-bold text-white">{c.name}</p><p className="text-xs text-paper/50" dir="ltr">{c.id} · #{c.sortOrder}</p></div>
+                <div><p className="text-lg font-bold text-paper">{c.name}</p><p className="text-xs text-paper/50" dir="ltr">{c.id} · #{c.sortOrder}</p></div>
                 <span className={`rounded px-2 py-0.5 text-xs font-bold ${c.isActive === false ? 'bg-coal-soft text-paper/60' : 'bg-emerald-600 text-white'}`}>{c.isActive === false ? 'مخفي' : 'ظاهر'}</span>
               </div>
               {c.tagline && <p className="mt-1 text-sm text-paper/60">{c.tagline}</p>}
               <div className="mt-3 flex gap-2">
-                <button type="button" onClick={() => setEdit({ ...c, slug: c.id })} className="min-h-[40px] flex-1 rounded-md border border-coal-line text-sm font-bold text-paper/80 hover:text-white">تعديل</button>
-                <button type="button" onClick={() => toggle(c)} className="min-h-[40px] flex-1 rounded-md border border-coal-line text-sm font-bold text-paper/80 hover:text-white">{c.isActive === false ? 'إظهار' : 'إخفاء'}</button>
+                <button type="button" onClick={() => setEdit({ ...c, slug: c.id })} className="min-h-[40px] flex-1 rounded-md border border-coal-line text-sm font-bold text-paper/80 hover:text-paper">تعديل</button>
+                <button type="button" onClick={() => toggle(c)} className="min-h-[40px] flex-1 rounded-md border border-coal-line text-sm font-bold text-paper/80 hover:text-paper">{c.isActive === false ? 'إظهار' : 'إخفاء'}</button>
               </div>
             </div>
           ))}

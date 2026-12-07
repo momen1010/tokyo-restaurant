@@ -7,7 +7,7 @@ export function PageHeader({ title, subtitle, actions }) {
   return (
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 className="text-2xl font-bold text-white sm:text-3xl">{title}</h1>
+        <h1 className="text-2xl font-bold text-paper sm:text-3xl">{title}</h1>
         {subtitle && <p className="mt-1 text-sm text-paper/60">{subtitle}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
@@ -15,7 +15,7 @@ export function PageHeader({ title, subtitle, actions }) {
   )
 }
 
-export function StatCard({ label, value, hint, accent = 'text-white' }) {
+export function StatCard({ label, value, hint, accent = 'text-paper' }) {
   return (
     <div className="rounded-card border border-coal-line bg-coal/40 p-4">
       <p className="text-xs font-bold uppercase tracking-wider text-paper/50">{label}</p>
@@ -30,7 +30,7 @@ export function Panel({ title, action, children, className = '' }) {
     <section className={`rounded-card border border-coal-line bg-coal/20 p-4 sm:p-5 ${className}`}>
       {(title || action) && (
         <div className="mb-4 flex items-center justify-between gap-3">
-          {title && <h2 className="text-lg font-bold text-white">{title}</h2>}
+          {title && <h2 className="text-lg font-bold text-paper">{title}</h2>}
           {action}
         </div>
       )}
@@ -62,7 +62,7 @@ export function Field({ label, children, hint }) {
 }
 
 export const inputCls =
-  'w-full rounded-md border border-coal-line bg-coal px-3 py-2 text-sm text-white placeholder:text-paper/30 focus:border-blood-bright focus:outline-none'
+  'w-full rounded-md border border-coal-line bg-coal px-3 py-2 text-sm text-paper placeholder:text-paper/30 focus:border-blood-bright focus:outline-none'
 
 export function EmptyState({ children }) {
   return (
@@ -87,9 +87,9 @@ export function ConfirmDialog({ open, title, body, confirmLabel = 'تأكيد', 
       ? 'bg-blood hover:bg-blood-bright text-white'
       : 'bg-emerald-600 hover:bg-emerald-500 text-white'
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4" role="dialog" aria-modal="true">
+    <div className="fixed inset-0 z-50 grid place-items-center bg-scrim p-4" role="dialog" aria-modal="true">
       <div className="w-full max-w-sm rounded-card border border-coal-line bg-coal p-5 shadow-2xl">
-        <h3 className="text-lg font-bold text-white">{title}</h3>
+        <h3 className="text-lg font-bold text-paper">{title}</h3>
         {body && <p className="mt-2 text-sm text-paper/70">{body}</p>}
         <div className="mt-5 flex gap-2">
           <button
@@ -103,7 +103,7 @@ export function ConfirmDialog({ open, title, body, confirmLabel = 'تأكيد', 
           <button
             type="button"
             onClick={onCancel}
-            className="min-h-[44px] flex-1 rounded-md border border-coal-line px-4 text-sm font-bold text-paper/70 hover:text-white"
+            className="min-h-[44px] flex-1 rounded-md border border-coal-line px-4 text-sm font-bold text-paper/70 hover:text-paper"
           >
             إلغاء
           </button>
@@ -129,7 +129,7 @@ export function Pagination({ page, pageCount, onPage, total, pageSize }) {
         >
           السابق
         </button>
-        <span className="px-1 font-bold text-white">{page + 1} / {pageCount}</span>
+        <span className="px-1 font-bold text-paper">{page + 1} / {pageCount}</span>
         <button
           type="button"
           onClick={() => onPage(page + 1)}

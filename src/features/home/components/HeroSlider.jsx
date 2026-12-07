@@ -100,7 +100,7 @@ export default function HeroSlider() {
 
                   <Wordmark size="sm" className="mt-5" />
 
-                  <h1 className="mt-4 text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
+                  <h1 className="mt-4 text-3xl font-bold leading-tight text-paper sm:text-4xl lg:text-5xl">
                     {s.title}
                   </h1>
                   <p className="mt-3 max-w-md text-sm leading-relaxed text-paper/70 sm:text-base">
@@ -123,7 +123,7 @@ export default function HeroSlider() {
             {/* Product shot */}
             <div className="relative order-1 lg:order-2">
               <div aria-hidden className="absolute inset-6 -z-10 rounded-full bg-blood/20 blur-3xl" />
-              <div className="relative mx-auto aspect-[4/3] w-full max-w-lg overflow-hidden rounded-xl border border-coal-line bg-black">
+              <div className="relative mx-auto aspect-[4/3] w-full max-w-lg overflow-hidden rounded-xl border border-coal-line bg-photo">
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.img
                     key={s.id}
@@ -148,7 +148,7 @@ export default function HeroSlider() {
             type="button"
             onClick={() => go(i - 1)}
             aria-label="العرض السابق"
-            className="absolute end-2 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-coal-line bg-black/70 text-paper backdrop-blur transition-colors hover:border-blood-bright hover:text-white sm:end-3"
+            className="absolute end-2 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-coal-line bg-scrim text-paper backdrop-blur transition-colors hover:border-blood-bright hover:text-white sm:end-3"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="m9 6 6 6-6 6" />
@@ -158,7 +158,7 @@ export default function HeroSlider() {
             type="button"
             onClick={() => go(i + 1)}
             aria-label="العرض التالي"
-            className="absolute start-2 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-coal-line bg-black/70 text-paper backdrop-blur transition-colors hover:border-blood-bright hover:text-white sm:start-3"
+            className="absolute start-2 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-coal-line bg-scrim text-paper backdrop-blur transition-colors hover:border-blood-bright hover:text-white sm:start-3"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="m15 6-6 6 6 6" />

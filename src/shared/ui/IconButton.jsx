@@ -8,9 +8,9 @@ const sizes = {
   lg: 'h-12 w-12',
 }
 const variants = {
-  ghost: 'text-paper/90 hover:text-white hover:bg-coal-soft',
+  ghost: 'text-paper/90 hover:text-paper hover:bg-coal-soft',
   solid: 'bg-blood text-white hover:bg-blood-bright',
-  outline: 'border border-coal-line text-paper hover:border-blood-bright hover:text-white',
+  outline: 'border border-coal-line text-paper hover:border-blood-bright hover:text-paper',
 }
 
 export default function IconButton({

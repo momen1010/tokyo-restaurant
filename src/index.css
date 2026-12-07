@@ -66,7 +66,7 @@
   }
   dialog.tokyo-modal[open] { @apply animate-pop; }
   dialog.tokyo-modal::backdrop {
-    background: rgba(0,0,0,.78);
+    background: var(--tk-backdrop);
     backdrop-filter: blur(3px);
   }
 }
@@ -88,13 +88,27 @@ dialog.tokyo-drawer {
 }
 dialog.tokyo-drawer[open] { animation: drawer-in .25s cubic-bezier(.2,.7,.2,1) both; }
 dialog.tokyo-drawer::backdrop {
-  background: rgba(0,0,0,.78);
+  background: var(--tk-backdrop);
   backdrop-filter: blur(3px);
 }
 @keyframes drawer-in {
   from { transform: translateX(-100%); }
   to { transform: none; }
 }
+
+/* Light theme: the grain is a dark noise, so it needs less of it on white. */
+:root[data-theme='light'] .grain::after { opacity: .05; }
+
+/* Light theme: Tailwind's status colours are tuned for a dark canvas and
+   fall below readable contrast on white. Darken the ones the admin and
+   status surfaces use; the semantic colour stays the same. */
+:root[data-theme='light'] .text-amber-300,
+:root[data-theme='light'] .text-amber-400 { color: #a24a00; }
+:root[data-theme='light'] .text-emerald-300,
+:root[data-theme='light'] .text-emerald-400 { color: #0a6b4a; }
+:root[data-theme='light'] .bg-amber-500\/20 { background-color: rgba(162, 74, 0, .12); }
+:root[data-theme='light'] .bg-emerald-500\/20 { background-color: rgba(10, 107, 74, .12); }
+:root[data-theme='light'] .text-blood-bright { color: var(--tk-red-500); }
 
 @media (max-width: 360px) {
   html { font-size: 15px; }

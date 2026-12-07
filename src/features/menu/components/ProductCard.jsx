@@ -9,7 +9,7 @@ const BADGE_AR = { popular: 'الأكثر طلباً', new: 'جديد' }
 function Sticker({ children, tone = 'red' }) {
   const tones = {
     red: 'bg-blood text-white',
-    ink: 'bg-black/80 text-paper border border-coal-line backdrop-blur',
+    ink: 'bg-scrim text-paper border border-coal-line backdrop-blur',
   }
   return (
     <span className={`inline-flex items-center rounded-pill px-2.5 py-1 text-cap font-bold leading-none shadow-1 ${tones[tone]}`}>
@@ -77,7 +77,7 @@ export default function ProductCard({ product, onOpen, layout = 'card', priority
             className="h-full w-full rounded-md object-cover"
           />
           {!isAvailable && (
-            <span className="absolute inset-0 grid place-items-center rounded-md bg-black/65 text-cap font-bold">خلصان</span>
+            <span className="absolute inset-0 grid place-items-center rounded-md bg-scrim text-cap font-bold">خلصان</span>
           )}
         </button>
 
@@ -127,7 +127,7 @@ export default function ProductCard({ product, onOpen, layout = 'card', priority
             <span className="absolute start-3 top-3"><Sticker>{BADGE_AR[badge]}</Sticker></span>
           )}
           {!isAvailable && (
-            <span className="absolute inset-0 grid place-items-center bg-black/65 text-h3 font-bold">خلصان دلوقتي</span>
+            <span className="absolute inset-0 grid place-items-center bg-scrim text-h3 font-bold">خلصان دلوقتي</span>
           )}
         </div>
         <div className="px-4 pt-4">

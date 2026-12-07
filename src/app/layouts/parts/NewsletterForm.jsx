@@ -20,7 +20,7 @@ export default function NewsletterForm() {
 
   return (
     <form onSubmit={submit} className="w-full max-w-md" noValidate>
-      <label htmlFor="newsletter-email" className="mb-2 block text-sm font-bold text-white">
+      <label htmlFor="newsletter-email" className="mb-2 block text-sm font-bold text-paper">
         اشترك في نشرتنا البريدية
       </label>
       <div className="flex gap-2">

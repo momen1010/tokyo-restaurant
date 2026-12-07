@@ -32,6 +32,9 @@ export default {
           line: 'rgb(var(--tk-coal-line-rgb) / <alpha-value>)',
           hair: 'rgb(var(--tk-line-soft-rgb) / <alpha-value>)',
         },
+        inset: 'var(--tk-inset)',
+        scrim: 'var(--tk-scrim)',
+        photo: 'var(--tk-photo-bg)',
       },
       fontFamily: {
         display: ['var(--tk-font-display)'],
