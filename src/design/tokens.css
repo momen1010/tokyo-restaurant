@@ -140,8 +140,8 @@
 
   --tk-paper: #17120f;
   --tk-paper-dim: rgba(23, 18, 15, 0.74);
-  --tk-paper-mute: rgba(23, 18, 15, 0.56);
-  --tk-paper-faint: rgba(23, 18, 15, 0.4);
+  --tk-paper-mute: rgba(23, 18, 15, 0.62);
+  --tk-paper-faint: rgba(23, 18, 15, 0.46);
 
   --tk-inset: rgba(23, 18, 15, 0.05);
   --tk-backdrop: rgba(23, 18, 15, 0.38);

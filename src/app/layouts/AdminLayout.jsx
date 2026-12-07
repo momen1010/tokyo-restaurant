@@ -12,7 +12,7 @@ const LINKS = [
 
 const navCls = ({ isActive }) =>
   `px-4 py-2 text-sm font-bold rounded-md transition-colors ${
-    isActive ? 'bg-blood text-white' : 'text-paper/70 hover:text-white'
+    isActive ? 'bg-blood text-white' : 'text-paper/70 hover:text-paper'
   }`
 
 export default function AdminLayout() {

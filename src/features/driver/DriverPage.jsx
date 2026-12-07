@@ -183,15 +183,15 @@ export default function DriverPage() {
           </span>
         </div>
         <dl className="mt-4 space-y-2 text-sm">
-          <div className="flex justify-between gap-3"><dt className="text-paper/50">الحالة في النظام</dt><dd className="font-bold text-paper/80">{STATUS_LABEL_AR[order?.status] || '—'}</dd></div>
-          <div className="flex justify-between gap-3"><dt className="text-paper/50">العميل</dt><dd className="font-bold text-paper">{c.name || '—'}</dd></div>
-          <div className="flex justify-between gap-3"><dt className="text-paper/50">الموبايل</dt>
+          <div className="flex justify-between gap-3"><dt className="text-paper/65">الحالة في النظام</dt><dd className="font-bold text-paper/80">{STATUS_LABEL_AR[order?.status] || '—'}</dd></div>
+          <div className="flex justify-between gap-3"><dt className="text-paper/65">العميل</dt><dd className="font-bold text-paper">{c.name || '—'}</dd></div>
+          <div className="flex justify-between gap-3"><dt className="text-paper/65">الموبايل</dt>
             <dd>{c.phone ? <a className="font-bold text-blood-bright underline" dir="ltr" href={`tel:${c.phone}`}>{c.phone}</a> : '—'}</dd>
           </div>
-          <div className="flex justify-between gap-3"><dt className="text-paper/50">النوع</dt><dd className="font-bold text-paper/80">{order?.orderType === 'pickup' ? 'استلام من الفرع' : 'توصيل'}</dd></div>
-          <div className="flex flex-col gap-1"><dt className="text-paper/50">العنوان</dt><dd className="font-bold leading-relaxed text-paper/80">{c.address || '—'}</dd></div>
-          <div className="flex justify-between gap-3"><dt className="text-paper/50">الدفع</dt><dd className="font-bold text-paper/80">{order?.paymentMethod === 'cash' ? 'كاش عند الاستلام' : 'مدفوع أونلاين'}</dd></div>
-          <div className="flex justify-between gap-3"><dt className="text-paper/50">الإجمالي</dt><dd className="font-bold text-white">{formatEGP(order?.total || 0)}</dd></div>
+          <div className="flex justify-between gap-3"><dt className="text-paper/65">النوع</dt><dd className="font-bold text-paper/80">{order?.orderType === 'pickup' ? 'استلام من الفرع' : 'توصيل'}</dd></div>
+          <div className="flex flex-col gap-1"><dt className="text-paper/65">العنوان</dt><dd className="font-bold leading-relaxed text-paper/80">{c.address || '—'}</dd></div>
+          <div className="flex justify-between gap-3"><dt className="text-paper/65">الدفع</dt><dd className="font-bold text-paper/80">{order?.paymentMethod === 'cash' ? 'كاش عند الاستلام' : 'مدفوع أونلاين'}</dd></div>
+          <div className="flex justify-between gap-3"><dt className="text-paper/65">الإجمالي</dt><dd className="font-bold text-paper">{formatEGP(order?.total || 0)}</dd></div>
         </dl>
         {mapsHref && (
           <a href={mapsHref} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-blood-bright">
@@ -200,7 +200,7 @@ export default function DriverPage() {
           </a>
         )}
         {left != null && (
-          <p className="mt-4 border-t border-coal-line pt-3 text-xs text-paper/50">
+          <p className="mt-4 border-t border-coal-line pt-3 text-xs text-paper/65">
             اللينك ده للطلب ده بس، وبيقفل بعد {fmtLeft(left)}.
           </p>
         )}
@@ -222,7 +222,7 @@ export default function DriverPage() {
       {pos && (
         <div className="mt-5">
           <LiveMap center={pos} zoom={16} markers={[{ lat: pos.lat, lng: pos.lng, tone: '#E11D2E', label: 'مكانك' }]} height={200} />
-          <p className="mt-2 text-xs text-paper/50">
+          <p className="mt-2 text-xs text-paper/65">
             {watching ? 'موقعك بيتبعت للعميل كل ١٠ ثواني، وبيوقف لوحده لما اللينك يخلص أو تسجّل الوصول.' : 'مشاركة الموقع متوقفة.'}
           </p>
         </div>

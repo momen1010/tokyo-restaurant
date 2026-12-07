@@ -140,7 +140,7 @@ export default function CheckoutPage() {
             <div className="grid grid-cols-2 gap-2" role="group" aria-label="طريقة الاستلام">
               {[['delivery', 'توصيل للمنزل'], ['pickup', 'استلام من الفرع']].map(([v, t]) => (
                 <button key={v} type="button" aria-pressed={orderType === v} onClick={() => setOrderType(v)}
-                  className={`min-h-[56px] rounded-lg border-2 font-bold transition-all ${orderType === v ? 'border-blood-bright bg-blood/15 text-white shadow-red-glow' : 'border-coal-line bg-coal-soft text-paper/70 hover:border-paper/30 hover:text-white'}`}>{t}</button>
+                  className={`min-h-[56px] rounded-lg border-2 font-bold transition-all ${orderType === v ? 'border-blood-bright bg-blood/15 text-paper shadow-red-glow' : 'border-coal-line bg-coal-soft text-paper/70 hover:border-paper/30 hover:text-paper'}`}>{t}</button>
               ))}
             </div>
           </Step>

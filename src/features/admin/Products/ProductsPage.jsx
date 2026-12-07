@@ -94,7 +94,7 @@ export default function ProductsPage() {
             className={`min-h-[40px] rounded-md px-4 text-sm font-bold transition-colors ${
               filter === f.id
                 ? 'bg-blood text-white'
-                : 'border border-coal-line text-paper/70 hover:text-white'
+                : 'border border-coal-line text-paper/70 hover:text-paper'
             }`}
           >
             {f.label}

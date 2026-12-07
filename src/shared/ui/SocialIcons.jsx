@@ -1,4 +1,4 @@
-const base = 'inline-grid h-10 w-10 place-items-center rounded-md border border-coal-line text-paper/70 transition-colors hover:border-blood-bright hover:text-white hover:bg-blood/10'
+const base = 'inline-grid h-10 w-10 place-items-center rounded-md border border-coal-line text-paper/70 transition-colors hover:border-blood-bright hover:text-paper hover:bg-blood/10'
 
 export function FacebookIcon({ size = 18 }) {
   return (

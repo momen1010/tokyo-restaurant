@@ -106,7 +106,7 @@ export default function Footer() {
       <div className="border-t border-coal-line">
         <div className="container-page flex flex-col items-start gap-4 py-8 sm:flex-row sm:items-center sm:justify-between">
           <NewsletterForm />
-          <p className="text-sm text-paper/50 sm:max-w-xs sm:text-end">
+          <p className="text-sm text-paper/65 sm:max-w-xs sm:text-end">
             انضم لأكثر من <span className="font-bold text-paper">1000</span> عميل بيوصلهم عروضنا أول بأول.
           </p>
         </div>
@@ -114,7 +114,7 @@ export default function Footer() {
 
       {/* Bottom bar */}
       <div className="border-t border-coal-line">
-        <div className="container-page flex flex-col gap-3 py-5 text-sm text-paper/50 sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-page flex flex-col gap-3 py-5 text-sm text-paper/65 sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} TOKYO طوكيو — جميع الحقوق محفوظة</p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <Link to="/privacy" className="hover:text-blood-bright">سياسة الخصوصية</Link>

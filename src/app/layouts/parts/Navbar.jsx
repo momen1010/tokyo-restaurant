@@ -21,7 +21,7 @@ const active = ({ isActive }) =>
   `${base} ${
     isActive
       ? 'text-blood-bright after:absolute after:inset-x-3 after:-bottom-[1px] after:h-0.5 after:bg-blood-bright'
-      : 'text-paper/80 hover:text-white'
+      : 'text-paper/80 hover:text-paper'
   }`
 
 const Icon = ({ children, size = 22 }) => (
